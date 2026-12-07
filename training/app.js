@@ -173,7 +173,7 @@
 
     var secs = [
       { l: 'Comprendre', ids: ['term:', 'tool:'], n: TERMS.length + 4 },
-      { l: 'S’entraîner', ids: ['session:', 'plan:', 'effort', 'week'], n: SESSIONS.length + PLANS.length + 2 },
+      { l: 'S’entraîner', ids: ['session:', 'plan:', 'effort', 'week', 'planner'], n: SESSIONS.length + PLANS.length + 3 },
       { l: 'Se préparer', ids: ['body:', 'gear:', 'shoe', 'meteo'], n: BODY.length + GEAR.length + 2 },
       { l: 'Quiz', ids: ['quiz:'], n: QUIZ.length }
     ];
@@ -193,7 +193,7 @@
 
     var doors = [
       { to: ['comprendre'], ic: IC.learn, t: 'Comprendre', d: 'Le glossaire du coureur et quatre calculateurs.', m: TERMS.length + ' termes' },
-      { to: ['entrainer'], ic: IC.train, t: 'S’entraîner', d: 'L’effort juste, les séances, les plans 5 km, 10 km, semi.', m: SESSIONS.length + ' séances · ' + PLANS.length + ' plans' },
+      { to: ['entrainer'], ic: IC.train, t: 'S’entraîner', d: 'Votre plan personnalisé, l’effort juste, les séances.', m: SESSIONS.length + ' séances · ' + PLANS.length + ' plans' },
       { to: ['preparer'], ic: IC.prep, t: 'Se préparer', d: 'Échauffement, nutrition, chaleur, chaussures et tenue.', m: BODY.length + ' guides · ' + GEAR.length + ' fiches' },
       { to: ['quiz'], ic: IC.quiz, t: 'Tester', d: 'Un quiz par thème, avec explications.', m: QUIZ.reduce(function (n, c) { return n + c.questions.length; }, 0) + ' questions' }
     ];
@@ -228,7 +228,7 @@
     var steps = [];
     if (p.level === 'new') steps.push({ t: 'Allure et effort perçu : les deux bases', to: ['comprendre', 'glossaire', 'rpe'], seen: 'term:rpe' }, { t: 'Le bon effort pour votre footing', to: ['entrainer', 'effort'], seen: 'effort' });
     else steps.push({ t: 'Doser l’effort avec le curseur', to: ['entrainer', 'effort'], seen: 'effort' }, { t: 'Les séances qui vous font progresser', to: ['entrainer', 'seances'] });
-    if (plan) steps.push({ t: 'Votre plan : ' + byId(PLANS, plan).label, to: ['entrainer', 'plans', plan], seen: 'plan:' + plan });
+    if (plan) steps.push({ t: 'Générer mon plan personnalisé', to: ['entrainer', 'plan'], seen: 'planner' }, { t: 'Plan type : ' + byId(PLANS, plan).label, to: ['entrainer', 'plans', plan], seen: 'plan:' + plan });
     if (p.goal === 'learn') steps.push({ t: 'VMA : le moteur du coureur', to: ['comprendre', 'glossaire', 'vma'], seen: 'term:vma' }, { t: 'Calculer sa VMA et ses allures', to: ['comprendre', 'outils', 'vma'], seen: 'tool:vma' });
     steps.push({ t: 'Échauffement de 5 minutes', to: ['preparer', 'corps', 'warmup'], seen: 'body:warmup' }, { t: 'Choisir ses chaussures', to: ['preparer', 'equipement', 'chaussures'], seen: 'shoe' });
     if (p.goal === '10k' || p.goal === '21k') steps.push({ t: 'Nutrition et hydratation', to: ['preparer', 'corps', 'nutrition'], seen: 'body:nutrition' });
@@ -430,7 +430,7 @@
   }
 
   /* ======================= S'ENTRAÎNER ======================= */
-  var TRAIN_SUBS = [['effort', 'Effort'], ['seances', 'Séances'], ['plans', 'Plans'], ['semaine', 'Semaine']];
+  var TRAIN_SUBS = [['plan', 'Mon plan'], ['effort', 'Effort'], ['seances', 'Séances'], ['plans', 'Plans types'], ['semaine', 'Semaine']];
   var sLevel = 'all', curWeek = 'starter';
   var RPE = [
     { n: 1, l: 'Très très facile', talk: 'Vous pourriez chanter.', z: 'Zone 1', s: ['recovery'] },
@@ -447,17 +447,206 @@
   var ZC = { 1: '#9CC8D8', 2: '#4C8F89', 3: '#B9F34A', 4: '#D99A42', 5: '#FF704F' };
 
   function viewTrain(p) {
-    var sub = p[1] || 'effort';
+    var sub = p[1] || 'plan';
     if (sub === 'seances' && p[2]) return viewSession(p[2]);
     if (sub === 'plans' && p[2]) return viewPlan(p[2]);
     var root = h('div', { class: 'view wrap' });
-    root.appendChild(head('S’entraîner', 'Trouvez l’effort juste, choisissez une séance, suivez un plan.'));
+    root.appendChild(head('S’entraîner', 'Générez votre plan, trouvez l’effort juste, choisissez une séance.'));
     root.appendChild(subnav(TRAIN_SUBS, sub, ['entrainer']));
-    if (sub === 'effort') root.appendChild(viewEffort());
+    if (sub === 'plan') root.appendChild(viewPlanner());
+    else if (sub === 'effort') root.appendChild(viewEffort());
     else if (sub === 'seances') root.appendChild(viewSessions());
     else if (sub === 'plans') root.appendChild(h('div', { class: 'stack' }, PLANS.map(function (pl) { return card(['entrainer', 'plans', pl.id], IC.plan, pl.title, 'Objectif : ' + pl.goal, pl.weeks + ' semaines · ' + pl.perWeek, mem.seen['plan:' + pl.id]); })));
     else root.appendChild(viewWeek());
     return root;
+  }
+
+  /* ======================= Générateur de plan ======================= */
+  var GEN = window.NOMA_PLANGEN;
+  var KIND = { build: 'Progression', recovery: 'Semaine légère', taper: 'Affûtage', race: 'Semaine de course' };
+  var dayFmt = function (ts) { return new Date(ts).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  var paceTxt = function (r) { return fmtPace(r[0]) + ' – ' + fmtPace(r[1]) + ' /km'; };
+  var GOAL_OPTS = [['5k', 'Mon 5 km'], ['10k', 'Mon 10 km'], ['21k', 'Un semi-marathon']];
+  var REFUSAL_STEP = { invalid: 3, pain: 6, minor: 6, too_soon: 4, too_hard: 1, past_date: 4 };
+
+  function indicativeBanner(text) {
+    return h('div', { class: 'indic', role: 'note' }, [h('strong', { text: 'Plan indicatif' }), h('span', { text: text || 'Généré à partir de vos réponses. Il ne remplace ni un avis médical ni un coach.' })]);
+  }
+
+  function viewPlanner() {
+    see('planner');
+    var box = h('div', { class: 'planner' });
+    if (!GEN) { box.appendChild(h('p', { class: 'err', text: 'Le générateur de plan n’a pas pu se charger. Rechargez la page.' })); return box; }
+    var pre = mem.path || {};
+    var draft = Object.assign({ daysPerWeek: 3, goal: { '5k': '5k', '10k': '10k', '21k': '21k' }[pre.goal] || null, level: pre.level || null }, mem.planInput || {});
+    var wiz = h('div', { class: 'wiz' });
+
+    function shell(n, title, help) {
+      box.textContent = ''; wiz.textContent = '';
+      wiz.appendChild(h('p', { class: 'wiz__step', text: 'Question ' + n + ' sur 6' }));
+      wiz.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + (n / 6 * 100 - 8) + '%' })]));
+      wiz.appendChild(h('h2', { class: 'wiz__q', text: title }));
+      if (help) wiz.appendChild(h('p', { class: 'lead', text: help }));
+      box.appendChild(indicativeBanner()); box.appendChild(wiz);
+    }
+    function back(n) { return h('button', { type: 'button', class: 'btn btn--small', text: 'Retour', onclick: function () { step(n); } }); }
+    function field(label, el, hint) { return h('label', { class: 'fld' }, [label, el, hint ? h('small', { text: hint }) : null]); }
+    var err = function () { return h('p', { class: 'err', role: 'alert' }); };
+
+    function step(n) {
+      if (n === 1) {
+        shell(1, 'Quel est votre objectif ?');
+        wiz.appendChild(h('div', { class: 'opts' }, GOAL_OPTS.map(function (o) { return h('button', { type: 'button', class: 'opt' + (draft.goal === o[0] ? ' is-sel' : ''), onclick: function () { draft.goal = o[0]; step(2); } }, [h('span', { class: 'opt__t', text: o[1] })]); })));
+      } else if (n === 2) {
+        shell(2, 'Où en êtes-vous aujourd’hui ?');
+        wiz.appendChild(h('div', { class: 'opts' }, LEVELS.map(function (o) { return h('button', { type: 'button', class: 'opt' + (draft.level === o[0] ? ' is-sel' : ''), onclick: function () { draft.level = o[0]; step(3); } }, [h('span', { class: 'opt__t', text: o[1] }), h('span', { class: 'opt__d', text: o[2] })]); })));
+        wiz.appendChild(back(1));
+      } else if (n === 3) {
+        shell(3, 'Votre rythme actuel', 'Combien courez-vous par semaine, et combien de sorties voulez-vous faire ?');
+        var km = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'ex. 15', value: draft.weeklyKm != null ? String(draft.weeklyKm).replace('.', ',') : '', id: 'pl-km' });
+        var days = chipGroup([['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']], String(draft.daysPerWeek), 'Sorties par semaine');
+        onChips(days, function (v) { draft.daysPerWeek = +v; });
+        var e = err();
+        wiz.appendChild(field('Kilomètres courus par semaine (laissez vide si vous ne savez pas)', km));
+        wiz.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fld__l', text: 'Sorties par semaine' }), days]));
+        wiz.appendChild(e);
+        wiz.appendChild(h('div', { class: 'row-actions' }, [back(2), h('button', { type: 'button', class: 'btn btn--primary', text: 'Continuer', onclick: function () {
+          var v = km.value.trim() === '' ? null : parseNum(km.value);
+          if (v !== null && !(v >= 0 && v <= 150)) { setErr(e, 'Entrez un volume entre 0 et 150 km, ou laissez vide.', [km]); return; }
+          draft.weeklyKm = v; step(4);
+        } })]));
+      } else if (n === 4) {
+        shell(4, 'Avez-vous une date de course ?', 'Le plan se termine alors à cette date. Sans date, on propose une durée adaptée à votre niveau.');
+        var tomorrow = new Date(Date.now() + 86400000), iso = tomorrow.getFullYear() + '-' + pad(tomorrow.getMonth() + 1) + '-' + pad(tomorrow.getDate());
+        var dt = h('input', { type: 'date', min: iso, id: 'pl-date', value: draft.raceDate ? (function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); })(new Date(draft.raceDate)) : '' });
+        var e4 = err();
+        wiz.appendChild(field('Date de la course', dt)); wiz.appendChild(e4);
+        wiz.appendChild(h('div', { class: 'row-actions' }, [back(3),
+          h('button', { type: 'button', class: 'btn btn--primary', text: 'Continuer', onclick: function () {
+            var ts = dt.value ? new Date(dt.value + 'T00:00:00').getTime() : null;
+            if (!ts) { setErr(e4, 'Choisissez une date, ou passez cette étape.', [dt]); return; }
+            if (ts < Date.now()) { setErr(e4, 'La date doit être dans le futur.', [dt]); return; }
+            draft.raceDate = ts; step(5);
+          } }),
+          h('button', { type: 'button', class: 'btn btn--small', text: 'Pas de date précise', onclick: function () { draft.raceDate = null; step(5); } })]));
+      } else if (n === 5) {
+        shell(5, 'Vos allures (facultatif)', 'Un temps récent ou votre VMA permettent de calculer des allures estimées. Sans ça, le plan indique l’effort à viser sur 10.');
+        var dsel = h('select', { id: 'pl-d' }, [['1', '1 km'], ['3', '3 km'], ['5', '5 km'], ['10', '10 km'], ['21.0975', 'Semi-marathon']].map(function (o) { return h('option', { value: o[0], text: o[1], selected: (draft.recentTime && String(draft.recentTime.distanceKm) === o[0]) || (!draft.recentTime && o[0] === '5') ? true : null }); }));
+        var tm = h('input', { type: 'text', placeholder: 'ex. 27:30', id: 'pl-t', value: draft.recentTime ? fmtTime(draft.recentTime.seconds) : '' });
+        var vm = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'ex. 14,5', id: 'pl-vma', value: draft.vmaKmh != null ? String(draft.vmaKmh).replace('.', ',') : '' });
+        var e5 = err();
+        wiz.appendChild(h('div', { class: 'row' }, [field('Distance d’un effort récent', dsel), field('Temps réalisé (mm:ss ou h:mm:ss)', tm)]));
+        wiz.appendChild(field('Ou votre VMA connue (km/h)', vm, 'Pas de VMA ? Le calculateur de l’onglet Comprendre vous aide à la mesurer.'));
+        wiz.appendChild(e5);
+        wiz.appendChild(h('div', { class: 'row-actions' }, [back(4),
+          h('button', { type: 'button', class: 'btn btn--primary', text: 'Continuer', onclick: function () {
+            draft.recentTime = null; draft.vmaKmh = null;
+            if (tm.value.trim()) { var s = parseTime(tm.value); if (!(s >= 60)) { setErr(e5, 'Temps invalide : essayez 27:30 ou 1:02:10.', [tm]); return; } draft.recentTime = { distanceKm: parseFloat(dsel.value), seconds: s }; }
+            if (vm.value.trim()) { var v = parseNum(vm.value); if (!(v >= 8 && v <= 25)) { setErr(e5, 'La VMA doit être comprise entre 8 et 25 km/h.', [vm]); return; } draft.vmaKmh = v; }
+            step(6);
+          } }),
+          h('button', { type: 'button', class: 'btn btn--small', text: 'Passer', onclick: function () { draft.recentTime = null; draft.vmaKmh = null; step(6); } })]));
+      } else {
+        shell(6, 'Votre santé d’abord', 'Deux dernières informations pour que le plan reste prudent.');
+        var pain = h('input', { type: 'checkbox', id: 'pl-pain' }), age = h('input', { type: 'text', inputmode: 'numeric', placeholder: 'ex. 35', id: 'pl-age', value: draft.age != null ? String(draft.age) : '' });
+        var e6 = err();
+        wiz.appendChild(h('label', { class: 'chk chk--block' }, [pain, 'J’ai une douleur ou une blessure en ce moment']));
+        wiz.appendChild(field('Votre âge (facultatif)', age));
+        wiz.appendChild(e6);
+        wiz.appendChild(h('div', { class: 'row-actions' }, [back(5), h('button', { type: 'button', class: 'btn btn--primary', text: 'Générer mon plan', onclick: function () {
+          var a = age.value.trim() === '' ? null : parseInt(age.value, 10);
+          if (a !== null && !(a >= 5 && a <= 100)) { setErr(e6, 'Entrez un âge valide, ou laissez vide.', [age]); return; }
+          draft.age = a; draft.painNow = pain.checked; generate();
+        } })]));
+      }
+    }
+
+    function generate() {
+      var input = { goal: draft.goal, level: draft.level, weeklyKm: draft.weeklyKm == null ? null : draft.weeklyKm, daysPerWeek: draft.daysPerWeek, raceDate: draft.raceDate || null, recentTime: draft.recentTime || null, vmaKmh: draft.vmaKmh == null ? null : draft.vmaKmh, age: draft.age == null ? null : draft.age, painNow: !!draft.painNow, startDate: Date.now() };
+      var r = GEN.generatePlan(input);
+      if (!r.ok) { track('plan_refused', r.code); return refusal(r); }
+      mem.planInput = input; save(); track('plan_generated', input.goal + ':' + input.level + ':' + r.plan.weeks.length);
+      result();
+    }
+
+    function refusal(r) {
+      box.textContent = '';
+      var acts = [h('button', { type: 'button', class: 'btn btn--primary', text: 'Modifier mes réponses', onclick: function () { step(REFUSAL_STEP[r.code] || 1); } })];
+      if (r.code === 'too_hard') acts.push(h('a', { class: 'btn btn--small', href: route(['entrainer', 'plans', 'p5']), text: 'Voir le plan 5 km' }));
+      box.appendChild(h('div', { class: 'wiz' }, [h('p', { class: 'eyebrow', text: 'Plan non généré' }), h('h2', { class: 'wiz__q', text: 'On préfère être prudents' }), h('p', { class: 'def', text: r.message }), h('div', { class: 'row-actions' }, acts)]));
+    }
+
+    function result() {
+      var input = mem.planInput, r = GEN.generatePlan(input, input.startDate);
+      if (!r.ok) { mem.planInput = null; save(); step(1); return; }
+      var plan = r.plan, now = Date.now(), cur = 0;
+      plan.weeks.forEach(function (w, i) { if (w.startsAt <= now) cur = i; });
+      box.textContent = '';
+      box.appendChild(indicativeBanner());
+      var goalLbl = { '5k': '5 km', '10k': '10 km', '21k': 'semi-marathon' }[plan.goal];
+      box.appendChild(h('h2', { class: 'planner__t', text: 'Votre plan ' + goalLbl }));
+      var stats = [['Durée', plan.weeks.length + ' semaines'], ['Sorties', plan.daysPerWeek + ' par semaine'], ['Pic hebdo', '≈ ' + Math.round(plan.peakKm) + ' km']];
+      if (plan.vmaKmh) stats.push(['VMA estimée', String(plan.vmaKmh).replace('.', ',') + ' km/h']);
+      box.appendChild(h('dl', { class: 'stats stats--auto' }, stats.map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
+      if (plan.warnings.length) box.appendChild(h('div', { class: 'warn' }, [h('strong', { text: 'À savoir' }), list(plan.warnings)]));
+
+      var strip = h('div', { class: 'wkstrip', role: 'group', 'aria-label': 'Choisir une semaine' });
+      var view = h('div', { class: 'wk', 'aria-live': 'polite' });
+      function paint() {
+        strip.textContent = ''; view.textContent = '';
+        plan.weeks.forEach(function (w, i) {
+          strip.appendChild(h('button', { type: 'button', class: 'wkb wkb--' + w.kind + (i === cur ? ' is-on' : ''), 'aria-pressed': String(i === cur), 'aria-label': 'Semaine ' + (i + 1) + ', ' + KIND[w.kind], onclick: function () { cur = i; paint(); }, text: 'S' + (i + 1) }));
+        });
+        var w = plan.weeks[cur];
+        view.appendChild(h('div', { class: 'wk__head' }, [h('h3', { text: 'Semaine ' + (cur + 1) + ' sur ' + plan.weeks.length }), h('span', { class: 'wk__kind wk__kind--' + w.kind, text: KIND[w.kind] })]));
+        view.appendChild(h('p', { class: 'wk__sub', text: 'Du ' + new Date(w.startsAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' · volume visé ≈ ' + Math.round(w.targetKm) + ' km' + (w.kind === 'race' ? ' (hors course)' : '') }));
+        if (!w.sessions.length) view.appendChild(h('p', { class: 'foot', text: 'Aucune sortie prévue cette semaine : le plan commence plus tard dans la semaine.' }));
+        w.sessions.forEach(function (s) {
+          var meta = [s.minutes != null ? s.minutes + ' min' : null, s.km != null ? '≈ ' + String(s.km).replace('.', ',') + ' km' : null, 'effort ' + s.rpe + ' / 10'].filter(Boolean).join(' · ');
+          var fiche = byId(SESSIONS, s.type);
+          view.appendChild(h('article', { class: 'psess psess--' + s.type }, [
+            h('p', { class: 'psess__d', text: dayFmt(s.date) }),
+            h('h4', { text: s.title }),
+            h('p', { class: 'psess__m', text: meta }),
+            s.paceRange ? h('p', { class: 'psess__p', text: 'Allure estimée : ' + paceTxt(s.paceRange) }) : null,
+            h('p', { text: s.detail }),
+            s.note ? h('p', { class: 'psess__n', text: s.note }) : null,
+            fiche ? h('a', { class: 'psess__l', href: route(['entrainer', 'seances', s.type]), text: 'Voir la fiche de cette séance' }) : null
+          ]));
+        });
+        view.appendChild(h('div', { class: 'pager' }, [
+          cur > 0 ? h('button', { type: 'button', class: 'pager__a', onclick: function () { cur--; paint(); window.scrollTo(0, 0); } }, [h('small', { text: 'Précédent' }), h('span', { text: 'Semaine ' + cur })]) : h('span'),
+          cur < plan.weeks.length - 1 ? h('button', { type: 'button', class: 'pager__a pager__a--next', onclick: function () { cur++; paint(); window.scrollTo(0, 0); } }, [h('small', { text: 'Suivant' }), h('span', { text: 'Semaine ' + (cur + 2) })]) : h('span')
+        ]));
+      }
+      box.appendChild(strip); box.appendChild(view); paint();
+
+      var msg = h('p', { class: 'foot', role: 'status' });
+      box.appendChild(h('div', { class: 'row-actions' }, [
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Copier le plan en texte', onclick: function () {
+          var txt = planText(plan);
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Plan copié.'; }, function () { msg.textContent = 'Copie impossible sur cet appareil.'; });
+          else msg.textContent = 'Copie impossible sur cet appareil.';
+          track('plan_copied');
+        } }),
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon plan', onclick: function () { draft = Object.assign({ daysPerWeek: 3 }, mem.planInput); step(1); } })
+      ]));
+      box.appendChild(msg);
+      box.appendChild(h('p', { class: 'legal', text: plan.disclaimer }));
+    }
+
+    if (mem.planInput) result(); else step(draft.goal ? (draft.level ? 3 : 2) : 1);
+    return box;
+  }
+
+  function planText(plan) {
+    var out = ['Plan indicatif NOMA Training : ' + plan.weeks.length + ' semaines', plan.disclaimer, ''];
+    plan.weeks.forEach(function (w) {
+      out.push('Semaine ' + (w.index + 1) + ' (' + KIND[w.kind] + ', ≈ ' + Math.round(w.targetKm) + ' km)');
+      w.sessions.forEach(function (s) { out.push('  ' + dayFmt(s.date) + ' : ' + s.title + (s.minutes != null ? ', ' + s.minutes + ' min' : '') + (s.km != null ? ', ≈ ' + s.km + ' km' : '') + (s.paceRange ? ', ' + paceTxt(s.paceRange) : '') + ', effort ' + s.rpe + '/10'); });
+      out.push('');
+    });
+    return out.join('\n');
   }
 
   function viewEffort() {
