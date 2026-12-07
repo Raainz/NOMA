@@ -127,8 +127,8 @@ function scenarios(L) {
       await intro(page);
       await tap(page, tab(page, 'comprendre'), 700);
       await cap(page, t('24 termes expliqués simplement', '24 terms explained simply'), 1200);
-      await type(page, page.locator('#gl-q'), t('seuil', 'threshold'), 900);
-      await cap(page, t('Cherche un mot', 'Search for a word'), 800);
+      await cap(page, t('Cherche un mot', 'Search for a word'), 900);
+      await type(page, page.locator('#gl-q'), t('seuil', 'threshold'), 1100);
       await tap(page, page.locator('.rowcard').first(), 900);
       await cap(page, t('Définition, pourquoi c’est important, comment le mesurer', 'Definition, why it matters, how to measure it'), 1800);
       await scroll(page, 360, 1400); await scroll(page, 360, 1400);
@@ -136,6 +136,7 @@ function scenarios(L) {
       await tap(page, page.locator('a.back'), 700);
       await tap(page, page.locator('.seg a', { hasText: t('Outils', 'Tools') }), 700);
       await cap(page, t('Et des calculateurs pour mettre en chiffres', 'And calculators to put it into numbers'), 1500);
+      await cap(page, t('Ouvre le calculateur de VMA', 'Open the MAS calculator'), 900);
       await tap(page, page.locator('.rowcard').nth(3), 900);
       await cap(page, t('Entre ton test : tes allures sortent toutes seules', 'Enter your test: your paces come out by themselves'), 1400);
       await page.locator('input[name="dist"]').fill(''); await type(page, page.locator('input[name="dist"]'), '1650', 700);
