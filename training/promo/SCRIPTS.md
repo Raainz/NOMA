@@ -1,0 +1,112 @@
+# WikiRun by NOMA — scripts de contenus (Reels / TikTok / Shorts)
+
+**Ligne éditoriale** : « le guide à voir sans être surmené ». Ton calme, concret, jamais culpabilisant. On enlève du bruit, on ne rajoute pas de pression.
+**Format** : vertical 9:16, 20 à 45 secondes, lisible **sans le son** (texte à l’écran), voix off facultative. Un seul message par vidéo, un seul appel à l’action.
+**Appel à l’action unique** : « Génère ton plan indicatif (lien en bio) » ou « Prévenez-moi du lancement » une fois le formulaire en place.
+
+> Avant publication : faire relire les scripts santé (4, 6, 7, 9) par un coach ou un kiné. Ne jamais dire « adapté à vous » ni « coach virtuel » : le plan est **indicatif**. Si un créateur est rémunéré ou reçoit un avantage, la mention « collaboration commerciale » / « publicité » doit être claire et visible.
+
+---
+
+## Les 5 vidéos de démonstration (générées dans `promo/out/`, dossier non versionné)
+
+| # | Fichier | Durée | Message |
+|---|---|---|---|
+| D1 | `plan-en-2-minutes` | ≈ 50 s | Générer son plan en six questions, le voir semaine par semaine, en calendrier, imprimable |
+| D2 | `comprendre-un-mot` | ≈ 45 s | Chercher un mot, lire la fiche, utiliser le calculateur de VMA |
+| D3 | `quelle-chaussure` | ≈ 45 s | Quatre questions, un type de chaussure (aucune marque) |
+| D4 | `que-mettre-meteo` | ≈ 40 s | Régler la température, obtenir la tenue |
+| D5 | `mon-parcours` | ≈ 35 s | Deux questions, un parcours de lecture dans le bon ordre |
+
+Chaque vidéo existe en **français** (`fr-…`) et en **anglais** (`en-…`). Elles sont sous-titrées dans l’image, sans son. Musique : une piste calme et libre de droits, volume bas, ajoutée dans l’outil de montage de la plateforme.
+Pour les refaire après une modification du site : `node promo/record.js all <url> <dossier>`.
+
+**Texte de publication type (D1)** : « Courir sans te noyer dans les chiffres ? Six questions, un plan indicatif semaine par semaine, imprimable. Gratuit, sans compte. Lien en bio. »
+
+---
+
+## 10 scripts de contenus
+
+### 1. « Ce que tu peux ignorer quand tu débutes »
+- **Hook (0–3 s)** : « Tu débutes ? Voilà 5 chiffres que ta montre affiche… et que tu peux ignorer. »
+- **Corps** : à l’écran, une liste qui se barre : VO2max, dérive cardiaque, cadence, charge d’entraînement, vitesse max. Puis : « Garde seulement 2 choses : l’allure facile et la régularité. »
+- **Voix off** : « Les autres chiffres viendront plus tard, ou jamais. Courir doit rester simple. »
+- **Fin / CTA** : « Les fiches expliquées simplement : lien en bio. »
+- **Source dans le site** : Comprendre → Glossaire.
+
+### 2. « Le test de la parole »
+- **Hook** : « Un seul test pour savoir si tu cours trop vite. »
+- **Corps** : démonstration à la caméra, en marchant ou en courant doucement : « Si tu peux parler en phrases entières, c’est bon. Si tu ne peux dire que des mots isolés, ralentis. »
+- **Texte à l’écran** : « Phrases entières = allure d’endurance ».
+- **CTA** : « Trouve ton effort sur 10 avec le curseur : lien en bio. »
+- **Source** : S’entraîner → Effort (curseur de 1 à 10).
+
+### 3. « 80 % de tes sorties devraient être faciles »
+- **Hook** : « Courir plus vite tout le temps ne te fait pas progresser. »
+- **Corps** : schéma animé d’une semaine : quatre jours faciles pour une séance exigeante. « Repère courant : environ 80 % du volume en facile. »
+- **Message** : « Facile, c’est ce qui construit l’endurance sans t’épuiser. »
+- **CTA** : « La semaine type en un coup d’œil : lien en bio. »
+- **Source** : S’entraîner → Semaine, « Cinq règles qui valent de l’or ».
+
+### 4. « La règle des 10 % »
+- **Hook** : « Tu veux courir plus ? Voilà comment ne pas te blesser. »
+- **Corps** : exemple chiffré : 20 km cette semaine, 22 km la suivante au maximum. « Pas plus de 10 % d’une semaine à l’autre, et une semaine légère toutes les 3 à 4 semaines. »
+- **Mention** : « Repère courant, pas une loi. En cas de douleur, lève le pied. »
+- **CTA** : « Un plan qui applique ça pour toi : lien en bio. »
+- **Source** : glossaire « Volume », générateur de plan.
+- ⚠ À valider par un pro avant diffusion.
+
+### 5. « Mythe : il faut courir vite pour progresser »
+- **Hook** : « On t’a menti sur la vitesse. »
+- **Corps** : mythe / réalité en deux cartes. Mythe : « Plus c’est dur, mieux c’est. » Réalité : « La régularité bat l’intensité. Quatre sorties de 30 minutes valent souvent mieux qu’une sortie de deux heures. »
+- **Fin** : « Reprends à ton rythme, sans culpabiliser. »
+- **Source** : glossaire « Fréquence et régularité ».
+
+### 6. « Ta première course : 5 km en 8 semaines »
+- **Hook** : « De la marche aux 5 km, sans te forcer. »
+- **Corps** : montrer le plan type : semaine 1 = 8 × (1 min de course, 2 min de marche). « Si une semaine est trop dure, répète-la. Il n’y a pas d’échéance. »
+- **Mention santé** : « Un avis médical est conseillé avant de reprendre, surtout après une longue pause. »
+- **CTA** : « Ton plan indicatif en 2 minutes : lien en bio. »
+- **Source** : Plans types → 5 km, générateur.
+- ⚠ À valider par un pro.
+
+### 7. « Courir quand il fait chaud »
+- **Hook** : « 30 °C. Tu cours quand même ? Lis ça avant. »
+- **Corps** : quatre gestes : courir tôt ou tard, ralentir (15 à 30 s de plus au kilomètre est normal), s’habiller clair, emporter de l’eau. Puis les signes d’alerte : vertiges, nausées, frissons malgré la chaleur → on s’arrête.
+- **Fin** : « Un jour trop chaud, ne pas courir est aussi une bonne décision. »
+- **Source** : Se préparer → Corps → Courir sous la chaleur.
+- ⚠ À valider par un pro. Message sécurité : appeler les secours en cas de confusion ou de malaise.
+
+### 8. « Que mettre selon la météo ? »
+- **Hook** : « Il fait 15 °C. Tu t’habilles comment ? »
+- **Corps** : règle d’or : « Habille-toi comme s’il faisait 10 °C de plus. Tu dois avoir un peu frais au départ. » Démo du curseur météo de l’application.
+- **CTA** : « Compose ta tenue en 10 secondes : lien en bio. »
+- **Source** : Se préparer → Équipement → Météo (démo D4).
+
+### 9. « Choisir ses chaussures sans se faire avoir »
+- **Hook** : « Ne choisis pas tes chaussures sur la marque. »
+- **Corps** : trois conseils : essaie-les en fin de journée, garde 0,5 à 1 cm devant les orteils, le critère n°1 est le confort au premier essai. « Compter environ 600 à 800 km de durée de vie. »
+- **CTA** : « Quatre questions, un type de chaussure : lien en bio. »
+- **Source** : Se préparer → Chaussures (démo D3).
+- ⚠ Aucune marque nommée, aucun modèle : c’est un parti pris à garder.
+
+### 10. « Un mot par jour »
+- **Hook** : « Le mot de running du jour : [allure / VMA / seuil / RPE…]. »
+- **Corps** : format série : une définition en une phrase, pourquoi c’est important, comment le mesurer, toujours dans le même gabarit visuel.
+- **CTA** : « 24 mots expliqués simplement : lien en bio. »
+- **Source** : le « mot du jour » de l’accueil. Un script réutilisable pour 24 vidéos.
+
+---
+
+## Calendrier de publication conseillé (6 semaines)
+
+- **Semaines 1–2** : D1 puis D2, un script par jour ouvré (1, 2, 3, 5, 10).
+- **Semaines 3–4** : D3, D4, puis les scripts 6, 8, 9. Contacter les micro-créateurs (coachs, kinés, coureurs débutants) avec D1 en démonstration.
+- **Semaines 5–6** : scripts santé (4, 7) une fois validés, reprise des meilleurs formats, questions du public.
+
+## À mesurer à chaque publication
+
+- Part de visiteurs qui arrivent sur le site (clics lien en bio).
+- Part qui génère un plan (événement `plan_generated`).
+- Inscriptions « prévenez-moi du lancement ».
+- Le commentaire qui revient le plus : c’est le prochain script.

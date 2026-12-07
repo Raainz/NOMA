@@ -1,0 +1,205 @@
+import { estimateVma, generatePlan, GeneratedPlan, PlanInput, PlanResult, toPlannedRuns } from '../app/plan/planGenerator';
+import { validateDraft } from '../app/plan/plannedRuns';
+
+// Wednesday 10 June 2026, local time.
+const NOW = new Date(2026, 5, 10, 12, 0, 0).getTime();
+const day = (y: number, m: number, d: number) => new Date(y, m - 1, d).getTime();
+const base: PlanInput = { goal: '10k', level: 'reg', weeklyKm: 20, daysPerWeek: 4, startDate: NOW };
+
+function plan(input: Partial<PlanInput> = {}): GeneratedPlan {
+  const r: PlanResult = generatePlan({ ...base, ...input }, NOW);
+  if (!r.ok) throw new Error(`expected a plan, got ${r.code}: ${r.message}`);
+  return r.plan;
+}
+const code = (input: Partial<PlanInput>) => {
+  const r = generatePlan({ ...base, ...input }, NOW);
+  return r.ok ? 'ok' : r.code;
+};
+
+describe('language', () => {
+  it('generates English texts on request and French by default', () => {
+    const en = plan({ lang: 'en' });
+    expect(en.disclaimer).toMatch(/Indicative plan/);
+    expect(en.weeks[0].sessions[0].title).not.toMatch(/Footing|Sortie|Fractionné/);
+    expect(plan().disclaimer).toMatch(/Plan indicatif/);
+    const r = generatePlan({ ...base, lang: 'en', painNow: true }, NOW);
+    expect(r.ok === false && r.message).toMatch(/pain or an injury/);
+  });
+});
+
+describe('safety refusals', () => {
+  it('refuses when there is pain or an injury', () => expect(code({ painNow: true })).toBe('pain'));
+  it('refuses minors', () => expect(code({ age: 15 })).toBe('minor'));
+  it('refuses a half marathon for a beginner', () => expect(code({ goal: '21k', level: 'new' })).toBe('too_hard'));
+  it('refuses a race that is too close', () => expect(code({ raceDate: day(2026, 6, 28) })).toBe('too_soon'));
+  it('accepts a one-month preparation with a short-preparation warning', () => {
+    const p = plan({ raceDate: day(2026, 7, 5) });
+    expect(p.weeks.length).toBeGreaterThanOrEqual(4);
+    expect(p.warnings.some((w) => w.includes('Préparation courte'))).toBe(true);
+  });
+  it('refuses a race date in the past', () => expect(code({ raceDate: day(2026, 6, 1) })).toBe('past_date'));
+  it('accepts a slow recent time without paces instead of refusing', () => {
+    const p = plan({ recentTime: { distanceKm: 5, seconds: 45 * 60 } });
+    expect(p.paceSource).toBe('none');
+  });
+  it('refuses invalid inputs', () => {
+    expect(code({ daysPerWeek: 7 })).toBe('invalid');
+    expect(code({ weeklyKm: -3 })).toBe('invalid');
+    expect(code({ vmaKmh: 40 })).toBe('invalid');
+    expect(code({ recentTime: { distanceKm: 5, seconds: 60 } })).toBe('invalid');
+    expect(code({ goal: '42k' as never })).toBe('invalid');
+  });
+  it('needs at least about a month, even for a beginner aiming at 10 km', () => {
+    expect(code({ level: 'new', weeklyKm: 4, raceDate: day(2026, 6, 28) })).toBe('too_soon');
+    expect(code({ level: 'new', weeklyKm: 4, raceDate: day(2026, 7, 26) })).toBe('ok');
+  });
+});
+
+describe('volume progression', () => {
+  const p = plan();
+  const build = p.weeks.filter((w) => w.kind === 'build');
+
+  it('never grows more than 10 % between build weeks', () => {
+    for (let i = 1; i < build.length; i++) expect(build[i].targetKm).toBeLessThanOrEqual(build[i - 1].targetKm * 1.1 + 0.05);
+  });
+  it('places a lighter week every 4th week', () => {
+    const rec = p.weeks.filter((w) => w.kind === 'recovery');
+    expect(rec.length).toBeGreaterThan(0);
+    for (const w of rec) {
+      expect((w.index + 1) % 4).toBe(0);
+      expect(w.targetKm).toBeLessThan(p.weeks[w.index - 1].targetKm);
+    }
+  });
+  it('finishes with a race week at about half the volume', () => {
+    const last = p.weeks[p.weeks.length - 1];
+    expect(last.kind).toBe('race');
+    expect(last.targetKm).toBeLessThan(build[build.length - 1].targetKm * 0.6);
+    expect(last.sessions[last.sessions.length - 1].type).toBe('race');
+  });
+  it('adds a taper week before a half marathon', () => {
+    const q = plan({ goal: '21k', weeklyKm: 25, daysPerWeek: 4 });
+    expect(q.weeks[q.weeks.length - 2].kind).toBe('taper');
+  });
+  it('starts at the current volume', () => {
+    expect(p.weeks[0].targetKm).toBeCloseTo(20, 0);
+  });
+  it('raises an unrealistically low volume to what the chosen days need', () => {
+    const q = plan({ weeklyKm: 1, daysPerWeek: 4 });
+    for (const s of q.weeks[0].sessions) expect(s.minutes).toBeGreaterThanOrEqual(20);
+  });
+  it('caps the long run', () => {
+    const q = plan({ goal: '5k', weeklyKm: 40, daysPerWeek: 3 });
+    for (const w of q.weeks) for (const s of w.sessions) if (s.type === 'long') expect(s.km as number).toBeLessThanOrEqual(8.5);
+  });
+});
+
+describe('session layout', () => {
+  it('has at most one session per day and no more than the chosen number per week', () => {
+    for (const days of [2, 3, 4, 5]) {
+      const p = plan({ daysPerWeek: days, weeklyKm: 25 });
+      for (const w of p.weeks) {
+        expect(w.sessions.length).toBeLessThanOrEqual(days + (w.kind === 'race' ? 1 : 0));
+        expect(new Set(w.sessions.map((s) => s.date)).size).toBe(w.sessions.length);
+      }
+    }
+  });
+  it('keeps most sessions easy', () => {
+    const p = plan({ daysPerWeek: 4 });
+    const all = p.weeks.flatMap((w) => w.sessions);
+    const hard = all.filter((s) => ['tempo', 'short', 'long-intervals', 'race-pace'].includes(s.type)).length;
+    expect(hard / all.length).toBeLessThanOrEqual(0.35);
+  });
+  it('gives a beginner no hard session and a run/walk note at first', () => {
+    const p = plan({ goal: '5k', level: 'new', weeklyKm: 3, daysPerWeek: 3 });
+    const types = new Set(p.weeks.flatMap((w) => w.sessions.map((s) => s.type)));
+    for (const t of ['tempo', 'short', 'long-intervals', 'race-pace']) expect(types.has(t as never)).toBe(false);
+    expect(p.weeks[0].sessions.some((s) => s.note && /marche/.test(s.note))).toBe(true);
+  });
+  it('is deterministic', () => {
+    expect(JSON.stringify(plan())).toBe(JSON.stringify(plan()));
+  });
+});
+
+describe('dates', () => {
+  it('puts the race on its day, with a rest day before and nothing after', () => {
+    const raceDay = day(2026, 8, 9); // Sunday
+    const p = plan({ raceDate: raceDay });
+    const last = p.weeks[p.weeks.length - 1];
+    const race = last.sessions[last.sessions.length - 1];
+    expect(race.type).toBe('race');
+    expect(race.date).toBe(raceDay);
+    expect(new Date(race.date).getDay()).toBe(0);
+    for (const s of last.sessions.slice(0, -1)) expect(s.date).toBeLessThan(day(2026, 8, 8));
+    expect(p.raceDate).toBe(raceDay);
+  });
+  it('handles a race in mid-week', () => {
+    const raceDay = day(2026, 8, 5); // Wednesday
+    const p = plan({ raceDate: raceDay });
+    const last = p.weeks[p.weeks.length - 1];
+    expect(last.sessions[last.sessions.length - 1].date).toBe(raceDay);
+    expect(last.sessions.every((s) => s.date <= raceDay)).toBe(true);
+    expect(last.sessions.some((s) => s.date === day(2026, 8, 4))).toBe(false);
+  });
+  it('plans nothing before the start day in the first week', () => {
+    const p = plan();
+    for (const s of p.weeks[0].sessions) expect(s.date).toBeGreaterThanOrEqual(day(2026, 6, 10));
+  });
+  it('starts later when the race is far away, and says so', () => {
+    const p = plan({ raceDate: day(2027, 6, 6) });
+    expect(p.weeks.length).toBe(16);
+    expect(p.weeks[0].startsAt).toBeGreaterThan(NOW + 30 * 86_400_000);
+    expect(p.warnings.join(' ')).toMatch(/plus tard/);
+  });
+  it('uses a default length without a race date', () => {
+    expect(plan().weeks.length).toBe(8);
+    expect(plan({ goal: '21k', weeklyKm: 25 }).weeks.length).toBe(12);
+  });
+});
+
+describe('paces', () => {
+  it('estimates the VMA from a recent time', () => {
+    expect(estimateVma(5, 25 * 60)).toBeCloseTo(12 / 0.93, 1);
+    expect(estimateVma(5, 30)).toBeNull();
+  });
+  it('gives pace ranges only when data is known, fast before slow', () => {
+    const none = plan();
+    expect(none.paceSource).toBe('none');
+    expect(none.warnings.join(' ')).toMatch(/Sans VMA/);
+    for (const s of none.weeks.flatMap((w) => w.sessions)) expect(s.paceRange).toBeNull();
+
+    const withTime = plan({ recentTime: { distanceKm: 5, seconds: 27 * 60 } });
+    expect(withTime.paceSource).toBe('recent-time');
+    const easy = withTime.weeks.flatMap((w) => w.sessions).find((s) => s.type === 'easy')!;
+    expect(easy.paceRange![0]).toBeLessThan(easy.paceRange![1]);
+    const tempo = withTime.weeks.flatMap((w) => w.sessions).find((s) => s.type === 'tempo')!;
+    expect(tempo.paceRange![1]).toBeLessThan(easy.paceRange![0]);
+  });
+  it('prefers a given VMA over a recent time', () => {
+    const p = plan({ vmaKmh: 15, recentTime: { distanceKm: 5, seconds: 40 * 60 } });
+    expect(p.paceSource).toBe('vma');
+    expect(p.vmaKmh).toBe(15);
+  });
+});
+
+describe('plan metadata and export', () => {
+  it('is always marked as indicative', () => {
+    const p = plan();
+    expect(p.indicative).toBe(true);
+    expect(p.disclaimer).toMatch(/indicatif/);
+  });
+  it('warns beginners and people over 40 to seek medical advice', () => {
+    expect(plan({ goal: '5k', level: 'new', weeklyKm: 3, daysPerWeek: 3 }).warnings.join(' ')).toMatch(/avis médical/);
+    expect(plan({ age: 45 }).warnings.join(' ')).toMatch(/avis médical/);
+    expect(plan({ age: 30 }).warnings.join(' ')).not.toMatch(/avis médical/);
+  });
+  it('exports future sessions as valid planned runs', () => {
+    const p = plan({ raceDate: day(2026, 8, 9) });
+    const runs = toPlannedRuns(p, { hour: 18, reminderMinutes: 60, from: NOW });
+    expect(runs.length).toBeGreaterThan(10);
+    for (const r of runs) {
+      expect(r.startsAt).toBeGreaterThan(NOW);
+      expect(validateDraft(r, NOW)).toBeNull();
+    }
+    expect(toPlannedRuns(p, { from: day(2030, 1, 1) })).toHaveLength(0);
+  });
+});
