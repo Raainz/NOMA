@@ -29,3 +29,14 @@ définir avant `app.js` dans `index.html` :
 `shoe_result`, `quiz_done`, `plan_generated`, `plan_refused`, `plan_copied`, `screen`, `path_created`, `tool_open`, `session_open`, `weather_open` (envoyés par `navigator.sendBeacon`, JSON `{e, d, t}`).
 
 Contenu éducatif : ne remplace pas un avis médical ni un accompagnement professionnel.
+
+
+## Langues (FR / EN)
+
+Bouton FR | EN dans l’en-tête (choix mémorisé dans `localStorage`, clé `noma-training-lang`, puis rechargement). Le français est la langue source ; l’anglais s’ajoute par-dessus :
+
+- `data.en.js`, `content.en.js` : textes anglais, fusionnés par `id` sur les objets français (`applyLocale` dans `app.js`).
+- `i18n.en.js` : textes d’interface, clé = chaîne française de `app.js` (`{0}` = valeur insérée par `F()`).
+- Générateur de plan : option `lang: 'en'` dans `PlanInput` (textes anglais générés par `app/plan/planGenerator.ts`).
+
+Pour ajouter un texte : l’écrire en français dans `app.js`, puis ajouter sa traduction dans `i18n.en.js`.

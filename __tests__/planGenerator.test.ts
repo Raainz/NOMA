@@ -16,6 +16,17 @@ const code = (input: Partial<PlanInput>) => {
   return r.ok ? 'ok' : r.code;
 };
 
+describe('language', () => {
+  it('generates English texts on request and French by default', () => {
+    const en = plan({ lang: 'en' });
+    expect(en.disclaimer).toMatch(/Indicative plan/);
+    expect(en.weeks[0].sessions[0].title).not.toMatch(/Footing|Sortie|Fractionné/);
+    expect(plan().disclaimer).toMatch(/Plan indicatif/);
+    const r = generatePlan({ ...base, lang: 'en', painNow: true }, NOW);
+    expect(r.ok === false && r.message).toMatch(/pain or an injury/);
+  });
+});
+
 describe('safety refusals', () => {
   it('refuses when there is pain or an injury', () => expect(code({ painNow: true })).toBe('pain'));
   it('refuses minors', () => expect(code({ age: 15 })).toBe('minor'));

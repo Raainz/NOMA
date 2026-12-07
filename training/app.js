@@ -9,6 +9,40 @@
   var GEAR = window.NOMA_GEAR, DRESS = window.NOMA_DRESS, QUIZ = window.NOMA_QUIZ;
   var byId = function (arr, id) { return arr.filter(function (x) { return x.id === id; })[0]; };
 
+  /* ======================= Langue (FR / EN) ======================= */
+  var LANG = 'fr';
+  try { LANG = localStorage.getItem('noma-training-lang') === 'en' ? 'en' : 'fr'; } catch (e) { /* ignoré */ }
+  var UI = window.NOMA_UI_EN || {}, EN = window.NOMA_EN || {};
+  var LOC = LANG === 'en' ? 'en-GB' : 'fr-FR', COMMA = LANG === 'en' ? '.' : ',';
+  function T(s) { return LANG === 'en' && typeof s === 'string' && Object.prototype.hasOwnProperty.call(UI, s) ? UI[s] : s; }
+  function F(tpl) { var a = arguments; return T(tpl).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1]; }); }
+  function applyLocale() {
+    if (LANG !== 'en') return;
+    var by = function (o, id) { return (o && o[id]) || {}; };
+    TERMS.forEach(function (t) { Object.assign(t, by(EN.terms, t.id)); });
+    CATS.forEach(function (c) { if (EN.cats && EN.cats[c.id]) c.label = EN.cats[c.id]; });
+    SESSIONS.forEach(function (x) { Object.assign(x, by(EN.sessions, x.id)); });
+    Object.keys(WEEKS).forEach(function (k) {
+      var e = by(EN.weeks, k), w = WEEKS[k]; if (e.label) { w.label = e.label; w.note = e.note; }
+      w.days.forEach(function (d, i) { if (e.days) d.s = e.days[i]; if (EN.days) d.d = EN.days[i]; });
+    });
+    PLANS.forEach(function (x) { Object.assign(x, by(EN.plans, x.id)); });
+    BODY.forEach(function (x) { Object.assign(x, by(EN.body, x.id)); });
+    if (EN.shoe) {
+      SHOE.questions.forEach(function (q, i) { var e = EN.shoe.questions[i]; q.q = e.q; q.a.forEach(function (o, j) { o[1] = e.a[j]; }); });
+      Object.keys(SHOE.results).forEach(function (k) { Object.assign(SHOE.results[k], EN.shoe.results[k]); });
+      SHOE.tips = EN.shoe.tips;
+    }
+    GEAR.forEach(function (x) { Object.assign(x, by(EN.gear, x.id)); });
+    if (EN.dress) Object.assign(DRESS, EN.dress);
+    QUIZ.forEach(function (c) {
+      var e = by(EN.quiz, c.id); if (!e.label) return; c.label = e.label;
+      c.questions.forEach(function (q, i) { var x = e.questions[i]; q.q = x.q; q.a = x.a; q.e = x.e; });
+    });
+    document.documentElement.lang = 'en';
+  }
+  applyLocale();
+
   /* ======================= Utilitaires DOM ======================= */
   function h(tag, a, kids) {
     var n = document.createElement(tag);
@@ -16,12 +50,13 @@
       var v = a[k];
       if (v == null || v === false) return;
       if (k === 'class') n.className = v;
-      else if (k === 'text') n.textContent = v;
+      else if (k === 'text') n.textContent = T(v);
+      else if (k === 'aria-label' || k === 'placeholder') n.setAttribute(k, T(v));
       else if (k === 'html') n.innerHTML = v; /* uniquement du contenu statique interne */
       else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
       else n.setAttribute(k, v === true ? '' : v);
     });
-    (kids || []).forEach(function (c) { if (c != null && c !== false) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    (kids || []).forEach(function (c) { if (c != null && c !== false) n.appendChild(typeof c === 'string' ? document.createTextNode(T(c)) : c); });
     return n;
   }
   function route(parts) { return parts.length ? '#' + parts.join('--') : '#'; }
@@ -151,7 +186,7 @@
     return h('label', {}, [label, h('input', { name: name, value: val || '', placeholder: ph || '', inputmode: mode || 'text', autocomplete: 'off' })]);
   }
   function setErr(box, msg, inputs) {
-    box.textContent = msg || '';
+    box.textContent = T(msg || '');
     inputs.forEach(function (i) { i.setAttribute('aria-invalid', msg ? 'true' : 'false'); });
   }
   function chipGroup(items, cur, label) {
@@ -185,10 +220,10 @@
     ]));
 
     var doors = [
-      { to: ['comprendre'], ic: IC.learn, t: 'Comprendre', d: 'Le glossaire du coureur et quatre calculateurs.', m: TERMS.length + ' termes' },
-      { to: ['entrainer'], ic: IC.train, t: 'S’entraîner', d: 'Votre plan personnalisé, l’effort juste, les séances.', m: SESSIONS.length + ' séances · ' + PLANS.length + ' plans' },
-      { to: ['preparer'], ic: IC.prep, t: 'Se préparer', d: 'Échauffement, nutrition, chaleur, chaussures et tenue.', m: BODY.length + ' guides · ' + GEAR.length + ' fiches' },
-      { to: ['quiz'], ic: IC.quiz, t: 'Tester', d: 'Un quiz par thème, avec explications.', m: QUIZ.reduce(function (n, c) { return n + c.questions.length; }, 0) + ' questions' }
+      { to: ['comprendre'], ic: IC.learn, t: 'Comprendre', d: 'Le glossaire du coureur et quatre calculateurs.', m: F('{0} termes', TERMS.length) },
+      { to: ['entrainer'], ic: IC.train, t: 'S’entraîner', d: 'Votre plan personnalisé, l’effort juste, les séances.', m: F('{0} séances · {1} plans', SESSIONS.length, PLANS.length) },
+      { to: ['preparer'], ic: IC.prep, t: 'Se préparer', d: 'Échauffement, nutrition, chaleur, chaussures et tenue.', m: F('{0} guides · {1} fiches', BODY.length, GEAR.length) },
+      { to: ['quiz'], ic: IC.quiz, t: 'Tester', d: 'Un quiz par thème, avec explications.', m: F('{0} questions', QUIZ.reduce(function (n, c) { return n + c.questions.length; }, 0)) }
     ];
     root.appendChild(h('div', { class: 'wrap' }, [
       h('h2', { class: 'blk__t', text: 'Que voulez-vous faire ?' }),
@@ -221,7 +256,7 @@
     var steps = [];
     if (p.level === 'new') steps.push({ t: 'Allure et effort perçu : les deux bases', to: ['comprendre', 'glossaire', 'rpe'], seen: 'term:rpe' }, { t: 'Le bon effort pour votre footing', to: ['entrainer', 'effort'], seen: 'effort' });
     else steps.push({ t: 'Doser l’effort avec le curseur', to: ['entrainer', 'effort'], seen: 'effort' }, { t: 'Les séances qui vous font progresser', to: ['entrainer', 'seances'] });
-    if (plan) steps.push({ t: 'Générer mon plan personnalisé', to: ['entrainer', 'plan'], seen: 'planner' }, { t: 'Plan type : ' + byId(PLANS, plan).label, to: ['entrainer', 'plans', plan], seen: 'plan:' + plan });
+    if (plan) steps.push({ t: 'Générer mon plan personnalisé', to: ['entrainer', 'plan'], seen: 'planner' }, { t: F('Plan type : {0}', byId(PLANS, plan).label), to: ['entrainer', 'plans', plan], seen: 'plan:' + plan });
     if (p.goal === 'learn') steps.push({ t: 'VMA : le moteur du coureur', to: ['comprendre', 'glossaire', 'vma'], seen: 'term:vma' }, { t: 'Calculer sa VMA et ses allures', to: ['comprendre', 'outils', 'vma'], seen: 'tool:vma' });
     steps.push({ t: 'Échauffement de 5 minutes', to: ['preparer', 'corps', 'warmup'], seen: 'body:warmup' }, { t: 'Choisir ses chaussures', to: ['preparer', 'equipement', 'chaussures'], seen: 'shoe' });
     if (p.goal === '10k' || p.goal === '21k') steps.push({ t: 'Nutrition et hydratation', to: ['preparer', 'corps', 'nutrition'], seen: 'body:nutrition' });
@@ -238,7 +273,7 @@
     function ask(n) {
       box.textContent = '';
       var opts = n === 1 ? LEVELS : GOALS;
-      box.appendChild(h('p', { class: 'wiz__step', text: 'Question ' + n + ' sur 2' }));
+      box.appendChild(h('p', { class: 'wiz__step', text: F('Question {0} sur {1}', n, 2) }));
       box.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + (n === 1 ? 25 : 65) + '%' })]));
       box.appendChild(h('h2', { class: 'wiz__q', text: n === 1 ? 'Où en êtes-vous aujourd’hui ?' : 'Quel est votre objectif ?' }));
       box.appendChild(h('div', { class: 'opts' }, opts.map(function (o) {
@@ -254,10 +289,10 @@
       var p = mem.path, r = pathFor(p);
       var lv = LEVELS.filter(function (x) { return x[0] === p.level; })[0][1], gl = GOALS.filter(function (x) { return x[0] === p.goal; })[0][1];
       box.appendChild(h('p', { class: 'eyebrow', text: 'Votre parcours' }));
-      box.appendChild(h('h2', { class: 'wiz__q', text: lv + ' · ' + gl }));
+      box.appendChild(h('h2', { class: 'wiz__q', text: T(lv) + ' · ' + T(gl) }));
       if (r.plan) {
         var pl = byId(PLANS, r.plan);
-        box.appendChild(h('a', { href: route(['entrainer', 'plans', r.plan]), class: 'planchip' }, [h('span', { class: 'planchip__l', text: 'Votre plan' }), h('strong', { text: pl.title }), h('span', { text: pl.weeks + ' semaines · ' + pl.perWeek })]));
+        box.appendChild(h('a', { href: route(['entrainer', 'plans', r.plan]), class: 'planchip' }, [h('span', { class: 'planchip__l', text: 'Votre plan' }), h('strong', { text: pl.title }), h('span', { text: F('{0} semaines · {1}', pl.weeks, pl.perWeek) })]));
       }
       box.appendChild(h('ol', { class: 'steps' }, r.steps.map(function (s) {
         return h('li', {}, [h('a', { href: route(s.to), text: s.t }), s.seen && mem.seen[s.seen] ? h('span', { class: 'steps__ok', text: 'Fait' }) : null]);
@@ -346,18 +381,18 @@
   function bigRow(pairs) { return h('div', { class: 'big' }, pairs.map(function (x) { return h('div', {}, [h('strong', { text: x[0] }), h('span', { text: x[1] })]); })); }
 
   function toolPace(box) {
-    var pace = inputRow('Allure (min:sec par km)', 'pace', '5:30', '5:30'), speed = inputRow('Vitesse (km/h)', 'speed', '10,9', '10,9', 'decimal');
+    var pace = inputRow('Allure (min:sec par km)', 'pace', '5:30', '5:30'), speed = inputRow('Vitesse (km/h)', 'speed', '10' + COMMA + '9', '10' + COMMA + '9', 'decimal');
     var err = h('p', { class: 'err', role: 'alert' }), out = h('div', { class: 'result' }), sync = false;
     box.appendChild(h('div', { class: 'row' }, [pace, speed])); box.appendChild(err); box.appendChild(out);
     var pi = pace.querySelector('input'), si = speed.querySelector('input');
     function show(m) {
-      out.textContent = ''; out.appendChild(bigRow([[fmtPace(m) + ' /km', 'allure'], [(60 / m).toFixed(1).replace('.', ',') + ' km/h', 'vitesse']]));
+      out.textContent = ''; out.appendChild(bigRow([[fmtPace(m) + ' /km', 'allure'], [(60 / m).toFixed(1).replace('.', COMMA) + ' km/h', 'vitesse']]));
       out.appendChild(resTable(['Distance', 'Temps à cette allure'], [[1, '1 km'], [5, '5 km'], [10, '10 km'], [21.0975, 'Semi-marathon'], [42.195, 'Marathon']].map(function (d) { return [d[1], fmtTime(m * 60 * d[0])]; })));
     }
     pi.addEventListener('input', function () {
       if (sync) return; var m = parsePace(pi.value);
       if (!(m >= 2 && m <= 20)) { setErr(err, 'Entrez une allure entre 2:00 et 20:00 min/km, par exemple 5:30.', [pi]); out.textContent = ''; return; }
-      setErr(err, '', [pi, si]); sync = true; si.value = (60 / m).toFixed(1).replace('.', ','); sync = false; show(m);
+      setErr(err, '', [pi, si]); sync = true; si.value = (60 / m).toFixed(1).replace('.', COMMA); sync = false; show(m);
     });
     si.addEventListener('input', function () {
       if (sync) return; var v = parseNum(si.value);
@@ -414,9 +449,9 @@
     var di = dist.querySelector('input');
     function run() {
       var d = parseNum(di.value), mins = parseFloat(sel.value), vma = d / (mins === 6 ? 100 : 200), lim = mins === 6 ? [900, 2500] : [1800, 5000];
-      if (!(d >= lim[0] && d <= lim[1])) { setErr(err, 'Entrez une distance réaliste en mètres (entre ' + lim[0] + ' et ' + lim[1] + ' m).', [di]); out.textContent = ''; return; }
+      if (!(d >= lim[0] && d <= lim[1])) { setErr(err, F('Entrez une distance réaliste en mètres (entre {0} et {1} m).', lim[0], lim[1]), [di]); out.textContent = ''; return; }
       setErr(err, '', [di]); out.textContent = '';
-      out.appendChild(bigRow([[vma.toFixed(1).replace('.', ',') + ' km/h', 'VMA estimée · ' + fmtPace(60 / vma) + ' /km']]));
+      out.appendChild(bigRow([[vma.toFixed(1).replace('.', COMMA) + ' km/h', F('VMA estimée · {0} /km', fmtPace(60 / vma))]]));
       out.appendChild(resTable(['Séance', 'Allure /km'], P.map(function (p) { return [p[0], fmtPace(60 / (vma * p[2])) + ' – ' + fmtPace(60 / (vma * p[1]))]; })));
     }
     sel.addEventListener('change', run); di.addEventListener('input', run); run();
@@ -449,7 +484,7 @@
     if (sub === 'plan') root.appendChild(viewPlanner());
     else if (sub === 'effort') root.appendChild(viewEffort());
     else if (sub === 'seances') root.appendChild(viewSessions());
-    else if (sub === 'plans') root.appendChild(h('div', { class: 'stack' }, PLANS.map(function (pl) { return card(['entrainer', 'plans', pl.id], IC.plan, pl.title, 'Objectif : ' + pl.goal, pl.weeks + ' semaines · ' + pl.perWeek, mem.seen['plan:' + pl.id]); })));
+    else if (sub === 'plans') root.appendChild(h('div', { class: 'stack' }, PLANS.map(function (pl) { return card(['entrainer', 'plans', pl.id], IC.plan, pl.title, F('Objectif : {0}', pl.goal), F('{0} semaines · {1}', pl.weeks, pl.perWeek), mem.seen['plan:' + pl.id]); })));
     else root.appendChild(viewWeek());
     return root;
   }
@@ -457,7 +492,7 @@
   /* ======================= Générateur de plan ======================= */
   var GEN = window.NOMA_PLANGEN;
   var KIND = { build: 'Progression', recovery: 'Semaine légère', taper: 'Affûtage', race: 'Semaine de course' };
-  var dayFmt = function (ts) { return new Date(ts).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  var dayFmt = function (ts) { return new Date(ts).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' }); };
   var paceTxt = function (r) { return fmtPace(r[0]) + ' – ' + fmtPace(r[1]) + ' /km'; };
   var GOAL_OPTS = [['5k', 'Mon 5 km'], ['10k', 'Mon 10 km'], ['21k', 'Un semi-marathon']];
   var REFUSAL_STEP = { invalid: 5, pain: 6, minor: 6, too_soon: 4, too_hard: 1, past_date: 4 };
@@ -476,7 +511,7 @@
 
     function shell(n, title, help) {
       box.textContent = ''; wiz.textContent = '';
-      wiz.appendChild(h('p', { class: 'wiz__step', text: 'Question ' + n + ' sur 6' }));
+      wiz.appendChild(h('p', { class: 'wiz__step', text: F('Question {0} sur {1}', n, 6) }));
       wiz.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + (n / 6 * 100 - 8) + '%' })]));
       wiz.appendChild(h('h2', { class: 'wiz__q', text: title }));
       if (help) wiz.appendChild(h('p', { class: 'lead', text: help }));
@@ -496,7 +531,7 @@
         wiz.appendChild(back(1));
       } else if (n === 3) {
         shell(3, 'Votre rythme actuel', 'Combien courez-vous par semaine, et combien de sorties voulez-vous faire ?');
-        var km = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'ex. 15', value: draft.weeklyKm != null ? String(draft.weeklyKm).replace('.', ',') : '', id: 'pl-km' });
+        var km = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'ex. 15', value: draft.weeklyKm != null ? String(draft.weeklyKm).replace('.', COMMA) : '', id: 'pl-km' });
         var days = chipGroup([['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']], String(draft.daysPerWeek), 'Sorties par semaine');
         onChips(days, function (v) { draft.daysPerWeek = +v; });
         var e = err();
@@ -526,7 +561,7 @@
         shell(5, 'Vos allures (facultatif)', 'Un temps récent ou votre VMA permettent de calculer des allures estimées. Sans ça, le plan indique l’effort à viser sur 10.');
         var dsel = h('select', { id: 'pl-d' }, [['1', '1 km'], ['3', '3 km'], ['5', '5 km'], ['10', '10 km'], ['21.0975', 'Semi-marathon']].map(function (o) { return h('option', { value: o[0], text: o[1], selected: (draft.recentTime && String(draft.recentTime.distanceKm) === o[0]) || (!draft.recentTime && o[0] === '5') ? true : null }); }));
         var tm = h('input', { type: 'text', placeholder: 'ex. 27:30', id: 'pl-t', value: draft.recentTime ? fmtTime(draft.recentTime.seconds) : '' });
-        var vm = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'ex. 14,5', id: 'pl-vma', value: draft.vmaKmh != null ? String(draft.vmaKmh).replace('.', ',') : '' });
+        var vm = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'ex. 14,5', id: 'pl-vma', value: draft.vmaKmh != null ? String(draft.vmaKmh).replace('.', COMMA) : '' });
         var e5 = err();
         wiz.appendChild(h('div', { class: 'row' }, [field('Distance d’un effort récent', dsel), field('Temps réalisé (mm:ss ou h:mm:ss)', tm)]));
         wiz.appendChild(field('Ou votre VMA connue (km/h)', vm, 'Pas de VMA ? Le calculateur de l’onglet Comprendre vous aide à la mesurer.'));
@@ -556,7 +591,7 @@
 
     function generate() {
       var input = { goal: draft.goal, level: draft.level, weeklyKm: draft.weeklyKm == null ? null : draft.weeklyKm, daysPerWeek: draft.daysPerWeek, raceDate: draft.raceDate || null, recentTime: draft.recentTime || null, vmaKmh: draft.vmaKmh == null ? null : draft.vmaKmh, age: draft.age == null ? null : draft.age, painNow: !!draft.painNow, startDate: Date.now() };
-      var r = GEN.generatePlan(input);
+      var r = GEN.generatePlan(Object.assign({}, input, { lang: LANG }));
       if (!r.ok) { track('plan_refused', r.code); return refusal(r); }
       mem.planInput = input; save(); track('plan_generated', input.goal + ':' + input.level + ':' + r.plan.weeks.length);
       result();
@@ -570,16 +605,16 @@
     }
 
     function result() {
-      var input = mem.planInput, r = GEN.generatePlan(input, input.startDate);
+      var input = mem.planInput, r = GEN.generatePlan(Object.assign({}, input, { lang: LANG }), input.startDate);
       if (!r.ok) { mem.planInput = null; save(); step(1); return; }
       var plan = r.plan, now = Date.now(), cur = 0;
       plan.weeks.forEach(function (w, i) { if (w.startsAt <= now) cur = i; });
       box.textContent = '';
       box.appendChild(indicativeBanner());
       var goalLbl = { '5k': '5 km', '10k': '10 km', '21k': 'semi-marathon' }[plan.goal];
-      box.appendChild(h('h2', { class: 'planner__t', text: 'Votre plan ' + goalLbl }));
-      var stats = [['Durée', plan.weeks.length + ' semaines'], ['Sorties', plan.daysPerWeek + ' par semaine'], ['Pic hebdo', '≈ ' + Math.round(plan.peakKm) + ' km']];
-      if (plan.vmaKmh) stats.push(['VMA estimée', String(plan.vmaKmh).replace('.', ',') + ' km/h']);
+      box.appendChild(h('h2', { class: 'planner__t', text: F('Votre plan {0}', T(goalLbl)) }));
+      var stats = [['Durée', F('{0} semaines', plan.weeks.length)], ['Sorties', F('{0} par semaine', plan.daysPerWeek)], ['Pic hebdo', '≈ ' + Math.round(plan.peakKm) + ' km']];
+      if (plan.vmaKmh) stats.push(['VMA estimée', String(plan.vmaKmh).replace('.', COMMA) + ' km/h']);
       box.appendChild(h('dl', { class: 'stats stats--auto' }, stats.map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
       if (plan.warnings.length) box.appendChild(h('div', { class: 'warn' }, [h('strong', { text: 'À savoir' }), list(plan.warnings)]));
 
@@ -588,28 +623,28 @@
       function paint() {
         strip.textContent = ''; view.textContent = '';
         plan.weeks.forEach(function (w, i) {
-          strip.appendChild(h('button', { type: 'button', class: 'wkb wkb--' + w.kind + (i === cur ? ' is-on' : ''), 'aria-pressed': String(i === cur), 'aria-label': 'Semaine ' + (i + 1) + ', ' + KIND[w.kind], onclick: function () { cur = i; paint(); }, text: 'S' + (i + 1) }));
+          strip.appendChild(h('button', { type: 'button', class: 'wkb wkb--' + w.kind + (i === cur ? ' is-on' : ''), 'aria-pressed': String(i === cur), 'aria-label': F('Semaine {0}, {1}', i + 1, T(KIND[w.kind])), onclick: function () { cur = i; paint(); }, text: F('S{0}', i + 1) }));
         });
         var w = plan.weeks[cur];
-        view.appendChild(h('div', { class: 'wk__head' }, [h('h3', { text: 'Semaine ' + (cur + 1) + ' sur ' + plan.weeks.length }), h('span', { class: 'wk__kind wk__kind--' + w.kind, text: KIND[w.kind] })]));
-        view.appendChild(h('p', { class: 'wk__sub', text: 'Du ' + new Date(w.startsAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' · volume visé ≈ ' + Math.round(w.targetKm) + ' km' + (w.kind === 'race' ? ' (hors course)' : '') }));
+        view.appendChild(h('div', { class: 'wk__head' }, [h('h3', { text: F('Semaine {0} sur {1}', cur + 1, plan.weeks.length) }), h('span', { class: 'wk__kind wk__kind--' + w.kind, text: KIND[w.kind] })]));
+        view.appendChild(h('p', { class: 'wk__sub', text: F('Du {0} · volume visé ≈ {1} km{2}', new Date(w.startsAt).toLocaleDateString(LOC, { day: 'numeric', month: 'long' }), Math.round(w.targetKm), w.kind === 'race' ? T(' (hors course)') : '') }));
         if (!w.sessions.length) view.appendChild(h('p', { class: 'foot', text: 'Aucune sortie prévue cette semaine : le plan commence plus tard dans la semaine.' }));
         w.sessions.forEach(function (s) {
-          var meta = [s.minutes != null ? s.minutes + ' min' : null, s.km != null ? '≈ ' + String(s.km).replace('.', ',') + ' km' : null, 'effort ' + s.rpe + ' / 10'].filter(Boolean).join(' · ');
+          var meta = [s.minutes != null ? s.minutes + ' min' : null, s.km != null ? '≈ ' + String(s.km).replace('.', COMMA) + ' km' : null, F('effort {0} / 10', s.rpe)].filter(Boolean).join(' · ');
           var fiche = byId(SESSIONS, s.type);
           view.appendChild(h('article', { class: 'psess psess--' + s.type }, [
             h('p', { class: 'psess__d', text: dayFmt(s.date) }),
             h('h4', { text: s.title }),
             h('p', { class: 'psess__m', text: meta }),
-            s.paceRange ? h('p', { class: 'psess__p', text: 'Allure estimée : ' + paceTxt(s.paceRange) }) : null,
+            s.paceRange ? h('p', { class: 'psess__p', text: F('Allure estimée : {0}', paceTxt(s.paceRange)) }) : null,
             h('p', { text: s.detail }),
             s.note ? h('p', { class: 'psess__n', text: s.note }) : null,
             fiche ? h('a', { class: 'psess__l', href: route(['entrainer', 'seances', s.type]), text: 'Voir la fiche de cette séance' }) : null
           ]));
         });
         view.appendChild(h('div', { class: 'pager' }, [
-          cur > 0 ? h('button', { type: 'button', class: 'pager__a', onclick: function () { cur--; paint(); window.scrollTo(0, 0); } }, [h('small', { text: 'Précédent' }), h('span', { text: 'Semaine ' + cur })]) : h('span'),
-          cur < plan.weeks.length - 1 ? h('button', { type: 'button', class: 'pager__a pager__a--next', onclick: function () { cur++; paint(); window.scrollTo(0, 0); } }, [h('small', { text: 'Suivant' }), h('span', { text: 'Semaine ' + (cur + 2) })]) : h('span')
+          cur > 0 ? h('button', { type: 'button', class: 'pager__a', onclick: function () { cur--; paint(); window.scrollTo(0, 0); } }, [h('small', { text: 'Précédent' }), h('span', { text: F('Semaine {0}', cur) })]) : h('span'),
+          cur < plan.weeks.length - 1 ? h('button', { type: 'button', class: 'pager__a pager__a--next', onclick: function () { cur++; paint(); window.scrollTo(0, 0); } }, [h('small', { text: 'Suivant' }), h('span', { text: F('Semaine {0}', cur + 2) })]) : h('span')
         ]));
       }
       var weekWrap = h('div', { class: 'noprint' }, [strip, view]);
@@ -624,20 +659,20 @@
 
       var msg = h('p', { class: 'foot', role: 'status' });
       box.appendChild(h('div', { class: 'row-actions noprint' }, [
-        h('button', { type: 'button', class: 'btn btn--small', text: 'Imprimer le calendrier', onclick: function () { track('plan_printed'); try { window.print(); } catch (e) { msg.textContent = 'Impression impossible ici : ouvrez le site dans votre navigateur.'; } } }),
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Imprimer le calendrier', onclick: function () { track('plan_printed'); try { window.print(); } catch (e) { msg.textContent = T('Impression impossible ici : ouvrez le site dans votre navigateur.'); } } }),
         h('button', { type: 'button', class: 'btn btn--small', text: 'Ajouter à mon agenda (.ics)', onclick: function () {
           track('plan_ics');
           try {
             var url = URL.createObjectURL(new Blob([planIcs(plan)], { type: 'text/calendar' }));
             var a = h('a', { href: url, download: 'plan-noma-training.ics' }); document.body.appendChild(a); a.click(); a.remove();
             setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-            msg.textContent = 'Fichier calendrier créé.';
-          } catch (e) { msg.textContent = 'Téléchargement impossible ici : ouvrez le site dans votre navigateur.'; }
+            msg.textContent = T('Fichier calendrier créé.');
+          } catch (e) { msg.textContent = T('Téléchargement impossible ici : ouvrez le site dans votre navigateur.'); }
         } }),
         h('button', { type: 'button', class: 'btn btn--small', text: 'Copier le plan en texte', onclick: function () {
           var txt = planText(plan);
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Plan copié.'; }, function () { msg.textContent = 'Copie impossible sur cet appareil.'; });
-          else msg.textContent = 'Copie impossible sur cet appareil.';
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { msg.textContent = T('Plan copié.'); }, function () { msg.textContent = T('Copie impossible sur cet appareil.'); });
+          else msg.textContent = T('Copie impossible sur cet appareil.');
           track('plan_copied');
         } }),
         h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon plan', onclick: function () { draft = Object.assign({ daysPerWeek: 3 }, mem.planInput); step(1); } })
@@ -650,7 +685,7 @@
     return box;
   }
 
-  var DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  var DAYS = LANG === 'en' && EN.days ? EN.days : ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
   function planCalendar(plan) {
     var head = h('tr', {}, [h('th', { scope: 'col', text: 'Semaine' })].concat(DAYS.map(function (d) { return h('th', { scope: 'col', text: d }); })));
     var rows = plan.weeks.map(function (w) {
@@ -659,14 +694,14 @@
         var di = (new Date(s.date).getDay() + 6) % 7;
         cells[di].className = 'cal__s cal__s--' + s.type;
         cells[di].appendChild(h('strong', { text: s.title }));
-        cells[di].appendChild(h('span', { text: [s.minutes != null ? s.minutes + ' min' : null, s.km != null ? '≈ ' + String(s.km).replace('.', ',') + ' km' : null].filter(Boolean).join(' · ') }));
-        cells[di].appendChild(h('em', { text: 'effort ' + s.rpe + '/10' }));
+        cells[di].appendChild(h('span', { text: [s.minutes != null ? s.minutes + ' min' : null, s.km != null ? '≈ ' + String(s.km).replace('.', COMMA) + ' km' : null].filter(Boolean).join(' · ') }));
+        cells[di].appendChild(h('em', { text: F('effort {0}/10', s.rpe) }));
       });
-      var th = h('th', { scope: 'row' }, [h('strong', { text: 'S' + (w.index + 1) }), h('span', { text: new Date(w.startsAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) }), h('em', { text: KIND[w.kind] })]);
+      var th = h('th', { scope: 'row' }, [h('strong', { text: F('S{0}', w.index + 1) }), h('span', { text: new Date(w.startsAt).toLocaleDateString(LOC, { day: 'numeric', month: 'short' }) }), h('em', { text: KIND[w.kind] })]);
       return h('tr', {}, [th].concat(cells));
     });
     return h('div', { class: 'cal' }, [
-      h('p', { class: 'cal__t', text: 'Plan indicatif NOMA Training · ' + plan.weeks.length + ' semaines' }),
+      h('p', { class: 'cal__t', text: F('Plan indicatif NOMA Training · {0} semaines', plan.weeks.length) }),
       h('div', { class: 'cal__sc' }, [h('table', {}, [h('thead', {}, [head]), h('tbody', {}, rows)])]),
       h('p', { class: 'cal__d', text: plan.disclaimer })
     ]);
@@ -679,7 +714,7 @@
     plan.weeks.forEach(function (w) {
       w.sessions.forEach(function (s, i) {
         var mins = s.minutes || 45;
-        var desc = [s.detail, s.paceRange ? paceTxt(s.paceRange) : null, 'Effort ' + s.rpe + '/10', 'Plan indicatif : ne remplace ni avis médical ni coach.'].filter(Boolean).join(' \\n ');
+        var desc = [s.detail, s.paceRange ? paceTxt(s.paceRange) : null, F('Effort {0}/10', s.rpe), T('Plan indicatif : ne remplace ni avis médical ni coach.')].filter(Boolean).join(' \\n ');
         L.push('BEGIN:VEVENT', 'UID:noma-' + ymd(s.date) + '-' + w.index + '-' + i + '@noma-training', 'DTSTAMP:' + stamp, 'DTSTART:' + ymd(s.date) + 'T180000', 'DURATION:PT' + mins + 'M', 'SUMMARY:' + String(s.title).replace(/[,;]/g, ' '), 'DESCRIPTION:' + desc.replace(/[,;]/g, ' '), 'END:VEVENT');
       });
     });
@@ -688,10 +723,10 @@
   }
 
   function planText(plan) {
-    var out = ['Plan indicatif NOMA Training : ' + plan.weeks.length + ' semaines', plan.disclaimer, ''];
+    var out = [F('Plan indicatif NOMA Training : {0} semaines', plan.weeks.length), plan.disclaimer, ''];
     plan.weeks.forEach(function (w) {
-      out.push('Semaine ' + (w.index + 1) + ' (' + KIND[w.kind] + ', ≈ ' + Math.round(w.targetKm) + ' km)');
-      w.sessions.forEach(function (s) { out.push('  ' + dayFmt(s.date) + ' : ' + s.title + (s.minutes != null ? ', ' + s.minutes + ' min' : '') + (s.km != null ? ', ≈ ' + s.km + ' km' : '') + (s.paceRange ? ', ' + paceTxt(s.paceRange) : '') + ', effort ' + s.rpe + '/10'); });
+      out.push(F('Semaine {0} ({1}, ≈ {2} km)', w.index + 1, T(KIND[w.kind]), Math.round(w.targetKm)));
+      w.sessions.forEach(function (s) { out.push('  ' + dayFmt(s.date) + ' : ' + s.title + (s.minutes != null ? ', ' + s.minutes + ' min' : '') + (s.km != null ? ', ≈ ' + s.km + ' km' : '') + (s.paceRange ? ', ' + paceTxt(s.paceRange) : '') + ', ' + F('effort {0}/10', s.rpe)); });
       out.push('');
     });
     return out.join('\n');
@@ -722,7 +757,7 @@
     function paint() {
       out.textContent = '';
       SESSIONS.filter(function (s) { return sLevel === 'all' || (sLevel === 'starter' ? s.level === 'all' : s.level === 'regular'); })
-        .forEach(function (s) { out.appendChild(card(['entrainer', 'seances', s.id], null, s.title, s.goal, 'Effort ' + s.rpe + ' / 10 · ' + s.duration, mem.seen['session:' + s.id])); });
+        .forEach(function (s) { out.appendChild(card(['entrainer', 'seances', s.id], null, s.title, s.goal, F('Effort {0} / 10 · {1}', s.rpe, s.duration), mem.seen['session:' + s.id])); });
     }
     onChips(chips, function (v) { sLevel = v; track('session_filter', v); paint(); });
     box.appendChild(h('div', { class: 'tools' }, [chips])); box.appendChild(out); paint();
@@ -749,13 +784,13 @@
     var p = byId(PLANS, id); if (!p) return notFound();
     see('plan:' + id); track('plan_view', id);
     var root = h('div', { class: 'view wrap' });
-    root.appendChild(head(p.title, 'Objectif : ' + p.goal, { back: [['entrainer', 'plans'], 'Plans'] }));
-    root.appendChild(h('dl', { class: 'stats stats--two' }, [['Durée', p.weeks + ' semaines'], ['Rythme', p.perWeek]].map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
-    root.appendChild(h('p', { class: 'def', text: 'Prérequis : ' + p.prereq }));
+    root.appendChild(head(p.title, F('Objectif : {0}', p.goal), { back: [['entrainer', 'plans'], 'Plans'] }));
+    root.appendChild(h('dl', { class: 'stats stats--two' }, [['Durée', F('{0} semaines', p.weeks)], ['Rythme', p.perWeek]].map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
+    root.appendChild(h('p', { class: 'def', text: F('Prérequis : {0}', p.prereq) }));
     var cols = p.id === 'p5' ? ['Semaine', 'Sortie 1', 'Sortie 2', 'Sortie 3', 'À retenir'] : ['Semaine', 'Sortie 1', 'Qualité', 'Sortie 3', 'Sortie longue / course'];
     root.appendChild(h('div', { class: 'tablewrap' }, [h('table', { class: 'plan__table' }, [
       h('thead', {}, [h('tr', {}, cols.map(function (c) { return h('th', { text: c }); }))]),
-      h('tbody', {}, p.rows.map(function (r) { return h('tr', {}, r.map(function (c, k) { return h(k === 0 ? 'th' : 'td', { text: k === 0 ? 'Semaine ' + c : c, 'data-l': cols[k], scope: k === 0 ? 'row' : null }); })); }))
+      h('tbody', {}, p.rows.map(function (r) { return h('tr', {}, r.map(function (c, k) { return h(k === 0 ? 'th' : 'td', { text: k === 0 ? F('Semaine {0}', c) : c, 'data-l': cols[k], scope: k === 0 ? 'row' : null }); })); }))
     ])]));
     root.appendChild(h('p', { class: 'foot', text: p.note }));
     root.appendChild(warn('Si une semaine est trop dure, répétez-la. En cas de douleur, levez le pied et consultez si elle persiste.'));
@@ -780,7 +815,7 @@
     }
     onChips(chips, function (v) { curWeek = v; paint(); });
     box.appendChild(h('div', { class: 'tools' }, [chips])); box.appendChild(note); box.appendChild(grid); paint();
-    box.appendChild(h('div', { class: 'rules' }, [h('h2', { text: 'Cinq règles qui valent de l’or' }), h('ol', {}, RULES.map(function (r) { return h('li', {}, [h('div', {}, [h('strong', { text: r[0] + ' ' }), r[1]])]); }))]));
+    box.appendChild(h('div', { class: 'rules' }, [h('h2', { text: 'Cinq règles qui valent de l’or' }), h('ol', {}, RULES.map(function (r) { return h('li', {}, [h('div', {}, [h('strong', { text: T(r[0]) + ' ' }), T(r[1])])]); }))]));
     return box;
   }
 
@@ -800,7 +835,7 @@
     else {
       g.appendChild(card(['preparer', 'equipement', 'chaussures'], IC.shoe, 'Quelle chaussure pour moi ?', 'Quatre questions, une recommandation de type de chaussure.', null, mem.seen.shoe));
       g.appendChild(card(['preparer', 'equipement', 'meteo'], IC.sun, 'Que mettre selon la météo ?', 'Réglez la température, on compose votre tenue.', null, mem.seen.meteo));
-      g.appendChild(card(['preparer', 'equipement', 'tenue'], IC.shirt, 'La tenue, pièce par pièce', GEAR.length + ' fiches : chaussettes, haut, short, legging, veste…'));
+      g.appendChild(card(['preparer', 'equipement', 'tenue'], IC.shirt, 'La tenue, pièce par pièce', F('{0} fiches : chaussettes, haut, short, legging, veste…', GEAR.length)));
     }
     root.appendChild(g);
     return root;
@@ -826,7 +861,7 @@
     var box = h('div', { class: 'wiz' }); root.appendChild(box);
     function ask(n) {
       var q = SHOE.questions[n]; box.textContent = '';
-      box.appendChild(h('p', { class: 'wiz__step', text: 'Question ' + (n + 1) + ' sur ' + SHOE.questions.length }));
+      box.appendChild(h('p', { class: 'wiz__step', text: F('Question {0} sur {1}', n + 1, SHOE.questions.length) }));
       box.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + ((n + 0.5) / SHOE.questions.length * 100) + '%' })]));
       box.appendChild(h('h2', { class: 'wiz__q', text: q.q }));
       box.appendChild(h('div', { class: 'opts' }, q.a.map(function (o) {
@@ -880,7 +915,7 @@
     function paint() {
       var t = +range.value, row = t > 25 ? DRESS.rows[0] : t >= 15 ? DRESS.rows[1] : t >= 8 ? DRESS.rows[2] : t >= 0 ? DRESS.rows[3] : DRESS.rows[4];
       val.textContent = t + ' °C'; range.style.setProperty('--fill', ((t + 5) / 45 * 100) + '%'); out.textContent = '';
-      out.appendChild(h('p', { class: 'wx__feel', text: 'Habillez-vous comme s’il faisait ' + (t + 10) + ' °C : un peu frais au départ, c’est normal.' }));
+      out.appendChild(h('p', { class: 'wx__feel', text: F('Habillez-vous comme s’il faisait {0} °C : un peu frais au départ, c’est normal.', t + 10) }));
       out.appendChild(h('dl', { class: 'facts' }, [h('div', {}, [h('dt', { text: 'Haut et bas' }), h('dd', { text: row[1] })]), h('div', {}, [h('dt', { text: 'Accessoires' }), h('dd', { text: row[2] })])]));
       var extra = [];
       if (rain.checked) extra.push('Pluie : veste légère respirante à capuche, casquette à visière pour garder le visage dégagé.');
@@ -902,7 +937,7 @@
     root.appendChild(head('Quiz', 'Un quiz par thème. Pas de note, pas de classement : chaque réponse s’accompagne d’une explication.'));
     root.appendChild(h('div', { class: 'stack' }, QUIZ.map(function (c) {
       var d = !!mem.seen['quiz:' + c.id];
-      return card(['quiz', c.id], IC.quiz, c.label, c.questions.length + ' questions', d ? 'Terminé' : null, d);
+      return card(['quiz', c.id], IC.quiz, c.label, F('{0} questions', c.questions.length), d ? 'Terminé' : null, d);
     })));
     return root;
   }
@@ -915,7 +950,7 @@
       box.textContent = '';
       if (idx >= c.questions.length) return done();
       var q = c.questions[idx]; locked = false;
-      box.appendChild(h('p', { class: 'wiz__step', text: 'Question ' + (idx + 1) + ' sur ' + c.questions.length }));
+      box.appendChild(h('p', { class: 'wiz__step', text: F('Question {0} sur {1}', idx + 1, c.questions.length) }));
       box.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + (idx / c.questions.length * 100) + '%' })]));
       box.appendChild(h('h2', { class: 'wiz__q', text: q.q }));
       var fb = h('div', { class: 'quiz__fb', role: 'status' });
@@ -929,7 +964,7 @@
             if (j === q.c) { x.classList.add('is-right'); x.insertBefore(h('span', { class: 'opt__mark', text: 'Bonne réponse' }), x.firstChild); }
             else if (j === i) { x.classList.add('is-wrong'); x.insertBefore(h('span', { class: 'opt__mark', text: 'Votre réponse' }), x.firstChild); }
           });
-          fb.textContent = (ok ? 'Exact. ' : 'Pas tout à fait. ') + q.e; next.hidden = false; next.focus();
+          fb.textContent = T(ok ? 'Exact. ' : 'Pas tout à fait. ') + q.e; next.hidden = false; next.focus();
         } }, [h('span', { class: 'opt__t', text: txt })]));
       });
       box.appendChild(opts); box.appendChild(fb); box.appendChild(next);
@@ -968,7 +1003,26 @@
     track('screen', p.join('/') || 'home');
   }
 
-  buildNav();
+  function buildLang() {
+    var b = document.getElementById('lang'); if (!b) return;
+    var fr = LANG === 'fr';
+    b.setAttribute('aria-label', fr ? 'Switch to English' : 'Passer en français');
+    b.setAttribute('lang', fr ? 'en' : 'fr');
+    b.textContent = '';
+    b.appendChild(h('span', { class: fr ? 'is-on' : null, text: 'FR' }));
+    b.appendChild(h('span', { class: fr ? null : 'is-on', text: 'EN' }));
+    b.addEventListener('click', function () {
+      try { localStorage.setItem('noma-training-lang', fr ? 'en' : 'fr'); } catch (e) { /* ignoré */ }
+      location.reload();
+    });
+  }
+  function translateShell() {
+    if (LANG !== 'en') return;
+    var skip = document.querySelector('.skip'); if (skip) skip.textContent = T('Aller au contenu');
+    var br = document.querySelector('.brand'); if (br) br.setAttribute('aria-label', T('NOMA Training, accueil'));
+    ['nav-top', 'nav-bottom'].forEach(function (id) { var n = document.getElementById(id); if (n) n.setAttribute('aria-label', T('Navigation principale')); });
+  }
+  buildNav(); buildLang(); translateShell();
   window.addEventListener('hashchange', render);
   render();
 })();

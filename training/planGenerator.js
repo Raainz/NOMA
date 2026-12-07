@@ -17,17 +17,20 @@ var exports = {};
  * The result is INDICATIVE: it is not medical advice and is not a coach's validated programme.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GOAL_KM = exports.PLAN_DISCLAIMER = exports.PLAN_VERSION = void 0;
+exports.GOAL_KM = exports.PLAN_DISCLAIMER_EN = exports.PLAN_DISCLAIMER = exports.PLAN_VERSION = void 0;
 exports.estimateVma = estimateVma;
 exports.generatePlan = generatePlan;
 exports.toPlannedRuns = toPlannedRuns;
 exports.PLAN_VERSION = 'plan-g1';
+let LANG = 'fr';
+const tr = (fr, en) => (LANG === 'en' ? en : fr);
 exports.PLAN_DISCLAIMER = 'Plan indicatif, généré à partir des informations saisies. Il ne remplace ni un avis médical ni un accompagnement par un coach. En cas de douleur, levez le pied et consultez.';
+exports.PLAN_DISCLAIMER_EN = 'Indicative plan, generated from the information entered. It replaces neither medical advice nor guidance from a coach. If you feel pain, ease off and see someone.';
 const DAY_MS = 86400000;
 const GROWTH = 1.08;
 const MAX_GROWTH = 1.1;
 exports.GOAL_KM = { '5k': 5, '10k': 10, '21k': 21.0975 };
-const GOAL_LABEL = { '5k': '5 km', '10k': '10 km', '21k': 'semi-marathon' };
+const goalLabel = (g) => (g === '21k' ? tr('semi-marathon', 'half marathon') : g === '5k' ? '5 km' : '10 km');
 /** Minimum weeks needed, by goal and level; null = goal not offered at this level. */
 const MIN_WEEKS = {
     '5k': { new: 4, reg: 4, adv: 4 },
@@ -54,7 +57,7 @@ const PEAK_KM = {
 const DEFAULT_WEEKLY_KM = { new: 6, reg: 15, adv: 30 };
 const DEFAULT_EASY_PACE = { new: 7.5, reg: 6.25, adv: 5.5 };
 const LONG_CAP_KM = { '5k': 8, '10k': 12, '21k': 19 };
-const TITLES = {
+const TITLES_FR = {
     easy: 'Footing d’endurance',
     long: 'Sortie longue',
     recovery: 'Sortie de récupération',
@@ -65,6 +68,18 @@ const TITLES = {
     'race-pace': 'Allure spécifique',
     race: 'Objectif',
 };
+const TITLES_EN = {
+    easy: 'Endurance easy run',
+    long: 'Long run',
+    recovery: 'Recovery run',
+    fartlek: 'Fartlek',
+    tempo: 'Tempo / threshold',
+    short: 'Short intervals (30/30)',
+    'long-intervals': 'Long intervals (1,000 m)',
+    'race-pace': 'Race pace',
+    race: 'Goal',
+};
+const titleOf = (t) => (LANG === 'en' ? TITLES_EN : TITLES_FR)[t];
 const RPE = {
     easy: '3 – 4',
     long: '4',
@@ -123,23 +138,23 @@ function estimateVma(distanceKm, seconds) {
 }
 function validate(input) {
     if (!['5k', '10k', '21k'].includes(input.goal))
-        return 'Objectif inconnu.';
+        return tr('Objectif inconnu.', 'Unknown goal.');
     if (!['new', 'reg', 'adv'].includes(input.level))
-        return 'Niveau inconnu.';
+        return tr('Niveau inconnu.', 'Unknown level.');
     if (!Number.isInteger(input.daysPerWeek) || input.daysPerWeek < 2 || input.daysPerWeek > 5)
-        return 'Choisissez entre 2 et 5 sorties par semaine.';
+        return tr('Choisissez entre 2 et 5 sorties par semaine.', 'Choose between 2 and 5 runs per week.');
     if (input.weeklyKm != null && !(input.weeklyKm >= 0 && input.weeklyKm <= 150))
-        return 'Le volume hebdomadaire doit être compris entre 0 et 150 km.';
+        return tr('Le volume hebdomadaire doit être compris entre 0 et 150 km.', 'Weekly volume must be between 0 and 150 km.');
     if (input.vmaKmh != null && !(input.vmaKmh >= 8 && input.vmaKmh <= 25))
-        return 'La VMA doit être comprise entre 8 et 25 km/h.';
+        return tr('La VMA doit être comprise entre 8 et 25 km/h.', 'MAS must be between 8 and 25 km/h.');
     if (input.recentTime != null) {
         const { distanceKm, seconds } = input.recentTime;
         const speed = distanceKm / (seconds / 3600);
         if (!(distanceKm > 0) || !(seconds > 0) || !(speed >= 2 && speed <= 25))
-            return 'Ce temps récent semble irréaliste : vérifiez la distance et le temps (ex. 5 km en 30:00).';
+            return tr('Ce temps récent semble irréaliste : vérifiez la distance et le temps (ex. 5 km en 30:00).', 'This recent time looks unrealistic: check the distance and the time (e.g. 5 km in 30:00).');
     }
     if (input.age != null && !(input.age >= 5 && input.age <= 100))
-        return 'Âge invalide.';
+        return tr('Âge invalide.', 'Invalid age.');
     return null;
 }
 /* ---------- session text ---------- */
@@ -147,26 +162,26 @@ function describe(type, minutes, goal, km) {
     const core = Math.max(10, minutes - 20);
     switch (type) {
         case 'easy':
-            return `Footing facile de ${minutes} min, à une allure où vous pouvez parler en phrases complètes.`;
+            return tr(`Footing facile de ${minutes} min, à une allure où vous pouvez parler en phrases complètes.`, `Easy run of ${minutes} min, at a pace where you can speak in full sentences.`);
         case 'recovery':
-            return `${minutes} min très tranquilles, plus lent que votre footing habituel.`;
+            return tr(`${minutes} min très tranquilles, plus lent que votre footing habituel.`, `${minutes} very easy minutes, slower than your usual easy run.`);
         case 'long':
-            return `Sortie longue de ${minutes} min (environ ${km} km), allure confortable. Buvez régulièrement.`;
+            return tr(`Sortie longue de ${minutes} min (environ ${km} km), allure confortable. Buvez régulièrement.`, `Long run of ${minutes} min (about ${km} km), comfortable pace. Drink regularly.`);
         case 'fartlek':
-            return `10 min d’échauffement, puis ${Math.max(10, minutes - 20)} min en alternant 1 min rapide et 2 min lentes, puis 10 min de retour au calme.`;
+            return tr(`10 min d’échauffement, puis ${Math.max(10, minutes - 20)} min en alternant 1 min rapide et 2 min lentes, puis 10 min de retour au calme.`, `10 min warm-up, then ${Math.max(10, minutes - 20)} min alternating 1 min fast and 2 min slow, then 10 min cool-down.`);
         case 'tempo': {
             const c = clamp(core, 10, 35);
             return c <= 20
-                ? `15 min d’échauffement, ${c} min à allure « confortablement dure », 5 à 10 min de retour au calme.`
-                : `15 min d’échauffement, 2 × ${Math.round(c / 2)} min à allure « confortablement dure » (3 min de trot entre les blocs), 5 à 10 min de retour au calme.`;
+                ? tr(`15 min d’échauffement, ${c} min à allure « confortablement dure », 5 à 10 min de retour au calme.`, `15 min warm-up, ${c} min at a “comfortably hard” pace, 5 to 10 min cool-down.`)
+                : tr(`15 min d’échauffement, 2 × ${Math.round(c / 2)} min à allure « confortablement dure » (3 min de trot entre les blocs), 5 à 10 min de retour au calme.`, `15 min warm-up, 2 × ${Math.round(c / 2)} min at a “comfortably hard” pace (3 min jog between blocks), 5 to 10 min cool-down.`);
         }
         case 'long-intervals': {
             const reps = clamp(Math.floor(core / 7), 3, 7);
-            return `15 min d’échauffement, ${reps} × 1 000 m à allure soutenue (2 min de trot entre les répétitions), retour au calme.`;
+            return tr(`15 min d’échauffement, ${reps} × 1 000 m à allure soutenue (2 min de trot entre les répétitions), retour au calme.`, `15 min warm-up, ${reps} × 1,000 m at a sustained pace (2 min jog between repetitions), cool-down.`);
         }
         case 'short': {
             const sets = clamp(Math.floor(core / 13), 1, 3);
-            return `15 min d’échauffement, ${sets} série${sets > 1 ? 's' : ''} de 10 × (30 s rapide / 30 s trot), 3 min entre les séries, retour au calme.`;
+            return tr(`15 min d’échauffement, ${sets} série${sets > 1 ? 's' : ''} de 10 × (30 s rapide / 30 s trot), 3 min entre les séries, retour au calme.`, `15 min warm-up, ${sets} set${sets > 1 ? 's' : ''} of 10 × (30 s fast / 30 s jog), 3 min between sets, cool-down.`);
         }
         case 'race-pace': {
             let block = goal === '5k' ? 4 : goal === '10k' ? 8 : 10;
@@ -174,7 +189,7 @@ function describe(type, minutes, goal, km) {
             if (n === 2 && core < 2 * (block + 3))
                 block = Math.max(3, Math.floor((core - 3) / 2));
             n = Math.max(2, n);
-            return `15 min d’échauffement, ${n} × ${block} min à l’allure de votre objectif (3 min de trot entre les blocs), retour au calme.`;
+            return tr(`15 min d’échauffement, ${n} × ${block} min à l’allure de votre objectif (3 min de trot entre les blocs), retour au calme.`, `15 min warm-up, ${n} × ${block} min at your goal pace (3 min jog between blocks), cool-down.`);
         }
         default:
             return '';
@@ -183,19 +198,20 @@ function describe(type, minutes, goal, km) {
 /* ---------- main ---------- */
 function generatePlan(input, now = Date.now()) {
     var _a, _b;
+    LANG = input && input.lang === 'en' ? 'en' : 'fr';
     const invalid = validate(input);
     if (invalid)
         return fail('invalid', invalid);
     if (input.painNow) {
-        return fail('pain', 'Vous signalez une douleur ou une blessure : nous ne générons pas de plan dans ce cas. Faites-vous examiner, puis revenez quand vous êtes prêt.');
+        return fail('pain', tr('Vous signalez une douleur ou une blessure : nous ne générons pas de plan dans ce cas. Faites-vous examiner, puis revenez quand vous êtes prêt.', 'You report a pain or an injury: we do not generate a plan in that case. Get checked, then come back when you are ready.'));
     }
     if (input.age != null && input.age < 18) {
-        return fail('minor', 'Ce plan est conçu pour les adultes. Pour un jeune coureur, parlez-en à un éducateur sportif ou à un médecin.');
+        return fail('minor', tr('Ce plan est conçu pour les adultes. Pour un jeune coureur, parlez-en à un éducateur sportif ou à un médecin.', 'This plan is designed for adults. For a young runner, talk to a sports coach or a doctor.'));
     }
     const { goal, level, daysPerWeek } = input;
     const minWeeks = MIN_WEEKS[goal][level];
     if (minWeeks === null) {
-        return fail('too_hard', 'Un semi-marathon est un objectif trop éloigné pour un début. Commencez par le plan 5 km, puis 10 km : le semi viendra ensuite.');
+        return fail('too_hard', tr('Un semi-marathon est un objectif trop éloigné pour un début. Commencez par le plan 5 km, puis 10 km : le semi viendra ensuite.', 'A half marathon is too far a goal for a start. Begin with the 5 km plan, then 10 km: the half will come after.'));
     }
     const start = (_a = input.startDate) !== null && _a !== void 0 ? _a : now;
     const warnings = [];
@@ -205,17 +221,17 @@ function generatePlan(input, now = Date.now()) {
     if (input.raceDate != null) {
         raceDay = startOfDay(input.raceDate);
         if (raceDay <= startOfDay(start))
-            return fail('past_date', 'La date de la course doit être dans le futur.');
+            return fail('past_date', tr('La date de la course doit être dans le futur.', 'The race date must be in the future.'));
         n = weeksBetween(week0, startOfWeek(raceDay)) + 1;
     }
     else {
         n = DEFAULT_WEEKS[goal][level];
     }
     if (n < minWeeks) {
-        return fail('too_soon', `Il faut au moins ${minWeeks} semaines pour préparer ${GOAL_LABEL[goal] === 'semi-marathon' ? 'un semi-marathon' : GOAL_LABEL[goal]} de façon prudente depuis ce niveau. Choisissez une date plus éloignée ou un objectif plus court.`);
+        return fail('too_soon', tr(`Il faut au moins ${minWeeks} semaines pour préparer ${goal === '21k' ? 'un semi-marathon' : goalLabel(goal)} de façon prudente depuis ce niveau. Choisissez une date plus éloignée ou un objectif plus court.`, `You need at least ${minWeeks} weeks to prepare for ${goal === '21k' ? 'a half marathon' : goalLabel(goal)} cautiously from this level. Choose a later date or a shorter goal.`));
     }
     if (n < COMFORT_WEEKS[goal][level]) {
-        warnings.push(`Préparation courte (${n} semaines) : le plan reste prudent, mais visez plutôt ${COMFORT_WEEKS[goal][level]} semaines si vous le pouvez. Si une douleur apparaît, ralentissez ou reportez l’objectif.`);
+        warnings.push(tr(`Préparation courte (${n} semaines) : le plan reste prudent, mais visez plutôt ${COMFORT_WEEKS[goal][level]} semaines si vous le pouvez. Si une douleur apparaît, ralentissez ou reportez l’objectif.`, `Short preparation (${n} weeks): the plan stays cautious, but aim for ${COMFORT_WEEKS[goal][level]} weeks if you can. If a pain appears, slow down or postpone the goal.`));
     }
     let shifted = false;
     if (n > MAX_WEEKS[goal]) {
@@ -223,7 +239,7 @@ function generatePlan(input, now = Date.now()) {
         week0 = addDays(week0, 7 * shift);
         n = MAX_WEEKS[goal];
         shifted = true;
-        warnings.push(`Votre course est dans plus de ${n} semaines : le plan commence ${shift} semaine${shift > 1 ? 's' : ''} plus tard. D’ici là, gardez votre volume actuel avec des sorties faciles.`);
+        warnings.push(tr(`Votre course est dans plus de ${n} semaines : le plan commence ${shift} semaine${shift > 1 ? 's' : ''} plus tard. D’ici là, gardez votre volume actuel avec des sorties faciles.`, `Your race is in more than ${n} weeks: the plan starts ${shift} week${shift > 1 ? 's' : ''} later. Until then, keep your current volume with easy runs.`));
     }
     /* paces */
     let vma = null;
@@ -236,7 +252,7 @@ function generatePlan(input, now = Date.now()) {
         vma = estimateVma(input.recentTime.distanceKm, input.recentTime.seconds);
         paceSource = vma === null ? 'none' : 'recent-time';
         if (vma === null)
-            warnings.push('Votre temps récent est plus lent que ce que le calcul d’allures peut estimer : le plan donne l’effort à viser (sur 10) plutôt que des allures.');
+            warnings.push(tr('Votre temps récent est plus lent que ce que le calcul d’allures peut estimer : le plan donne l’effort à viser (sur 10) plutôt que des allures.', 'Your recent time is slower than what the pace calculation can estimate: the plan gives the effort to aim for (out of 10) rather than paces.'));
     }
     const easyPace = vma ? 60 / (vma * 0.65) : DEFAULT_EASY_PACE[level];
     const avgPace = (t) => easyPace * AVG_MULT[t];
@@ -247,7 +263,7 @@ function generatePlan(input, now = Date.now()) {
         return f ? [60 / (vma * f[1]), 60 / (vma * f[0])] : null;
     };
     if (paceSource === 'none' && !input.recentTime)
-        warnings.push('Sans VMA ni temps récent, le plan donne l’effort à viser (sur 10) mais pas d’allure. Ajoutez un temps récent pour obtenir des allures estimées.');
+        warnings.push(tr('Sans VMA ni temps récent, le plan donne l’effort à viser (sur 10) mais pas d’allure. Ajoutez un temps récent pour obtenir des allures estimées.', 'Without MAS or a recent time, the plan gives the effort to aim for (out of 10) but no pace. Add a recent time to get estimated paces.'));
     /* volume */
     const minMinutes = level === 'new' ? 15 : 20;
     const minVolume = (daysPerWeek * minMinutes) / easyPace;
@@ -319,12 +335,12 @@ function generatePlan(input, now = Date.now()) {
             minutes = Math.max(minutes, minMinutes);
             const dist = round05(minutes / pace);
             const note = level === 'new' && i < 3 && (type === 'easy' || type === 'long')
-                ? 'Alternez course lente et marche (par exemple 2 min / 1 min) autant que nécessaire.'
+                ? tr('Alternez course lente et marche (par exemple 2 min / 1 min) autant que nécessaire.', 'Alternate slow running and walking (for example 2 min / 1 min) as much as needed.')
                 : kind === 'recovery' && s.role === 'quality'
-                    ? 'Semaine plus légère : on récupère pour mieux progresser.'
+                    ? tr('Semaine plus légère : on récupère pour mieux progresser.', 'Lighter week: we recover to progress better.')
                     : null;
             sessions.push({
-                date: addDays(week0, 7 * i + s.day), day: s.day, type, title: TITLES[type], minutes, km: dist,
+                date: addDays(week0, 7 * i + s.day), day: s.day, type, title: titleOf(type), minutes, km: dist,
                 rpe: RPE[type], paceRange: paceRange(type), detail: describe(type, minutes, goal, dist), note,
             });
         });
@@ -353,17 +369,17 @@ function generatePlan(input, now = Date.now()) {
             buildIdx++;
     }
     if (reachedPeak < PEAK_KM[goal][level] * 0.85 && nBuild > 1) {
-        warnings.push('Avec le temps disponible et une progression prudente (environ 8 % de volume par semaine), votre volume final restera modeste. C’est suffisant pour terminer l’objectif, sans viser un chrono.');
+        warnings.push(tr('Avec le temps disponible et une progression prudente (environ 8 % de volume par semaine), votre volume final restera modeste. C’est suffisant pour terminer l’objectif, sans viser un chrono.', 'With the time available and cautious progression (about 8% more volume per week), your final volume will stay modest. That is enough to finish the goal, without aiming for a time.'));
     }
     if (goal === '21k' && daysPerWeek < 3)
-        warnings.push('Pour un semi-marathon, 3 sorties par semaine au minimum sont recommandées.');
+        warnings.push(tr('Pour un semi-marathon, 3 sorties par semaine au minimum sont recommandées.', 'For a half marathon, at least 3 runs per week are recommended.'));
     if (level === 'new' || (input.age != null && input.age >= 40)) {
-        warnings.push('Avant de démarrer ou de reprendre une activité régulière, un avis médical est conseillé, surtout après une longue pause ou si vous avez un doute sur votre santé.');
+        warnings.push(tr('Avant de démarrer ou de reprendre une activité régulière, un avis médical est conseillé, surtout après une longue pause ou si vous avez un doute sur votre santé.', 'Before starting or resuming regular activity, medical advice is recommended, especially after a long break or if you have any doubt about your health.'));
     }
     return {
         ok: true,
         plan: {
-            version: exports.PLAN_VERSION, indicative: true, disclaimer: exports.PLAN_DISCLAIMER, goal, level, daysPerWeek,
+            version: exports.PLAN_VERSION, indicative: true, disclaimer: LANG === 'en' ? exports.PLAN_DISCLAIMER_EN : exports.PLAN_DISCLAIMER, goal, level, daysPerWeek,
             startsAt: weeks[0].startsAt, raceDate: raceDay, paceSource, vmaKmh: vma ? Math.round(vma * 10) / 10 : null,
             weeks, peakKm: Math.max(...weeks.map((w) => w.targetKm)), warnings,
         },
@@ -372,9 +388,9 @@ function generatePlan(input, now = Date.now()) {
 function raceSession(goal, date, day, range, avg, dated) {
     const km = exports.GOAL_KM[goal];
     return {
-        date, day, type: 'race', title: dated ? `Course : ${GOAL_LABEL[goal]}` : `Votre objectif : ${GOAL_LABEL[goal]}`,
+        date, day, type: 'race', title: dated ? tr(`Course : ${goalLabel(goal)}`, `Race: ${goalLabel(goal)}`) : tr(`Votre objectif : ${goalLabel(goal)}`, `Your goal: ${goalLabel(goal)}`),
         minutes: range ? Math.round(km * avg) : null, km: round05(km), rpe: RPE.race, paceRange: range,
-        detail: `Échauffez-vous 10 à 15 min, partez prudemment sur le premier kilomètre, puis installez votre allure. Profitez : c’est le moment de ${dated ? 'la course' : 'votre objectif'}.`,
+        detail: tr(`Échauffez-vous 10 à 15 min, partez prudemment sur le premier kilomètre, puis installez votre allure. Profitez : c’est le moment de ${dated ? 'la course' : 'votre objectif'}.`, `Warm up for 10 to 15 min, start cautiously over the first kilometre, then settle into your pace. Enjoy: this is the moment of ${dated ? 'the race' : 'your goal'}.`),
         note: null,
     };
 }
