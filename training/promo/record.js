@@ -115,10 +115,10 @@ function scenarios(L) {
       await scroll(page, 380, 1300);
       await top(page);
       await tap(page, btn(page, t('Calendrier', 'Calendar')), 1000);
-      await cap(page, t('Vue calendrier, prête à imprimer', 'Calendar view, ready to print'), 1600);
+      await cap(page, t('Vue calendrier', 'Calendar view'), 1600);
       await scroll(page, 520, 1500);
       await page.evaluate(() => window.__ui.hide());
-      await cap(page, t('Imprime-le ou ajoute-le à ton agenda', 'Print it or add it to your calendar'), 1800);
+      await cap(page, t('Reçois-le par e-mail', 'Get it by email'), 1800);
       await cap(page, '', 200);
       await outro(page);
     } },

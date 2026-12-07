@@ -51,3 +51,15 @@ Site statique, sans build. Dans Vercel : **Add New → Project → importer le d
 
 `vercel.json` ajoute les en-têtes de sécurité de base. Ensuite, un domaine personnalisé se branche dans *Settings → Domains*.
 Avant de communiquer : renseigner `window.NOMA_TRAINING_ENDPOINT` ou une solution de statistiques, ajouter une page de mentions légales, et faire relire les contenus santé.
+
+## Envoi du plan par e-mail (Vercel + Resend)
+
+Le plan généré peut être envoyé par e-mail via la fonction `api/send-plan.js` (le plan est recalculé côté serveur à partir des réponses validées, jamais de texte libre).
+
+1. Créer un compte sur resend.com, vérifier un domaine d'envoi.
+2. Dans Vercel → Settings → Environment Variables : `RESEND_API_KEY`, `RESEND_FROM` (ex. `WikiRun <plan@votredomaine.fr>`), et optionnel `NOTIFY_EMAIL` (reçoit une notification quand quelqu'un coche « Prévenez-moi »).
+3. Redéployer. Sans ces variables, le formulaire affiche « L'envoi par e-mail n'est pas encore activé ».
+
+Limitation : le rate limit (5 envois / 10 min / IP) est en mémoire, donc basique. L'impression directe et l'export .ics ont été retirés.
+
+Mentions légales : compléter les champs « [À COMPLÉTER…] » dans `app.js` (constante `LEGAL`) et faire relire par un professionnel.

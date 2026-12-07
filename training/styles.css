@@ -415,3 +415,17 @@ button.pager__a--next { text-align: right; }
 .lang span { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 34px; border-radius: var(--r-pill); letter-spacing: 0.04em; }
 .lang span.is-on { background: var(--surface); color: var(--carbon); box-shadow: 0 1px 3px rgba(20, 25, 22, 0.12); }
 @media print { .lang { display: none !important; } }
+
+/* ---- e-mail, mentions légales, pied de page ---- */
+.mail { margin-top: 28px; padding: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); display: grid; gap: 12px; }
+.mail h3 { margin: 0; font: 700 18px var(--f-head); }
+.mail .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.mail .chk { align-items: flex-start; }
+.mail .chk a { color: inherit; text-decoration: underline; }
+.mail .row-actions { margin-top: 4px; }
+.mail button[disabled] { opacity: .6; cursor: progress; }
+.site-foot { max-width: var(--maxw); margin: 0 auto; padding: 28px max(var(--gutter), env(safe-area-inset-left, 0px)) 110px; display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 13px/18px var(--f-body); color: var(--text-2); }
+.site-foot a { color: var(--text-2); text-decoration: underline; min-height: 24px; }
+.legal-p { margin: 0 0 10px; }
+@media (min-width: 900px) { .site-foot { padding-bottom: 40px; } }
+@media print { .site-foot, .mail { display: none !important; } }
