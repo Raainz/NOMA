@@ -51,3 +51,9 @@ Site statique, sans build. Dans Vercel : **Add New → Project → importer le d
 
 `vercel.json` ajoute les en-têtes de sécurité de base. Ensuite, un domaine personnalisé se branche dans *Settings → Domains*.
 Avant de communiquer : renseigner `window.NOMA_TRAINING_ENDPOINT` ou une solution de statistiques, ajouter une page de mentions légales, et faire relire les contenus santé.
+
+## Export du plan
+
+Le plan généré peut être imprimé (vue calendrier), téléchargé en texte (.txt), exporté en agenda (.ics) ou copié. Tout se fait dans le navigateur : aucun serveur, aucun e-mail, aucune donnée collectée.
+
+Mentions légales : compléter les champs « [À COMPLÉTER…] » dans `app.js` (constante `LEGAL`) et faire relire par un professionnel.

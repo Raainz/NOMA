@@ -118,6 +118,7 @@ window.NOMA_UI_EN = {
   'Affichage du plan': 'Plan view', 'Par semaine': 'By week', 'Calendrier': 'Calendar',
   'Imprimer le calendrier': 'Print the calendar', 'Impression impossible ici : ouvrez le site dans votre navigateur.': 'Printing is not possible here: open the site in your browser.',
   'Ajouter à mon agenda (.ics)': 'Add to my calendar (.ics)', 'Fichier calendrier créé.': 'Calendar file created.', 'Téléchargement impossible ici : ouvrez le site dans votre navigateur.': 'Download is not possible here: open the site in your browser.',
+  'Télécharger le plan (.txt)': 'Download the plan (.txt)', 'Fichier créé.': 'File created.',
   'Copier le plan en texte': 'Copy the plan as text', 'Plan copié.': 'Plan copied.', 'Copie impossible sur cet appareil.': 'Copying is not possible on this device.', 'Refaire mon plan': 'Redo my plan',
   'Lun': 'Mon', 'Mar': 'Tue', 'Mer': 'Wed', 'Jeu': 'Thu', 'Ven': 'Fri', 'Sam': 'Sat', 'Dim': 'Sun',
   'Plan indicatif NOMA Training · {0} semaines': 'NOMA Training indicative plan · {0} weeks', 'Plan indicatif NOMA Training : {0} semaines': 'NOMA Training indicative plan: {0} weeks',
@@ -168,7 +169,10 @@ window.NOMA_UI_EN = {
   'Parfait : vous maîtrisez ce thème.': 'Perfect: you have mastered this theme.',
   'Belle base : relisez les explications des questions manquées pour consolider.': 'A good base: reread the explanations of the questions you missed to consolidate.',
   'Bon début : ces notions s’apprennent avec la pratique. Relisez le chapitre et retentez.': 'Good start: these notions are learned with practice. Reread the chapter and try again.',
-  'Quiz suivant': 'Next quiz', 'Move with intent': 'Move with intent'
+  'Quiz suivant': 'Next quiz', 'Move with intent': 'Move with intent',
+  'Mentions légales': 'Legal notice',
+  'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
+  '© WikiRun by NOMA': '© WikiRun by NOMA'
 };
 
 window.NOMA_UI_EN_STATIC = {

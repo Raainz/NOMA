@@ -669,6 +669,15 @@
             msg.textContent = T('Fichier calendrier créé.');
           } catch (e) { msg.textContent = T('Téléchargement impossible ici : ouvrez le site dans votre navigateur.'); }
         } }),
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Télécharger le plan (.txt)', onclick: function () {
+          track('plan_txt');
+          try {
+            var url = URL.createObjectURL(new Blob([planText(plan)], { type: 'text/plain;charset=utf-8' }));
+            var a = h('a', { href: url, download: 'plan-noma-training.txt' }); document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+            msg.textContent = T('Fichier créé.');
+          } catch (e) { msg.textContent = T('Téléchargement impossible ici : ouvrez le site dans votre navigateur.'); }
+        } }),
         h('button', { type: 'button', class: 'btn btn--small', text: 'Copier le plan en texte', onclick: function () {
           var txt = planText(plan);
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { msg.textContent = T('Plan copié.'); }, function () { msg.textContent = T('Copie impossible sur cet appareil.'); });
@@ -720,6 +729,30 @@
     });
     L.push('END:VCALENDAR');
     return L.join('\r\n');
+  }
+
+  /* ======================= MENTIONS LÉGALES ======================= */
+  var LEGAL = {
+    fr: { title: 'Mentions légales', lead: 'Informations légales et traitement de vos données.', sections: [
+      ['Éditeur du site', ['WikiRun by NOMA — projet NOMA (pré-lancement).', 'Éditeur : [À COMPLÉTER : nom ou raison sociale, forme juridique, adresse, numéro SIRET ou RCS].', 'Directeur de la publication : [À COMPLÉTER].', 'Contact : [À COMPLÉTER : adresse e-mail].']],
+      ['Hébergement', ['Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.']],
+      ['Nature des contenus', ['Les contenus de ce site sont éducatifs. Ils ne constituent ni un avis médical, ni un diagnostic, ni un programme validé par un coach. Les plans générés sont indicatifs et calculés à partir de vos réponses. En cas de douleur, de doute sur votre santé ou après une longue pause, consultez un médecin.', 'Les valeurs de zones, d’allures et de temps sont des estimations.']],
+      ['Données personnelles', ['Ce site ne collecte aucune donnée vous concernant : pas de compte, pas de cookie publicitaire, pas de suivi.', 'Votre navigateur mémorise localement (localStorage) votre langue, votre parcours et votre dernier plan, pour que vous les retrouviez. Ces informations restent sur votre appareil et peuvent être effacées depuis les réglages de votre navigateur.', 'Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition et de limitation. Pour l’exercer, écrivez à l’adresse de contact ci-dessus. Vous pouvez aussi saisir la CNIL (cnil.fr).']],
+      ['Propriété intellectuelle', ['Les textes, visuels et le nom NOMA / WikiRun sont la propriété de leur éditeur. Toute reproduction sans autorisation est interdite.']]
+    ] },
+    en: { title: 'Legal notice', lead: 'Legal information and how your data is handled.', sections: [
+      ['Publisher', ['WikiRun by NOMA — NOMA project (pre-launch).', 'Publisher: [TO BE COMPLETED: name or company name, legal form, address, registration number].', 'Publication director: [TO BE COMPLETED].', 'Contact: [TO BE COMPLETED: email address].']],
+      ['Hosting', ['Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States — vercel.com.']],
+      ['Nature of the content', ['The content of this site is educational. It is neither medical advice, nor a diagnosis, nor a programme validated by a coach. Generated plans are indicative and calculated from your answers. If you feel pain, have any doubt about your health or after a long break, see a doctor.', 'Zone, pace and time values are estimates.']],
+      ['Personal data', ['This site collects no data about you: no account, no advertising cookie, no tracking.', 'Your browser stores locally (localStorage) your language, your path and your latest plan, so you can find them again. This stays on your device and can be erased from your browser settings.', 'You have the right of access, rectification, erasure, objection and restriction. To exercise it, write to the contact address above. You may also complain to your data protection authority (in France, the CNIL: cnil.fr).']],
+      ['Intellectual property', ['The texts, visuals and the NOMA / WikiRun name belong to their publisher. Any reproduction without permission is forbidden.']]
+    ] }
+  };
+  function viewLegal() {
+    var d = LEGAL[LANG] || LEGAL.fr, root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head(d.title, d.lead, { back: [[], 'Accueil'] }));
+    d.sections.forEach(function (sc) { root.appendChild(h('section', { class: 'blk' }, [h('h2', { text: sc[0] })].concat(sc[1].map(function (p) { return h('p', { class: 'legal-p', text: p }); })))); });
+    return root;
   }
 
   function planText(plan) {
@@ -987,7 +1020,7 @@
     root.appendChild(h('a', { class: 'btn btn--primary', href: '#', text: 'Retour à l’accueil' }));
     return root;
   }
-  var VIEWS = { '': viewHome, parcours: viewPath, comprendre: viewLearn, entrainer: viewTrain, preparer: viewPrep, quiz: viewQuiz };
+  var VIEWS = { '': viewHome, parcours: viewPath, comprendre: viewLearn, entrainer: viewTrain, preparer: viewPrep, quiz: viewQuiz, mentions: viewLegal };
   var first = true;
 
   function render() {
@@ -1022,7 +1055,12 @@
     var br = document.querySelector('.brand'); if (br) br.setAttribute('aria-label', T('NOMA Training, accueil'));
     ['nav-top', 'nav-bottom'].forEach(function (id) { var n = document.getElementById(id); if (n) n.setAttribute('aria-label', T('Navigation principale')); });
   }
-  buildNav(); buildLang(); translateShell();
+  function buildFooter() {
+    var f = document.getElementById('site-foot'); if (!f) return;
+    f.appendChild(h('a', { href: route(['mentions']), text: 'Mentions légales' }));
+    f.appendChild(h('span', { text: '© WikiRun by NOMA' }));
+  }
+  buildNav(); buildLang(); translateShell(); buildFooter();
   window.addEventListener('hashchange', render);
   render();
 })();

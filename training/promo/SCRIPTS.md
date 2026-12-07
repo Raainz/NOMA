@@ -12,7 +12,7 @@
 
 | # | Fichier | Durée | Message |
 |---|---|---|---|
-| D1 | `plan-en-2-minutes` | ≈ 50 s | Générer son plan en six questions, le voir semaine par semaine, en calendrier, imprimable |
+| D1 | `plan-en-2-minutes` | ≈ 50 s | Générer son plan en six questions, le voir semaine par semaine, en calendrier, reçu par e-mail |
 | D2 | `comprendre-un-mot` | ≈ 45 s | Chercher un mot, lire la fiche, utiliser le calculateur de VMA |
 | D3 | `quelle-chaussure` | ≈ 45 s | Quatre questions, un type de chaussure (aucune marque) |
 | D4 | `que-mettre-meteo` | ≈ 40 s | Régler la température, obtenir la tenue |
@@ -21,7 +21,7 @@
 Chaque vidéo existe en **français** (`fr-…`) et en **anglais** (`en-…`). Elles sont sous-titrées dans l’image, sans son. Musique : une piste calme et libre de droits, volume bas, ajoutée dans l’outil de montage de la plateforme.
 Pour les refaire après une modification du site : `node promo/record.js all <url> <dossier>`.
 
-**Texte de publication type (D1)** : « Courir sans te noyer dans les chiffres ? Six questions, un plan indicatif semaine par semaine, imprimable. Gratuit, sans compte. Lien en bio. »
+**Texte de publication type (D1)** : « Courir sans te noyer dans les chiffres ? Six questions, un plan indicatif semaine par semaine, reçu par e-mail. Gratuit, sans compte. Lien en bio. »
 
 ---
 
