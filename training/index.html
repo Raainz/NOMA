@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOMA Training — Comprendre sa course</title>
+  <meta name="description" content="NOMA Training : le glossaire, les séances et les outils pour comprendre ses chiffres de course et s’entraîner avec intention.">
+  <meta name="theme-color" content="#141916">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141916'/%3E%3Crect x='8' y='21' width='16' height='3' rx='1.5' fill='%23FF704F'/%3E%3Cpath d='M9 18V9l7 9V9' fill='none' stroke='%23F5F1E8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="top" id="top">
+    <div class="top__inner">
+      <a class="brand" href="#top" aria-label="NOMA Training, accueil">
+        <span class="brand__word">NOMA</span><span class="brand__bar" aria-hidden="true"></span>
+        <span class="brand__sub">Training</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#glossaire">Glossaire</a>
+        <a href="#seances">Séances</a>
+        <a href="#outils">Outils</a>
+        <a href="#semaine">Ma semaine</a>
+        <a href="#idees">Idées</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero__topo" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M-20 420C90 380 150 440 260 400S440 300 540 340 720 400 840 330"/>
+          <path d="M-20 380C100 336 160 396 268 358S446 262 546 300 722 356 840 290"/>
+          <path d="M-20 340C110 292 170 352 276 316S452 224 552 260 724 312 840 250"/>
+          <path d="M-20 300C120 248 180 308 284 274S458 186 558 220 726 268 840 210"/>
+          <path d="M-20 260C130 204 190 264 292 232S464 148 564 180 728 224 840 170"/>
+          <path d="M-20 220C140 160 200 220 300 190S470 110 570 140 730 180 840 130"/>
+        </g>
+      </svg>
+      <div class="wrap hero__inner">
+        <p class="eyebrow eyebrow--light">Move with intent</p>
+        <h1 id="hero-title">Comprendre sa course,<br>pour mieux courir.</h1>
+        <p class="hero__lead">Allure, VMA, seuil, fractionné… Les mots du running peuvent sembler un code secret. Ici, on les explique simplement : ce qu’ils signifient, pourquoi ils comptent, comment les mesurer.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#glossaire">Explorer le glossaire</a>
+          <a class="btn btn--ghost" href="#seances">Voir les séances</a>
+        </div>
+        <ul class="hero__stats" aria-label="Contenu du site">
+          <li><strong id="stat-terms">0</strong><span>termes expliqués</span></li>
+          <li><strong id="stat-sessions">0</strong><span>types de séances</span></li>
+          <li><strong>4</strong><span>calculateurs</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- COMMENT LIRE -->
+    <section class="wrap intro" aria-labelledby="intro-title">
+      <h2 id="intro-title" class="sr-only">Comment lire ce site</h2>
+      <div class="intro__grid">
+        <div class="card">
+          <span class="ico ico--sea" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/></svg></span>
+          <h3>Un terme, quatre réponses</h3>
+          <p>Chaque fiche dit ce que c’est, pourquoi c’est important, comment le mesurer, et ce qu’il faut savoir pour ne pas se tromper.</p>
+        </div>
+        <div class="card">
+          <span class="ico ico--coral" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
+          <h3>Mesuré ou pas encore</h3>
+          <p>Le badge <span class="badge badge--noma">Dans NOMA</span> signale ce que l’application mesure déjà. <span class="badge badge--soon">Pas encore</span> indique une piste pour la suite. Rien n’est inventé.</p>
+        </div>
+        <div class="card">
+          <span class="ico ico--sky" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <h3>Des repères, pas des ordonnances</h3>
+          <p>Ces contenus sont éducatifs. Ils ne remplacent pas l’avis d’un médecin ou d’un coach, surtout en cas de douleur, de reprise après une pause ou de problème de santé.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSAIRE -->
+    <section class="section" id="glossaire" aria-labelledby="gl-title">
+      <div class="wrap">
+        <p class="eyebrow">Chapitre 1</p>
+        <h2 id="gl-title">Le glossaire du coureur</h2>
+        <p class="lead">Cherchez un mot ou parcourez par thème. Ouvrez une fiche pour voir pourquoi il compte et comment le mesurer.</p>
+
+        <div class="tools">
+          <label class="search">
+            <span class="sr-only">Rechercher un terme</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="gl-search" type="search" placeholder="Rechercher : allure, VMA, seuil…" autocomplete="off">
+          </label>
+          <div class="chips" id="gl-cats" role="group" aria-label="Filtrer par thème"></div>
+          <label class="check">
+            <input id="gl-noma" type="checkbox">
+            <span>Seulement ce que NOMA mesure déjà</span>
+          </label>
+        </div>
+        <p class="count" id="gl-count" aria-live="polite"></p>
+        <div class="terms" id="gl-list"></div>
+        <div class="empty" id="gl-empty" hidden>
+          <p><strong>Aucun terme ne correspond.</strong></p>
+          <p>Essayez un autre mot ou retirez un filtre.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEANCES -->
+    <section class="section section--dark" id="seances" aria-labelledby="se-title">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--light">Chapitre 2</p>
+        <h2 id="se-title">Les séances, une par une</h2>
+        <p class="lead lead--light">Presque tout l’entraînement tient en quelques types de séances. Chacune a un rôle précis : savoir lequel vous évite de tout courir à la même allure.</p>
+
+        <div class="chips chips--dark" id="se-filter" role="group" aria-label="Filtrer par niveau">
+          <button type="button" class="chip is-on" data-level="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="chip" data-level="starter" aria-pressed="false">Pour débuter</button>
+          <button type="button" class="chip" data-level="regular" aria-pressed="false">Pour progresser</button>
+        </div>
+
+        <div class="scale" aria-label="Échelle d’intensité">
+          <div class="scale__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <ul class="scale__lbl">
+            <li>Zone 1<br><span>très facile</span></li>
+            <li>Zone 2<br><span>endurance</span></li>
+            <li>Zone 3<br><span>tempo</span></li>
+            <li>Zone 4<br><span>seuil / VMA</span></li>
+            <li>Zone 5<br><span>maximal</span></li>
+          </ul>
+        </div>
+
+        <div class="sessions" id="se-list"></div>
+      </div>
+    </section>
+
+    <!-- OUTILS -->
+    <section class="section" id="outils" aria-labelledby="ou-title">
+      <div class="wrap">
+        <p class="eyebrow">Chapitre 3</p>
+        <h2 id="ou-title">Les outils pour mesurer</h2>
+        <p class="lead">Quatre calculateurs pour passer de la théorie à vos propres chiffres. Tout se calcule dans votre navigateur : rien n’est envoyé ni enregistré.</p>
+
+        <div class="calc-grid">
+          <!-- Allure/vitesse -->
+          <article class="card calc" aria-labelledby="c1">
+            <h3 id="c1">Allure et vitesse</h3>
+            <p class="calc__hint">Entrez l’un, l’autre se met à jour.</p>
+            <div class="row">
+              <label>Allure (min:sec par km)
+                <input id="c1-pace" inputmode="text" placeholder="5:30" value="5:30" aria-describedby="c1-err">
+              </label>
+              <label>Vitesse (km/h)
+                <input id="c1-speed" inputmode="decimal" placeholder="10,9" value="10,9">
+              </label>
+            </div>
+            <p class="err" id="c1-err" role="alert"></p>
+            <div class="result" id="c1-out"></div>
+          </article>
+
+          <!-- Prédiction -->
+          <article class="card calc" aria-labelledby="c2">
+            <h3 id="c2">Prévoir un temps de course</h3>
+            <p class="calc__hint">À partir d’une performance récente, une estimation sur d’autres distances.</p>
+            <div class="row">
+              <label>Distance de référence
+                <select id="c2-dist">
+                  <option value="1">1 km</option>
+                  <option value="3">3 km</option>
+                  <option value="5" selected>5 km</option>
+                  <option value="10">10 km</option>
+                  <option value="21.0975">Semi-marathon</option>
+                </select>
+              </label>
+              <label>Temps réalisé (h:mm:ss ou mm:ss)
+                <input id="c2-time" inputmode="text" placeholder="27:30" value="27:30" aria-describedby="c2-err">
+              </label>
+            </div>
+            <p class="err" id="c2-err" role="alert"></p>
+            <div class="result" id="c2-out"></div>
+            <p class="foot">Formule de Riegel : T₂ = T₁ × (D₂ ÷ D₁)<sup>1,06</sup>. C’est une estimation : elle suppose un entraînement adapté à la distance visée et devient moins fiable vers les longues distances.</p>
+          </article>
+
+          <!-- Zones FC -->
+          <article class="card calc" aria-labelledby="c3">
+            <h3 id="c3">Zones de fréquence cardiaque</h3>
+            <p class="calc__hint">Un ordre de grandeur à partir de votre FC max.</p>
+            <div class="row">
+              <label>FC max (bpm)
+                <input id="c3-max" inputmode="numeric" placeholder="185" value="185" aria-describedby="c3-err">
+              </label>
+              <label>FC de repos (bpm, optionnel)
+                <input id="c3-rest" inputmode="numeric" placeholder="60" aria-describedby="c3-err">
+              </label>
+            </div>
+            <div class="row row--one">
+              <label>Je ne connais pas ma FC max : mon âge
+                <input id="c3-age" inputmode="numeric" placeholder="35">
+              </label>
+              <button type="button" class="btn btn--small" id="c3-est">Estimer ma FC max</button>
+            </div>
+            <p class="err" id="c3-err" role="alert"></p>
+            <div class="result" id="c3-out"></div>
+            <p class="foot">Estimation par la formule de Tanaka (208 − 0,7 × âge) : l’écart individuel peut dépasser 10 bpm. Sans FC de repos, les zones sont un simple pourcentage de la FC max ; avec, elles utilisent la réserve cardiaque (méthode Karvonen).</p>
+          </article>
+
+          <!-- VMA -->
+          <article class="card calc" aria-labelledby="c4">
+            <h3 id="c4">VMA et allures de séance</h3>
+            <p class="calc__hint">Après un test de 6 ou 12 minutes, vos allures pour chaque séance.</p>
+            <div class="row">
+              <label>Test
+                <select id="c4-test">
+                  <option value="6">6 minutes</option>
+                  <option value="12">12 minutes (Cooper)</option>
+                </select>
+              </label>
+              <label>Distance parcourue (mètres)
+                <input id="c4-dist" inputmode="numeric" placeholder="1500" value="1500" aria-describedby="c4-err">
+              </label>
+            </div>
+            <p class="err" id="c4-err" role="alert"></p>
+            <div class="result" id="c4-out"></div>
+            <p class="foot">VMA = distance ÷ 100 pour 6 minutes, distance ÷ 200 pour 12 minutes. À réaliser reposé, après un bon échauffement, à allure régulière.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEMAINE -->
+    <section class="section section--sand" id="semaine" aria-labelledby="we-title">
+      <div class="wrap">
+        <p class="eyebrow">Chapitre 4</p>
+        <h2 id="we-title">Assembler sa semaine</h2>
+        <p class="lead">Voilà comment les séances s’agencent dans une semaine. Trois exemples, à adapter à votre vie, à votre niveau et à votre forme du moment.</p>
+        <div class="chips" id="we-tabs" role="tablist" aria-label="Niveau de la semaine type"></div>
+        <p class="week__note" id="we-note"></p>
+        <ol class="week" id="we-grid" aria-label="Semaine type"></ol>
+        <div class="rules">
+          <h3>Cinq règles qui valent de l’or</h3>
+          <ol>
+            <li><strong>La majorité des sorties est facile.</strong> Environ 80 % de votre volume doit se faire à une allure où l’on peut parler.</li>
+            <li><strong>Une ou deux séances exigeantes par semaine.</strong> Pas plus, séparées par au moins un jour facile.</li>
+            <li><strong>Augmentez doucement.</strong> Repère courant : pas plus de 10 % de volume d’une semaine à l’autre, et une semaine plus légère toutes les 3 à 4 semaines.</li>
+            <li><strong>Le repos fait partie de l’entraînement.</strong> C’est là que le corps progresse.</li>
+            <li><strong>Écoutez votre corps.</strong> Une douleur qui s’aggrave n’est pas une courbature : levez le pied et, si elle persiste, consultez.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEES -->
+    <section class="section" id="idees" aria-labelledby="id-title">
+      <div class="wrap">
+        <p class="eyebrow">Et après ?</p>
+        <h2 id="id-title">Douze idées pour aller plus loin</h2>
+        <p class="lead">NOMA Training peut devenir bien plus qu’un glossaire. Voici des pistes, classées par nature. Dites-moi celles qui vous parlent.</p>
+        <div class="ideas" id="idea-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot-site">
+    <div class="wrap foot-site__inner">
+      <div>
+        <p class="brand brand--foot"><span class="brand__word">NOMA</span><span class="brand__bar" aria-hidden="true"></span><span class="brand__sub">Training</span></p>
+        <p class="foot-site__tag">MOVE WITH INTENT.</p>
+      </div>
+      <p class="foot-site__legal">Contenu éducatif, ne remplace pas un avis médical ni un accompagnement par un professionnel. Les valeurs de zones, d’allures et de temps sont des estimations.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
