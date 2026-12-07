@@ -451,3 +451,25 @@ button.pager__a--next { text-align: right; }
 .more > summary::after { content: ' ▾'; }
 .more[open] > summary::after { content: ' ▴'; }
 @media print { .hs, .more { display: none; } }
+
+/* Glossaire compact */
+.ess { margin: 18px 0 8px; }
+.ess__t { font: 700 13px/18px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin: 0 0 10px; }
+.ess__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip--dark { display: inline-block; padding: 9px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--carbon); text-decoration: none; font-weight: 600; }
+.chip--dark:hover { border-color: var(--carbon); }
+.gl { display: grid; gap: 10px; margin-top: 14px; }
+.grp { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+.grp > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; min-height: 56px; cursor: pointer; list-style: none; }
+.grp > summary::-webkit-details-marker { display: none; }
+.grp__t { font: 600 16px/22px var(--f-head); color: var(--carbon); }
+.grp__n { font-size: 13px; color: var(--sea); white-space: nowrap; }
+.grp > summary::after { content: '▾'; color: var(--text-2); }
+.grp[open] > summary::after { content: '▴'; }
+.grp__list { border-top: 1px solid var(--border); }
+.trow { display: flex; align-items: center; gap: 12px; padding: 13px 18px; min-height: 48px; text-decoration: none; color: var(--carbon); flex-wrap: wrap; }
+.trow + .trow { border-top: 1px solid var(--border); }
+.trow:hover { background: rgba(76,143,137,.08); }
+.trow__t { flex: 1; font-weight: 600; min-width: 0; }
+.trow__d { order: 3; flex-basis: 100%; color: var(--text-2); font-size: 14px; line-height: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gl > .trow { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }

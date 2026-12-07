@@ -182,6 +182,7 @@ window.NOMA_UI_EN = {
   'Régler mon effort': 'Set my effort', 'Le bon effort pour chaque sortie.': 'The right effort for every run.',
   'Faire mon plan': 'Make my plan', 'Comprendre un mot': 'Understand a word', 'Choisir mes chaussures': 'Choose my shoes', 'Tout explorer': 'Explore everything',
   'Reprendre mon parcours guidé': 'Resume my guided path', 'Créer mon parcours guidé': 'Create my guided path',
+  'Les essentiels': 'The essentials', 'Tapez un mot, ou choisissez un thème.': 'Type a word, or pick a theme.',
   'Mentions légales': 'Legal notice',
   'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
   '© WikiRun by NOMA': '© WikiRun by NOMA'

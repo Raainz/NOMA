@@ -361,7 +361,7 @@
   }
 
   /* ======================= COMPRENDRE ======================= */
-  var glState = { cat: 'all', q: '' };
+  var glState = { cat: 'all', q: '', open: null };
   var COMP_SUBS = [['glossaire', 'Glossaire'], ['outils', 'Outils']];
 
   function viewLearn(p) {
@@ -369,7 +369,7 @@
     if (sub === 'glossaire' && p[2]) return viewTerm(p[2]);
     if (sub === 'outils' && p[2]) return viewTool(p[2]);
     var root = h('div', { class: 'view wrap' });
-    root.appendChild(head('Comprendre', 'Les mots du running, expliqués simplement, et des calculateurs pour les mettre en chiffres.'));
+    root.appendChild(head('Comprendre', 'Tapez un mot, ou choisissez un thème.'));
     root.appendChild(subnav(COMP_SUBS, sub, ['comprendre']));
     if (sub === 'outils') {
       root.appendChild(h('div', { class: 'stack' }, TOOLS.map(function (t) { return card(['comprendre', 'outils', t.id], IC.calc, t.title, t.desc, null, mem.seen['tool:' + t.id]); })));
@@ -377,18 +377,39 @@
     }
     var input = h('input', { type: 'search', placeholder: 'Rechercher : allure, VMA, seuil…', value: glState.q, autocomplete: 'off', id: 'gl-q' });
     var search = h('label', { class: 'search' }, [svg(IC.search, 'search__ico'), h('span', { class: 'sr-only', text: 'Rechercher un terme' }), input]);
-    var chips = chipGroup(CATS.map(function (c) { return [c.id, c.label]; }), glState.cat, 'Filtrer par thème');
-    var out = h('div', { class: 'stack', 'aria-live': 'polite' });
+    var ess = ['pace', 'hr', 'vma', 'rpe', 'zones', 'threshold'].map(function (id) { return byId(TERMS, id); }).filter(Boolean);
+    var essBox = h('section', { class: 'ess' }, [h('h2', { class: 'ess__t', text: 'Les essentiels' }), h('div', { class: 'ess__chips' }, ess.map(function (t) {
+      return h('a', { class: 'chip chip--dark', href: route(['comprendre', 'glossaire', t.id]), text: t.title.split(' — ')[0].split(' (')[0] });
+    }))]);
+    var out = h('div', { class: 'gl', 'aria-live': 'polite' });
+    function row(t, long) {
+      return h('a', { href: route(['comprendre', 'glossaire', t.id]), class: 'trow' }, [
+        h('span', { class: 'trow__t', text: t.title }),
+        long ? h('span', { class: 'trow__d', text: t.def }) : null,
+        mem.seen['term:' + t.id] ? h('span', { class: 'done', 'aria-label': 'Déjà consulté' }, [svg(IC.check, 'done__ico')]) : null,
+        svg(CHEV, 'rowcard__chev')
+      ]);
+    }
     function paint() {
       out.textContent = '';
       var q = norm(glState.q.trim());
-      var shown = TERMS.filter(function (t) { return (glState.cat === 'all' || t.cat === glState.cat) && (!q || norm([t.title, t.def, t.why, t.how].join(' ')).indexOf(q) !== -1); });
-      if (!shown.length) out.appendChild(h('div', { class: 'empty' }, [h('strong', { text: 'Aucun terme ne correspond.' }), h('p', { text: 'Essayez un autre mot ou changez de thème.' })]));
-      shown.forEach(function (t) { out.appendChild(card(['comprendre', 'glossaire', t.id], null, t.title, t.def, null, mem.seen['term:' + t.id])); });
+      essBox.style.display = q ? 'none' : '';
+      if (q) {
+        var shown = TERMS.filter(function (t) { return norm([t.title, t.def, t.why, t.how].join(' ')).indexOf(q) !== -1; });
+        if (!shown.length) { out.appendChild(h('div', { class: 'empty' }, [h('strong', { text: 'Aucun terme ne correspond.' }), h('p', { text: 'Essayez un autre mot ou changez de thème.' })])); return; }
+        shown.forEach(function (t) { out.appendChild(row(t, true)); });
+        return;
+      }
+      CATS.filter(function (c) { return c.id !== 'all'; }).forEach(function (c) {
+        var list = TERMS.filter(function (t) { return t.cat === c.id; });
+        var d = h('details', { class: 'grp' }, [h('summary', {}, [h('span', { class: 'grp__t', text: c.label }), h('span', { class: 'grp__n', text: F('{0} termes', list.length) })]), h('div', { class: 'grp__list' }, list.map(function (t) { return row(t, false); }))]);
+        if (glState.open === c.id) d.open = true;
+        d.addEventListener('toggle', function () { if (d.open) glState.open = c.id; else if (glState.open === c.id) glState.open = null; });
+        out.appendChild(d);
+      });
     }
     input.addEventListener('input', function () { glState.q = this.value; paint(); });
-    onChips(chips, function (v) { glState.cat = v; paint(); });
-    root.appendChild(h('div', { class: 'tools' }, [search, chips]));
+    root.appendChild(search); root.appendChild(essBox);
     root.appendChild(out); paint();
     return root;
   }
