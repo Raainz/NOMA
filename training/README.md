@@ -3,7 +3,7 @@
 Site statique de pré-lancement (HTML/CSS/JS, sans build) pour tester l'intérêt des coureurs pour du contenu
 pédagogique. Application à écrans (routage par hash `#section--sous-section--element`), 5 destinations :
 Accueil, Comprendre (glossaire, outils), S'entraîner (effort, séances, plans, semaine), Se préparer (corps,
-équipement), Quiz. Plus « Mon parcours » (2 questions), « Votre trace » (progression locale) et le mot du jour. Suit les tokens de `app/theme/tokens.ts` et le guide de marque.
+équipement), Quiz. Plus « Mon parcours » (2 questions), et le mot du jour (aucun suivi de lecture). Suit les tokens de `app/theme/tokens.ts` et le guide de marque.
 
 Ouvrir `index.html`, ou : `cd training && python3 -m http.server 8080`.
 

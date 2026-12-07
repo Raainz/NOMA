@@ -1,6 +1,6 @@
 /* NOMA Training — application à écrans (routage par hash, sans dépendance).
    Routes : "#section--sous-section--element" (ex. #comprendre--glossaire--vma).
-   Rien n'est envoyé : la progression reste dans le navigateur (localStorage). */
+   Rien n’est envoyé : seuls le parcours et le plan restent dans le navigateur (localStorage). */
 (function () {
   'use strict';
 
@@ -39,8 +39,9 @@
   /* ======================= Mémoire locale (progression, parcours) ======================= */
   var KEY = 'noma-training-v1', mem = { seen: {}, path: null };
   try { var raw = localStorage.getItem(KEY); if (raw) mem = Object.assign(mem, JSON.parse(raw)); } catch (e) { /* ignoré */ }
+  mem.seen = {};
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* ignoré */ } }
-  function see(id) { if (!mem.seen[id]) { mem.seen[id] = 1; save(); } }
+  function see() { /* pas de suivi de lecture */ }
   function seenN(prefixes) { return Object.keys(mem.seen).filter(function (k) { return prefixes.some(function (p) { return k.indexOf(p) === 0; }); }).length; }
 
   /* ======================= Mesure d'intérêt (désactivée par défaut) ======================= */
@@ -182,26 +183,6 @@
         ])
       ])
     ]));
-
-    var secs = [
-      { l: 'Comprendre', ids: ['term:', 'tool:'], n: TERMS.length + 4 },
-      { l: 'S’entraîner', ids: ['session:', 'plan:', 'effort', 'week', 'planner'], n: SESSIONS.length + PLANS.length + 3 },
-      { l: 'Se préparer', ids: ['body:', 'gear:', 'shoe', 'meteo'], n: BODY.length + GEAR.length + 2 },
-      { l: 'Quiz', ids: ['quiz:'], n: QUIZ.length }
-    ];
-    var done = secs.map(function (s) { return Math.min(s.n, seenN(s.ids)); });
-    var total = done.reduce(function (a, b) { return a + b; }, 0);
-    root.appendChild(h('div', { class: 'wrap' }, [h('section', { class: 'trace', 'aria-labelledby': 'trace-t' }, [
-      h('h2', { id: 'trace-t', text: 'Votre trace' }),
-      h('p', { class: 'trace__sub', text: total ? 'Chaque lecture allume une étape. Votre progression reste sur cet appareil.' : 'Votre trace se dessine au fil de vos lectures.' }),
-      h('ol', { class: 'trace__line' }, secs.map(function (s, i) {
-        return h('li', { class: done[i] > 0 ? 'is-lit' : null }, [
-          h('span', { class: 'trace__dot', 'aria-hidden': 'true' }),
-          h('span', { class: 'trace__l', text: s.l }),
-          h('span', { class: 'trace__n', text: done[i] + ' sur ' + s.n })
-        ]);
-      }))
-    ])]));
 
     var doors = [
       { to: ['comprendre'], ic: IC.learn, t: 'Comprendre', d: 'Le glossaire du coureur et quatre calculateurs.', m: TERMS.length + ' termes' },
