@@ -21,6 +21,11 @@ describe('safety refusals', () => {
   it('refuses minors', () => expect(code({ age: 15 })).toBe('minor'));
   it('refuses a half marathon for a beginner', () => expect(code({ goal: '21k', level: 'new' })).toBe('too_hard'));
   it('refuses a race that is too close', () => expect(code({ raceDate: day(2026, 6, 28) })).toBe('too_soon'));
+  it('accepts a one-month preparation with a short-preparation warning', () => {
+    const p = plan({ raceDate: day(2026, 7, 5) });
+    expect(p.weeks.length).toBeGreaterThanOrEqual(4);
+    expect(p.warnings.some((w) => w.includes('Préparation courte'))).toBe(true);
+  });
   it('refuses a race date in the past', () => expect(code({ raceDate: day(2026, 6, 1) })).toBe('past_date'));
   it('refuses invalid inputs', () => {
     expect(code({ daysPerWeek: 7 })).toBe('invalid');
@@ -29,9 +34,9 @@ describe('safety refusals', () => {
     expect(code({ recentTime: { distanceKm: 5, seconds: 60 } })).toBe('invalid');
     expect(code({ goal: '42k' as never })).toBe('invalid');
   });
-  it('requires a longer timeline for a beginner aiming at 10 km', () => {
-    expect(code({ level: 'new', weeklyKm: 4, raceDate: day(2026, 7, 26) })).toBe('too_soon');
-    expect(code({ level: 'new', weeklyKm: 4, raceDate: day(2026, 9, 13) })).toBe('ok');
+  it('needs at least about a month, even for a beginner aiming at 10 km', () => {
+    expect(code({ level: 'new', weeklyKm: 4, raceDate: day(2026, 6, 28) })).toBe('too_soon');
+    expect(code({ level: 'new', weeklyKm: 4, raceDate: day(2026, 7, 26) })).toBe('ok');
   });
 });
 

@@ -110,9 +110,15 @@ const GOAL_LABEL: Record<PlanGoal, string> = { '5k': '5 km', '10k': '10 km', '21
 
 /** Minimum weeks needed, by goal and level; null = goal not offered at this level. */
 const MIN_WEEKS: Record<PlanGoal, Record<PlanLevel, number | null>> = {
-  '5k': { new: 8, reg: 6, adv: 6 },
+  '5k': { new: 4, reg: 4, adv: 4 },
+  '10k': { new: 4, reg: 4, adv: 4 },
+  '21k': { new: null, reg: 8, adv: 6 },
+};
+/** Below this many weeks the plan is generated but flagged as a short preparation. */
+const COMFORT_WEEKS: Record<PlanGoal, Record<PlanLevel, number>> = {
+  '5k': { new: 8, reg: 6, adv: 4 },
   '10k': { new: 12, reg: 8, adv: 6 },
-  '21k': { new: null, reg: 12, adv: 8 },
+  '21k': { new: 12, reg: 12, adv: 8 },
 };
 const DEFAULT_WEEKS: Record<PlanGoal, Record<PlanLevel, number>> = {
   '5k': { new: 8, reg: 6, adv: 6 },
@@ -280,6 +286,9 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
   }
   if (n < minWeeks) {
     return fail('too_soon', `Il faut au moins ${minWeeks} semaines pour préparer ${GOAL_LABEL[goal] === 'semi-marathon' ? 'un semi-marathon' : GOAL_LABEL[goal]} de façon prudente depuis ce niveau. Choisissez une date plus éloignée ou un objectif plus court.`);
+  }
+  if (n < COMFORT_WEEKS[goal][level]) {
+    warnings.push(`Préparation courte (${n} semaines) : le plan reste prudent, mais visez plutôt ${COMFORT_WEEKS[goal][level]} semaines si vous le pouvez. Si une douleur apparaît, ralentissez ou reportez l’objectif.`);
   }
   let shifted = false;
   if (n > MAX_WEEKS[goal]) {

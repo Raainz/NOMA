@@ -365,3 +365,47 @@ button.pager__a--next { text-align: right; }
   .view { animation: none; }
   * { transition: none !important; }
 }
+
+/* ---- v4 fixes ---- */
+.fld { min-width: 0; }
+.fld input, .fld select { min-width: 0; max-width: 100%; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
+.fld input[type="date"] { display: block; line-height: 50px; text-align: left; }
+.rules li { grid-template-columns: 34px minmax(0, 1fr); align-items: start; }
+.rules li > div { min-width: 0; }
+.segw { position: relative; margin-top: 20px; max-width: 100%; width: max-content; }
+.segw .seg { margin-top: 0; }
+.segw__a { display: none; position: absolute; top: 4px; bottom: 4px; width: 32px; z-index: 2; border: 0; padding: 0; align-items: center; justify-content: center; color: var(--carbon); cursor: pointer; }
+.segw__a--l { left: 4px; border-radius: var(--r-pill) 0 0 var(--r-pill); background: linear-gradient(90deg, var(--sand) 55%, rgba(245, 241, 232, 0)); }
+.segw__a--r { right: 4px; border-radius: 0 var(--r-pill) var(--r-pill) 0; background: linear-gradient(270deg, var(--sand) 55%, rgba(245, 241, 232, 0)); }
+.segw__a--r .segw__i { transform: scaleX(-1); }
+.segw__i { width: 18px; height: 18px; }
+.segw.can-l .segw__a--l, .segw.can-r .segw__a--r { display: flex; }
+.modes { margin-top: 16px; display: flex; gap: 4px; padding: 4px; background: rgba(20, 25, 22, 0.06); border-radius: var(--r-pill); width: max-content; max-width: 100%; }
+.modes button { min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: none; font: 600 14px/1 var(--f-body); color: var(--text-2); cursor: pointer; }
+.modes button.is-on { background: var(--surface); color: var(--carbon); box-shadow: 0 1px 3px rgba(20, 25, 22, 0.12); }
+.calwrap[hidden], .noprint[hidden] { display: none; }
+.cal { margin-top: 16px; }
+.cal__t { font: 600 15px var(--f-head); margin: 0 0 8px; }
+.cal__sc { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-control); background: var(--surface); }
+.cal table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 12.5px; line-height: 16px; }
+.cal th, .cal td { border: 1px solid var(--border); padding: 6px; vertical-align: top; text-align: left; }
+.cal thead th { background: rgba(20, 25, 22, 0.05); font-weight: 600; }
+.cal tbody th { width: 92px; font-weight: 400; background: rgba(20, 25, 22, 0.03); }
+.cal tbody th strong, .cal td strong { display: block; font-weight: 600; }
+.cal th span, .cal th em, .cal td span, .cal td em { display: block; color: var(--text-2); font-style: normal; }
+.cal__s { background: rgba(200, 245, 100, 0.22); }
+.cal__d { margin: 8px 0 0; font-size: 12px; color: var(--text-2); }
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  .top, #nav-bottom, .noprint, .skip, .back, .eyebrow, .seg, .segw, .lead, .planner__t + .stats, .stats, .warn, .foot, .legal { display: none !important; }
+  body { background: #fff !important; }
+  .view { animation: none !important; padding: 0 !important; }
+  .calwrap { display: block !important; }
+  .calwrap[hidden] { display: block !important; }
+  .cal__sc { overflow: visible; border: 0; }
+  .cal table { min-width: 0; font-size: 10px; }
+  .cal tr { break-inside: avoid; }
+  .cal__s { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.calwrap, .cal, .cal__sc { min-width: 0; max-width: 100%; }
+.planner, .planner > * { min-width: 0; }

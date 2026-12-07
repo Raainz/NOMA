@@ -109,9 +109,21 @@
     return box;
   }
   function subnav(items, cur, base) {
-    return h('nav', { class: 'seg', 'aria-label': 'Sections' }, items.map(function (it) {
+    var nav = h('nav', { class: 'seg', 'aria-label': 'Sections' }, items.map(function (it) {
       return h('a', { href: route(base.concat([it[0]])), class: it[0] === cur ? 'is-on' : null, 'aria-current': it[0] === cur ? 'page' : null, text: it[1] });
     }));
+    var L = h('button', { type: 'button', class: 'segw__a segw__a--l', 'aria-label': 'Défiler vers la gauche', tabindex: '-1', onclick: function () { nav.scrollBy({ left: -160, behavior: 'smooth' }); } }, [svg(IC.back, 'segw__i')]);
+    var R = h('button', { type: 'button', class: 'segw__a segw__a--r', 'aria-label': 'Défiler vers la droite', tabindex: '-1', onclick: function () { nav.scrollBy({ left: 160, behavior: 'smooth' }); } }, [svg(IC.back, 'segw__i')]);
+    var wrap = h('div', { class: 'segw' }, [L, nav, R]);
+    function upd() {
+      var max = nav.scrollWidth - nav.clientWidth;
+      wrap.classList.toggle('can-l', nav.scrollLeft > 4);
+      wrap.classList.toggle('can-r', max > 4 && nav.scrollLeft < max - 4);
+    }
+    nav.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    setTimeout(function () { var on = nav.querySelector('.is-on'); if (on) nav.scrollLeft = Math.max(0, on.offsetLeft - 24); upd(); }, 0);
+    return wrap;
   }
   function card(to, ic, title, text, meta, done) {
     return h('a', { href: route(to), class: 'rowcard' }, [
@@ -619,10 +631,28 @@
           cur < plan.weeks.length - 1 ? h('button', { type: 'button', class: 'pager__a pager__a--next', onclick: function () { cur++; paint(); window.scrollTo(0, 0); } }, [h('small', { text: 'Suivant' }), h('span', { text: 'Semaine ' + (cur + 2) })]) : h('span')
         ]));
       }
-      box.appendChild(strip); box.appendChild(view); paint();
+      var weekWrap = h('div', { class: 'noprint' }, [strip, view]);
+      var calWrap = h('div', { class: 'calwrap', hidden: true }, [planCalendar(plan)]);
+      var modes = h('div', { class: 'modes noprint', role: 'group', 'aria-label': 'Affichage du plan' });
+      function setMode(m) {
+        weekWrap.hidden = m === 'cal'; calWrap.hidden = m !== 'cal';
+        Array.prototype.forEach.call(modes.children, function (b) { b.classList.toggle('is-on', b.dataset.m === m); b.setAttribute('aria-pressed', String(b.dataset.m === m)); });
+      }
+      [['week', 'Par semaine'], ['cal', 'Calendrier']].forEach(function (m) { modes.appendChild(h('button', { type: 'button', 'data-m': m[0], text: m[1], onclick: function () { setMode(m[0]); } })); });
+      box.appendChild(modes); box.appendChild(weekWrap); box.appendChild(calWrap); paint(); setMode('week');
 
       var msg = h('p', { class: 'foot', role: 'status' });
-      box.appendChild(h('div', { class: 'row-actions' }, [
+      box.appendChild(h('div', { class: 'row-actions noprint' }, [
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Imprimer le calendrier', onclick: function () { track('plan_printed'); try { window.print(); } catch (e) { msg.textContent = 'Impression impossible ici : ouvrez le site dans votre navigateur.'; } } }),
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Ajouter à mon agenda (.ics)', onclick: function () {
+          track('plan_ics');
+          try {
+            var url = URL.createObjectURL(new Blob([planIcs(plan)], { type: 'text/calendar' }));
+            var a = h('a', { href: url, download: 'plan-noma-training.ics' }); document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+            msg.textContent = 'Fichier calendrier créé.';
+          } catch (e) { msg.textContent = 'Téléchargement impossible ici : ouvrez le site dans votre navigateur.'; }
+        } }),
         h('button', { type: 'button', class: 'btn btn--small', text: 'Copier le plan en texte', onclick: function () {
           var txt = planText(plan);
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Plan copié.'; }, function () { msg.textContent = 'Copie impossible sur cet appareil.'; });
@@ -637,6 +667,43 @@
 
     if (mem.planInput) result(); else step(draft.goal ? (draft.level ? 3 : 2) : 1);
     return box;
+  }
+
+  var DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  function planCalendar(plan) {
+    var head = h('tr', {}, [h('th', { scope: 'col', text: 'Semaine' })].concat(DAYS.map(function (d) { return h('th', { scope: 'col', text: d }); })));
+    var rows = plan.weeks.map(function (w) {
+      var cells = DAYS.map(function () { return h('td', {}); });
+      w.sessions.forEach(function (s) {
+        var di = (new Date(s.date).getDay() + 6) % 7;
+        cells[di].className = 'cal__s cal__s--' + s.type;
+        cells[di].appendChild(h('strong', { text: s.title }));
+        cells[di].appendChild(h('span', { text: [s.minutes != null ? s.minutes + ' min' : null, s.km != null ? '≈ ' + String(s.km).replace('.', ',') + ' km' : null].filter(Boolean).join(' · ') }));
+        cells[di].appendChild(h('em', { text: 'effort ' + s.rpe + '/10' }));
+      });
+      var th = h('th', { scope: 'row' }, [h('strong', { text: 'S' + (w.index + 1) }), h('span', { text: new Date(w.startsAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) }), h('em', { text: KIND[w.kind] })]);
+      return h('tr', {}, [th].concat(cells));
+    });
+    return h('div', { class: 'cal' }, [
+      h('p', { class: 'cal__t', text: 'Plan indicatif NOMA Training · ' + plan.weeks.length + ' semaines' }),
+      h('div', { class: 'cal__sc' }, [h('table', {}, [h('thead', {}, [head]), h('tbody', {}, rows)])]),
+      h('p', { class: 'cal__d', text: plan.disclaimer })
+    ]);
+  }
+  function planIcs(plan) {
+    function d2(n) { return pad(n); }
+    function ymd(t) { var d = new Date(t); return d.getFullYear() + d2(d.getMonth() + 1) + d2(d.getDate()); }
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NOMA Training//Plan indicatif//FR', 'CALSCALE:GREGORIAN'];
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    plan.weeks.forEach(function (w) {
+      w.sessions.forEach(function (s, i) {
+        var mins = s.minutes || 45;
+        var desc = [s.detail, s.paceRange ? paceTxt(s.paceRange) : null, 'Effort ' + s.rpe + '/10', 'Plan indicatif : ne remplace ni avis médical ni coach.'].filter(Boolean).join(' \\n ');
+        L.push('BEGIN:VEVENT', 'UID:noma-' + ymd(s.date) + '-' + w.index + '-' + i + '@noma-training', 'DTSTAMP:' + stamp, 'DTSTART:' + ymd(s.date) + 'T180000', 'DURATION:PT' + mins + 'M', 'SUMMARY:' + String(s.title).replace(/[,;]/g, ' '), 'DESCRIPTION:' + desc.replace(/[,;]/g, ' '), 'END:VEVENT');
+      });
+    });
+    L.push('END:VCALENDAR');
+    return L.join('\r\n');
   }
 
   function planText(plan) {
@@ -732,7 +799,7 @@
     }
     onChips(chips, function (v) { curWeek = v; paint(); });
     box.appendChild(h('div', { class: 'tools' }, [chips])); box.appendChild(note); box.appendChild(grid); paint();
-    box.appendChild(h('div', { class: 'rules' }, [h('h2', { text: 'Cinq règles qui valent de l’or' }), h('ol', {}, RULES.map(function (r) { return h('li', {}, [h('strong', { text: r[0] + ' ' }), r[1]]); }))]));
+    box.appendChild(h('div', { class: 'rules' }, [h('h2', { text: 'Cinq règles qui valent de l’or' }), h('ol', {}, RULES.map(function (r) { return h('li', {}, [h('div', {}, [h('strong', { text: r[0] + ' ' }), r[1]])]); }))]));
     return box;
   }
 
