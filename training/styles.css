@@ -508,3 +508,28 @@ button.pager__a--next { text-align: right; }
 .ag__leg span { display: inline-flex; align-items: center; gap: 6px; }
 .ag__leg i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
 @media print { .ag { display: none !important; } .calwrap .cal { display: block !important; } }
+
+/* Photos */
+.ph { margin: 0; overflow: hidden; border-radius: 16px; background: rgba(20,25,22,.06); }
+.ph[hidden] { display: none; }
+.ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph--hero { margin: 16px 0 4px; aspect-ratio: 16 / 9; }
+.ph--block { margin: 8px 0 12px; aspect-ratio: 16 / 9; }
+.ph--card { flex: none; width: 88px; height: 66px; border-radius: 12px; }
+.pcard { display: flex; align-items: center; gap: 14px; padding: 10px 16px 10px 10px; min-height: 76px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; text-decoration: none; color: var(--carbon); transition: border-color 160ms, transform 120ms; }
+.pcard:hover { border-color: var(--carbon); }
+.pcard:active { transform: scale(.99); }
+.pcard__t { flex: 1; min-width: 0; font: 600 16px/22px var(--f-head); }
+.pcard__ico { flex: none; width: 44px; height: 44px; margin: 0 22px 0 0; display: grid; place-items: center; border-radius: 12px; background: rgba(76,143,137,.14); color: var(--sea); }
+.pcard__ico[hidden] { display: none; }
+.pcard__ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pcard:has(.ph--card:not([hidden])) .pcard__ico { display: none; }
+.rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail::-webkit-scrollbar { display: none; }
+.rail:focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; border-radius: 12px; }
+.rcard { flex: none; width: min(78%, 280px); scroll-snap-align: start; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+.ph--rail { border-radius: 0; aspect-ratio: 4 / 3; }
+.rcard__b { padding: 12px 14px 16px; }
+.rcard__b h3 { margin: 0 0 4px; font: 600 16px/22px var(--f-head); }
+.rcard__b p { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-2); }
+@media print { .rail { display: block; overflow: visible; } .rcard { width: auto; margin-bottom: 8px; break-inside: avoid; } }

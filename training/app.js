@@ -63,6 +63,26 @@
   function list(items, cls) { return h('ul', { class: cls || 'bullets' }, items.map(function (t) { return h('li', { text: t }); })); }
   function svg(path, cls) { return h('span', { class: cls || 'ico', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24">' + path + '</svg>' }); }
   var CHEV = '<path d="m9 6 6 6-6 6"/>';
+
+  /* ---- Photos (img/<id>.jpg ; si absente, l'élément s'affiche sans photo) ---- */
+  function photo(id, alt, cls) {
+    var img = h('img', { src: 'img/' + id + '.jpg', alt: alt || '', loading: 'lazy', decoding: 'async' });
+    var fig = h('figure', { class: 'ph' + (cls ? ' ' + cls : '') }, [img]);
+    img.addEventListener('error', function () { fig.classList.add('is-missing'); fig.setAttribute('hidden', ''); });
+    return fig;
+  }
+  function pcard(to, imgId, title, ic, done) {
+    var ph = photo(imgId, '', 'ph--card');
+    var fb = ic ? svg(ic, 'pcard__ico') : null;
+    ph.firstChild.addEventListener('error', function () { if (fb) fb.removeAttribute('hidden'); });
+    if (fb) fb.setAttribute('hidden', '');
+    return h('a', { href: route(to), class: 'pcard' }, [ph, fb, h('span', { class: 'pcard__t', text: title }), done ? h('span', { class: 'done', 'aria-label': 'Déjà consulté' }, [svg(IC.check, 'done__ico')]) : null, svg(CHEV, 'rowcard__chev')]);
+  }
+  function rail(title, cards) {
+    return h('section', { class: 'blk' }, [h('h2', { text: title }), h('div', { class: 'rail', tabindex: '0', role: 'group', 'aria-label': title }, cards.map(function (c) {
+      return h('article', { class: 'rcard' }, [photo(c.img, c.t, 'ph--rail'), h('div', { class: 'rcard__b' }, [h('h3', { text: c.t }), c.d ? h('p', { text: c.d }) : null])]);
+    }))]);
+  }
   var pad = function (n) { return String(n).padStart(2, '0'); };
   function fmtPace(m) { var t = Math.round(m * 60); return Math.floor(t / 60) + ':' + pad(t % 60); }
   function fmtTime(s) { s = Math.round(s); var hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60); return hh > 0 ? hh + ':' + pad(mm) + ':' + pad(s % 60) : mm + ':' + pad(s % 60); }
@@ -991,11 +1011,11 @@
     root.appendChild(head('Se préparer', 'Bien courir commence avant la sortie : le corps, puis l’équipement.'));
     root.appendChild(subnav(PREP_SUBS, sub, ['preparer']));
     var g = h('div', { class: 'stack' });
-    if (sub === 'corps') BODY.forEach(function (b) { g.appendChild(card(['preparer', 'corps', b.id], IC.body, b.title, b.intro.split('. ')[0] + '.', null, mem.seen['body:' + b.id])); });
+    if (sub === 'corps') BODY.forEach(function (b) { g.appendChild(pcard(['preparer', 'corps', b.id], 'body-' + b.id, b.title, IC.body, mem.seen['body:' + b.id])); });
     else {
-      g.appendChild(card(['preparer', 'equipement', 'chaussures'], IC.shoe, 'Quelle chaussure pour moi ?', 'Quatre questions, une recommandation de type de chaussure.', null, mem.seen.shoe));
-      g.appendChild(card(['preparer', 'equipement', 'meteo'], IC.sun, 'Que mettre selon la météo ?', 'Réglez la température, on compose votre tenue.', null, mem.seen.meteo));
-      g.appendChild(card(['preparer', 'equipement', 'tenue'], IC.shirt, 'La tenue, pièce par pièce', F('{0} fiches : chaussettes, haut, short, legging, veste…', GEAR.length)));
+      g.appendChild(pcard(['preparer', 'equipement', 'chaussures'], 'prep-chaussures', 'Quelle chaussure pour moi ?', IC.shoe, mem.seen.shoe));
+      g.appendChild(pcard(['preparer', 'equipement', 'meteo'], 'prep-meteo', 'Que mettre selon la météo ?', IC.sun, mem.seen.meteo));
+      g.appendChild(pcard(['preparer', 'equipement', 'tenue'], 'prep-tenue', 'La tenue, pièce par pièce', IC.shirt));
     }
     root.appendChild(g);
     return root;
@@ -1006,7 +1026,17 @@
     see('body:' + id); track('body_view', id);
     var i = BODY.indexOf(b), root = h('div', { class: 'view wrap wrap--read' });
     root.appendChild(head(b.title, b.intro, { back: [['preparer', 'corps'], 'Corps'] }));
-    b.blocks.forEach(function (bl) { root.appendChild(section(bl.h, [list(bl.items)])); });
+    root.appendChild(photo('body-' + b.id, b.title, 'ph--hero'));
+    b.blocks.forEach(function (bl, bi) {
+      if (b.id === 'injury' && bi === 0) {
+        root.appendChild(rail(bl.h, bl.items.map(function (it, n) { var k = it.search(/\s?:\s/), t = it.slice(0, k < 0 ? it.length : k), d = k < 0 ? '' : it.slice(k).replace(/^\s?:\s/, ''), m = t.match(/^(.*?)\s*\((.*)\)$/); if (m) { t = m[1]; d = m[2].charAt(0).toUpperCase() + m[2].slice(1) + '. ' + d; } return { img: 'body-injury-card-' + n, t: t, d: d }; })));
+        return;
+      }
+      root.appendChild(section(bl.h, [photo('body-' + b.id + '-' + bi, bl.h, 'ph--block'), list(bl.items)]));
+    });
+    ((window.NOMA_MEDIA || {})[b.id] || []).forEach(function (g) {
+      root.appendChild(rail(LANG === 'en' ? g.en : g.h, g.cards.map(function (c) { return { img: c.id, t: LANG === 'en' ? c.en[0] : c.t, d: LANG === 'en' ? c.en[1] : c.d }; })));
+    });
     root.appendChild(warn(b.warn));
     var pv = BODY[i - 1], nx = BODY[i + 1];
     root.appendChild(pager(pv && [['preparer', 'corps', pv.id], pv.label], nx && [['preparer', 'corps', nx.id], nx.label]));
@@ -1044,7 +1074,7 @@
   function viewGearList() {
     var root = h('div', { class: 'view wrap' });
     root.appendChild(head('La tenue, pièce par pièce', 'Pas besoin d’en acheter beaucoup, mais de bien choisir.', { back: [['preparer', 'equipement'], 'Équipement'] }));
-    root.appendChild(h('div', { class: 'stack' }, GEAR.map(function (g) { return card(['preparer', 'equipement', 'tenue', g.id], GEARICON[g.ico], g.title, g.why, null, mem.seen['gear:' + g.id]); })));
+    root.appendChild(h('div', { class: 'stack' }, GEAR.map(function (g) { return pcard(['preparer', 'equipement', 'tenue', g.id], 'gear-' + g.id, g.title, GEARICON[g.ico], mem.seen['gear:' + g.id]); })));
     return root;
   }
   function viewGear(id) {
@@ -1052,6 +1082,7 @@
     see('gear:' + id);
     var i = GEAR.indexOf(g), root = h('div', { class: 'view wrap wrap--read' });
     root.appendChild(head(g.title, g.why, { back: [['preparer', 'equipement', 'tenue'], 'La tenue'] }));
+    root.appendChild(photo('gear-' + g.id, g.title, 'ph--hero'));
     root.appendChild(section('Ce qu’il faut chercher', [list(g.pick)]));
     root.appendChild(h('p', { class: 'warn' }, [h('strong', { text: 'À éviter : ' }), g.avoid]));
     var pv = GEAR[i - 1], nx = GEAR[i + 1];

@@ -135,7 +135,7 @@ window.NOMA_EN.body = {
         'Confusion, feeling faint, no sweating: call emergency services.' ] }
     ],
     warn: 'In a heatwave, with a fever or unusual tiredness, it is reasonable not to run that day.' },
-  injury: { label: 'Preventing niggles', title: 'Preventing and recognising niggles',
+  injury: { label: 'Preventing injuries', title: 'Preventing and recognising injuries',
     intro: 'Most runners’ pains come from raising the load too fast. Recognising them early often lets you sort them out simply.',
     blocks: [
       { h: 'The most common', items: [

@@ -176,7 +176,7 @@ window.NOMA_BODY = [
     warn: 'En cas de canicule, de fièvre ou de fatigue inhabituelle, il est raisonnable de ne pas courir ce jour-là.'
   },
   {
-    id: 'injury', label: 'Prévenir les bobos', title: 'Prévenir et reconnaître les bobos',
+    id: 'injury', label: 'Prévenir les blessures', title: 'Prévenir et reconnaître les blessures',
     intro: 'La plupart des douleurs de coureur viennent d’une augmentation trop rapide de la charge. Les reconnaître tôt permet souvent de les régler simplement.',
     blocks: [
       { h: 'Les plus fréquents', items: [
