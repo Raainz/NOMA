@@ -1,511 +1,737 @@
-/* NOMA Training — rendu du contenu et calculateurs. Aucune dépendance, aucune donnée envoyée. */
+/* NOMA Training — application à écrans (routage par hash, sans dépendance).
+   Routes : "#section--sous-section--element" (ex. #comprendre--glossaire--vma).
+   Rien n'est envoyé : la progression reste dans le navigateur (localStorage). */
 (function () {
   'use strict';
 
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  function el(tag, cls, text) {
+  var TERMS = window.NOMA_TERMS, CATS = window.NOMA_CATS, SESSIONS = window.NOMA_SESSIONS, WEEKS = window.NOMA_WEEKS;
+  var PLANS = window.NOMA_PLANS, BODY = window.NOMA_BODY, SHOE = window.NOMA_SHOE;
+  var GEAR = window.NOMA_GEAR, DRESS = window.NOMA_DRESS, QUIZ = window.NOMA_QUIZ;
+  var byId = function (arr, id) { return arr.filter(function (x) { return x.id === id; })[0]; };
+
+  /* ======================= Utilitaires DOM ======================= */
+  function h(tag, a, kids) {
     var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
+    if (a) Object.keys(a).forEach(function (k) {
+      var v = a[k];
+      if (v == null || v === false) return;
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k === 'html') n.innerHTML = v; /* uniquement du contenu statique interne */
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+    (kids || []).forEach(function (c) { if (c != null && c !== false) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
-  var CHEV = '<svg class="term__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-
-  /* ======================= Formatage ======================= */
+  function route(parts) { return parts.length ? '#' + parts.join('--') : '#'; }
+  function list(items, cls) { return h('ul', { class: cls || 'bullets' }, items.map(function (t) { return h('li', { text: t }); })); }
+  function svg(path, cls) { return h('span', { class: cls || 'ico', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24">' + path + '</svg>' }); }
+  var CHEV = '<path d="m9 6 6 6-6 6"/>';
   var pad = function (n) { return String(n).padStart(2, '0'); };
-  function fmtPace(minPerKm) { // 5.5 -> "5:30"
-    var total = Math.round(minPerKm * 60);
-    return Math.floor(total / 60) + ':' + pad(total % 60);
-  }
-  function fmtTime(sec) {
-    sec = Math.round(sec);
-    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    return h > 0 ? h + ':' + pad(m) + ':' + pad(s) : m + ':' + pad(s);
-  }
+  function fmtPace(m) { var t = Math.round(m * 60); return Math.floor(t / 60) + ':' + pad(t % 60); }
+  function fmtTime(s) { s = Math.round(s); var hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60); return hh > 0 ? hh + ':' + pad(mm) + ':' + pad(s % 60) : mm + ':' + pad(s % 60); }
   function parseNum(v) { return parseFloat(String(v).trim().replace(',', '.')); }
-  function parsePace(v) { // "5:30" ou "5.5" -> minutes décimales
-    v = String(v).trim().replace(',', '.');
-    var m = v.match(/^(\d{1,2}):([0-5]?\d)$/);
-    if (m) return +m[1] + +m[2] / 60;
-    var n = parseFloat(v);
-    return isFinite(n) ? n : NaN;
-  }
-  function parseTime(v) { // "27:30" ou "1:02:10" -> secondes
-    var p = String(v).trim().split(':').map(Number);
-    if (p.some(function (x) { return !isFinite(x) || x < 0; })) return NaN;
-    if (p.length === 2) return p[0] * 60 + p[1];
-    if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
-    return NaN;
-  }
-  function setErr(id, inputs, msg) {
-    $('#' + id).textContent = msg || '';
-    inputs.forEach(function (i) { i.setAttribute('aria-invalid', msg ? 'true' : 'false'); });
-  }
-
-  /* ======================= Glossaire ======================= */
-  var terms = window.NOMA_TERMS, cats = window.NOMA_CATS;
-  var catLabel = {}; cats.forEach(function (c) { catLabel[c.id] = c.label; });
-  var state = { cat: 'all', q: '' };
-
+  function parsePace(v) { v = String(v).trim().replace(',', '.'); var m = v.match(/^(\d{1,2}):([0-5]?\d)$/); return m ? +m[1] + +m[2] / 60 : parseFloat(v); }
+  function parseTime(v) { var p = String(v).trim().split(':').map(Number); if (p.some(function (x) { return !isFinite(x) || x < 0; })) return NaN; return p.length === 2 ? p[0] * 60 + p[1] : p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : NaN; }
   function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
-  function buildCats() {
-    var box = $('#gl-cats');
-    cats.forEach(function (c) {
-      var b = el('button', 'chip' + (c.id === 'all' ? ' is-on' : ''), c.label);
-      b.type = 'button'; b.dataset.cat = c.id; b.setAttribute('aria-pressed', c.id === 'all');
-      b.addEventListener('click', function () {
-        state.cat = c.id;
-        box.querySelectorAll('.chip').forEach(function (x) {
-          var on = x.dataset.cat === c.id; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on);
-        });
-        renderTerms();
-      });
-      box.appendChild(b);
-    });
-  }
+  /* ======================= Mémoire locale (progression, parcours) ======================= */
+  var KEY = 'noma-training-v1', mem = { seen: {}, path: null };
+  try { var raw = localStorage.getItem(KEY); if (raw) mem = Object.assign(mem, JSON.parse(raw)); } catch (e) { /* ignoré */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* ignoré */ } }
+  function see(id) { if (!mem.seen[id]) { mem.seen[id] = 1; save(); } }
+  function seenN(prefixes) { return Object.keys(mem.seen).filter(function (k) { return prefixes.some(function (p) { return k.indexOf(p) === 0; }); }).length; }
 
-  function termCard(t) {
-    var card = el('article', 'term reveal'); card.id = 't-' + t.id;
-    var btn = el('button', 'term__btn');
-    btn.type = 'button';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', 'tb-' + t.id);
-    btn.appendChild(el('span', 'term__title', t.title));
-    btn.insertAdjacentHTML('beforeend', CHEV);
-    btn.appendChild(el('span', 'term__def', t.def));
-    var meta = el('span', 'term__meta');
-    meta.appendChild(el('span', 'term__cat', catLabel[t.cat]));
-    btn.appendChild(meta);
-
-    var body = el('div', 'term__body'); body.id = 'tb-' + t.id; body.hidden = true;
-    [['Pourquoi c’est important', t.why], ['Comment le mesurer', t.how]].forEach(function (p) {
-      var d = el('div'); d.appendChild(el('h4', null, p[0])); d.appendChild(el('p', null, p[1])); body.appendChild(d);
-    });
-    var tip = el('p', 'term__tip');
-    tip.appendChild(el('strong', null, 'À savoir : ')); tip.appendChild(document.createTextNode(t.tip));
-    body.appendChild(tip);
-
-    btn.addEventListener('click', function () {
-      var open = card.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open); body.hidden = !open; if (open) track('term_open', t.id);
-    });
-    card.appendChild(btn); card.appendChild(body);
-    return card;
-  }
-
-  function renderTerms() {
-    var list = $('#gl-list'); list.textContent = '';
-    var q = norm(state.q.trim());
-    var shown = terms.filter(function (t) {
-      if (state.cat !== 'all' && t.cat !== state.cat) return false;
-      if (!q) return true;
-      return norm([t.title, t.def, t.why, t.how, t.tip].join(' ')).indexOf(q) !== -1;
-    });
-    shown.forEach(function (t) { list.appendChild(termCard(t)); });
-    $('#gl-empty').hidden = shown.length > 0;
-    $('#gl-count').textContent = shown.length + (shown.length > 1 ? ' termes' : ' terme');
-    reveal();
-  }
-
-  /* ======================= Séances ======================= */
-  var sessions = window.NOMA_SESSIONS, sLevel = 'all';
-
-  function sessionCard(s) {
-    var c = el('article', 'sess reveal');
-    var h = el('div', 'sess__head'); h.appendChild(el('h3', null, s.title)); h.appendChild(el('span', 'sess__tag', s.tag)); c.appendChild(h);
-    c.appendChild(el('p', 'sess__goal', s.goal));
-    var dl = el('dl', 'sess__stats');
-    [['Effort perçu', s.rpe + ' / 10'], ['Zone de FC', s.zone], ['% de la VMA', s.vma], ['Durée', s.duration]].forEach(function (p) {
-      var d = el('div'); d.appendChild(el('dt', null, p[0])); d.appendChild(el('dd', null, p[1])); dl.appendChild(d);
-    });
-    c.appendChild(dl);
-    [['Exemple', s.example], ['Effet recherché', s.effect], ['Place dans la semaine', s.share]].forEach(function (p) {
-      var d = el('div', 'sess__sec'); d.appendChild(el('h4', null, p[0])); d.appendChild(el('p', null, p[1])); c.appendChild(d);
-    });
-    var w = el('div', 'sess__sec sess__sec--warn'); w.appendChild(el('h4', null, 'Erreur fréquente')); w.appendChild(el('p', null, s.mistake)); c.appendChild(w);
-    return c;
-  }
-
-  function renderSessions() {
-    var box = $('#se-list'); box.textContent = '';
-    sessions.filter(function (s) {
-      if (sLevel === 'all') return true;
-      return sLevel === 'starter' ? s.level === 'all' : s.level === 'regular';
-    }).forEach(function (s) { box.appendChild(sessionCard(s)); });
-    reveal();
-  }
-
-  $('#se-filter').addEventListener('click', function (e) {
-    var b = e.target.closest('.chip'); if (!b) return;
-    sLevel = b.dataset.level; track('session_filter', sLevel);
-    this.querySelectorAll('.chip').forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
-    renderSessions();
-  });
-
-  /* ======================= Calculateurs ======================= */
-
-  /* 1. Allure <-> vitesse */
-  (function () {
-    var pace = $('#c1-pace'), speed = $('#c1-speed'), out = $('#c1-out');
-    var syncing = false;
-    function show(p) {
-      out.textContent = '';
-      var big = el('div', 'big');
-      [[fmtPace(p) + ' /km', 'allure'], [(60 / p).toFixed(1).replace('.', ',') + ' km/h', 'vitesse']].forEach(function (x) {
-        var d = el('div'); d.appendChild(el('strong', null, x[0])); d.appendChild(el('span', null, x[1])); big.appendChild(d);
-      });
-      out.appendChild(big);
-      var tbl = el('table', 'res-table');
-      tbl.innerHTML = '<thead><tr><th>Distance</th><th>Temps à cette allure</th></tr></thead>';
-      var tb = el('tbody');
-      [[1, '1 km'], [5, '5 km'], [10, '10 km'], [21.0975, 'Semi-marathon'], [42.195, 'Marathon']].forEach(function (d) {
-        var tr = el('tr'); tr.appendChild(el('td', null, d[1])); tr.appendChild(el('td', 'res-num', fmtTime(p * 60 * d[0]))); tb.appendChild(tr);
-      });
-      tbl.appendChild(tb); out.appendChild(tbl);
-    }
-    function fromPace() {
-      if (syncing) return; var p = parsePace(pace.value);
-      if (!(p >= 2 && p <= 20)) { setErr('c1-err', [pace], 'Entrez une allure entre 2:00 et 20:00 min/km, par exemple 5:30.'); out.textContent = ''; return; }
-      setErr('c1-err', [pace, speed], ''); syncing = true; speed.value = (60 / p).toFixed(1).replace('.', ','); syncing = false; show(p);
-    }
-    function fromSpeed() {
-      if (syncing) return; var v = parseNum(speed.value);
-      if (!(v >= 3 && v <= 30)) { setErr('c1-err', [speed], 'Entrez une vitesse entre 3 et 30 km/h.'); out.textContent = ''; return; }
-      setErr('c1-err', [pace, speed], ''); syncing = true; pace.value = fmtPace(60 / v); syncing = false; show(60 / v);
-    }
-    pace.addEventListener('input', fromPace); speed.addEventListener('input', fromSpeed); fromPace();
-  })();
-
-  /* 2. Prédiction (Riegel) */
-  (function () {
-    var dist = $('#c2-dist'), time = $('#c2-time'), out = $('#c2-out');
-    function run() {
-      var d1 = parseFloat(dist.value), t1 = parseTime(time.value);
-      if (!(t1 >= 60 && t1 <= 6 * 3600)) { setErr('c2-err', [time], 'Entrez un temps valide, par exemple 27:30 ou 1:02:10.'); out.textContent = ''; return; }
-      setErr('c2-err', [time], '');
-      out.textContent = '';
-      var tbl = el('table', 'res-table');
-      tbl.innerHTML = '<thead><tr><th>Distance</th><th>Temps estimé</th><th>Allure</th></tr></thead>';
-      var tb = el('tbody');
-      [[1, '1 km'], [3, '3 km'], [5, '5 km'], [10, '10 km'], [21.0975, 'Semi-marathon'], [42.195, 'Marathon']].forEach(function (d) {
-        var t2 = t1 * Math.pow(d[0] / d1, 1.06);
-        var tr = el('tr'); tr.appendChild(el('td', null, d[1]));
-        tr.appendChild(el('td', 'res-num', fmtTime(t2))); tr.appendChild(el('td', 'res-num', fmtPace(t2 / 60 / d[0]) + ' /km'));
-        tb.appendChild(tr);
-      });
-      tbl.appendChild(tb); out.appendChild(tbl);
-    }
-    dist.addEventListener('change', run); time.addEventListener('input', run); run();
-  })();
-
-  /* 3. Zones de FC */
-  (function () {
-    var max = $('#c3-max'), rest = $('#c3-rest'), age = $('#c3-age'), out = $('#c3-out');
-    var Z = [
-      { n: 'Zone 1 · Récupération', a: 0.50, b: 0.60, c: '#9CC8D8' },
-      { n: 'Zone 2 · Endurance', a: 0.60, b: 0.70, c: '#4C8F89' },
-      { n: 'Zone 3 · Tempo', a: 0.70, b: 0.80, c: '#B9F34A' },
-      { n: 'Zone 4 · Seuil', a: 0.80, b: 0.90, c: '#D99A42' },
-      { n: 'Zone 5 · Maximal', a: 0.90, b: 1.00, c: '#FF704F' }
-    ];
-    function run() {
-      var m = parseFloat(max.value), r = rest.value.trim() === '' ? null : parseFloat(rest.value);
-      if (!(m >= 120 && m <= 230)) { setErr('c3-err', [max], 'Entrez une FC max entre 120 et 230 bpm.'); out.textContent = ''; return; }
-      if (r !== null && !(r >= 30 && r < m - 20)) { setErr('c3-err', [rest], 'La FC de repos doit être comprise entre 30 bpm et votre FC max moins 20.'); out.textContent = ''; return; }
-      setErr('c3-err', [max, rest], '');
-      out.textContent = '';
-      var tbl = el('table', 'res-table');
-      tbl.innerHTML = '<thead><tr><th>Zone</th><th>Plage (bpm)</th></tr></thead>';
-      var tb = el('tbody');
-      Z.forEach(function (z) {
-        var lo = r === null ? m * z.a : r + (m - r) * z.a;
-        var hi = r === null ? m * z.b : r + (m - r) * z.b;
-        var tr = el('tr'); var td = el('td'); var dot = el('span', 'zdot'); dot.style.background = z.c;
-        td.appendChild(dot); td.appendChild(document.createTextNode(z.n)); tr.appendChild(td);
-        tr.appendChild(el('td', 'res-num', Math.round(lo) + ' – ' + Math.round(hi))); tb.appendChild(tr);
-      });
-      tbl.appendChild(tb); out.appendChild(tbl);
-    }
-    $('#c3-est').addEventListener('click', function () {
-      var a = parseFloat(age.value);
-      if (!(a >= 10 && a <= 90)) { setErr('c3-err', [age], 'Entrez un âge entre 10 et 90 ans.'); return; }
-      setErr('c3-err', [age], ''); max.value = Math.round(208 - 0.7 * a); run();
-    });
-    max.addEventListener('input', run); rest.addEventListener('input', run); run();
-  })();
-
-  /* 4. VMA et allures de séance */
-  (function () {
-    var test = $('#c4-test'), dist = $('#c4-dist'), out = $('#c4-out');
-    var P = [
-      ['Footing d’endurance', 0.60, 0.70], ['Tempo / seuil', 0.80, 0.90],
-      ['Allure 10 km (indicatif)', 0.85, 0.90], ['Fractionné long', 0.90, 0.95], ['Fractionné court / VMA', 0.95, 1.05]
-    ];
-    function run() {
-      var d = parseNum(dist.value), mins = parseFloat(test.value);
-      var vma = d / (mins === 6 ? 100 : 200);
-      var lim = mins === 6 ? [900, 2500] : [1800, 5000];
-      if (!(d >= lim[0] && d <= lim[1])) { setErr('c4-err', [dist], 'Entrez une distance réaliste en mètres (entre ' + lim[0] + ' et ' + lim[1] + ' m).'); out.textContent = ''; return; }
-      setErr('c4-err', [dist], '');
-      out.textContent = '';
-      var big = el('div', 'big'); var b = el('div');
-      b.appendChild(el('strong', null, vma.toFixed(1).replace('.', ',') + ' km/h')); b.appendChild(el('span', null, 'VMA estimée · ' + fmtPace(60 / vma) + ' /km')); big.appendChild(b); out.appendChild(big);
-      var tbl = el('table', 'res-table');
-      tbl.innerHTML = '<thead><tr><th>Séance</th><th>Allure /km</th></tr></thead>';
-      var tb = el('tbody');
-      P.forEach(function (p) {
-        var fast = 60 / (vma * p[2]), slow = 60 / (vma * p[1]); // allure la plus rapide -> la plus lente
-        var tr = el('tr'); tr.appendChild(el('td', null, p[0]));
-        tr.appendChild(el('td', 'res-num', fmtPace(fast) + ' – ' + fmtPace(slow))); tb.appendChild(tr);
-      });
-      tbl.appendChild(tb); out.appendChild(tbl);
-    }
-    test.addEventListener('change', run); dist.addEventListener('input', run); run();
-  })();
-
-  /* ======================= Semaine type ======================= */
-  (function () {
-    var weeks = window.NOMA_WEEKS, keys = Object.keys(weeks), cur = keys[0];
-    var tabs = $('#we-tabs'), grid = $('#we-grid'), note = $('#we-note');
-    var kl = { rest: 'Repos', easy: 'Facile', quality: 'Qualité', long: 'Longue' };
-    function render() {
-      var w = weeks[cur]; note.textContent = w.note; grid.textContent = '';
-      w.days.forEach(function (d) {
-        var li = el('li', 'day day--' + d.k);
-        li.appendChild(el('span', 'day__n', d.d)); li.appendChild(el('span', 'day__s', d.s)); li.appendChild(el('span', 'day__k', kl[d.k]));
-        grid.appendChild(li);
-      });
-    }
-    keys.forEach(function (k) {
-      var b = el('button', 'chip' + (k === cur ? ' is-on' : ''), weeks[k].label);
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === cur); b.dataset.k = k;
-      b.addEventListener('click', function () {
-        cur = k; tabs.querySelectorAll('.chip').forEach(function (x) { var on = x.dataset.k === k; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); });
-        render();
-      });
-      tabs.appendChild(b);
-    });
-    render();
-  })();
-
-
-  /* ======================= Mesure d'intérêt (optionnelle, anonyme) =======================
-     Aucun envoi tant que window.NOMA_TRAINING_ENDPOINT n'est pas défini (voir README).
-     Les événements ne contiennent ni identifiant ni donnée personnelle. */
+  /* ======================= Mesure d'intérêt (désactivée par défaut) ======================= */
   function track(name, detail) {
     var url = window.NOMA_TRAINING_ENDPOINT;
     if (!url || !navigator.sendBeacon) return;
-    try { navigator.sendBeacon(url, JSON.stringify({ e: name, d: detail || null, t: Date.now() })); } catch (err) { /* ignore */ }
-  }
-  if ('IntersectionObserver' in window) {
-    var seen = {};
-    var sio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting && !seen[e.target.id]) { seen[e.target.id] = 1; track('section_view', e.target.id); } });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('main section[id]').forEach(function (s) { sio.observe(s); });
+    try { navigator.sendBeacon(url, JSON.stringify({ e: name, d: detail || null, t: Date.now() })); } catch (e) { /* ignoré */ }
   }
 
-  /* ======================= Parcours ======================= */
-  (function () {
-    var box = $('#path-list');
-    window.NOMA_PATHS.forEach(function (p) {
-      var c = el('article', 'card path reveal');
-      var head = el('div', 'path__head'); head.appendChild(el('h3', null, p.title)); head.appendChild(el('span', 'path__time', p.total)); c.appendChild(head);
-      c.appendChild(el('p', 'path__sub', p.sub));
-      var ol = el('ol', 'path__steps');
-      p.steps.forEach(function (s) {
-        var li = el('li'); var a = el('a', null, s.t); a.href = s.to;
-        if (s.term) a.dataset.term = s.term;
-        a.addEventListener('click', function (e) {
-          track('path_step', p.id + ':' + (s.term || s.to));
-          if (s.term) { e.preventDefault(); openTerm(s.term); }
-        });
-        li.appendChild(a); li.appendChild(el('span', 'path__min', s.min + ' min')); ol.appendChild(li);
+  /* ======================= Icônes ======================= */
+  var IC = {
+    home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+    learn: '<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h10"/>',
+    train: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/>',
+    prep: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+    quiz: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.1"/>',
+    check: '<path d="m5 12.5 4.500 4.500L19 7.500"/>',
+    back: '<path d="m15 6-6 6 6 6"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',
+    shoe: '<path d="M3 16c0-3 2-4 4-4l3-5 3 3 5 1c2 .5 3 2 3 4v2H3z"/>',
+    shirt: '<path d="m8 4-5 4 3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.5 5.5 7 7M17 17l1.500 1.500M5.5 18.5 7 17M17 7l1.500-1.500"/>',
+    plan: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    body: '<circle cx="12" cy="5" r="2"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 10l5-2 5 2"/>'
+  };
+  var GEARICON = {
+    foot: '<path d="M7 20h10M8 20V9a4 4 0 0 1 8 0v11"/>', shirt: IC.shirt, short: '<path d="M5 5h14l1 14h-6l-2-7-2 7H4z"/>', legging: '<path d="M7 3h10l1 18h-4l-2-12-2 12H6z"/>',
+    support: '<path d="M5 8c0 6 3 8 7 8s7-2 7-8M8 4v4m8-4v4"/>', jacket: '<path d="m8 3-4 3v13h16V6l-4-3-4 4zM12 7v12"/>', cap: '<path d="M4 15a8 8 0 0 1 16 0zM3 15h18l-3 3H6z"/>',
+    watch: '<rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4M12 10v2l1.5 1"/>',
+    light: '<path d="M12 3v2M5 7l1.5 1.5M19 7l-1.5 1.5M8 14a4 4 0 1 1 8 0c0 2-1 2-1 4H9c0-2-1-2-1-4zM10 21h4"/>', bottle: '<path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 12h8"/>'
+  };
+
+  /* ======================= Navigation ======================= */
+  var TABS = [
+    { k: 'home', label: 'Accueil', ic: IC.home, to: [] },
+    { k: 'comprendre', label: 'Comprendre', ic: IC.learn, to: ['comprendre'] },
+    { k: 'entrainer', label: 'S’entraîner', ic: IC.train, to: ['entrainer'] },
+    { k: 'preparer', label: 'Se préparer', ic: IC.prep, to: ['preparer'] },
+    { k: 'quiz', label: 'Quiz', ic: IC.quiz, to: ['quiz'] }
+  ];
+  function buildNav() {
+    ['nav-top', 'nav-bottom'].forEach(function (id) {
+      var nav = document.getElementById(id);
+      TABS.forEach(function (t) {
+        nav.appendChild(h('a', { href: route(t.to), 'data-k': t.k }, [svg(t.ic, 'tab__ico'), h('span', { class: 'tab__lbl', text: t.label })]));
       });
-      c.appendChild(ol); box.appendChild(c);
     });
-  })();
-
-  function openTerm(id) {
-    state.cat = 'all'; state.q = ''; $('#gl-search').value = '';
-    $('#gl-cats').querySelectorAll('.chip').forEach(function (x) { var on = x.dataset.cat === 'all'; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
-    renderTerms();
-    var card = document.getElementById('t-' + id); if (!card) return;
-    card.classList.add('is-in');
-    if (!card.classList.contains('is-open')) card.querySelector('.term__btn').click();
-    card.scrollIntoView({ block: 'center' });
+  }
+  function setActive(k) {
+    document.querySelectorAll('.tabs a').forEach(function (a) {
+      var on = a.getAttribute('data-k') === k;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
   }
 
-  /* ======================= Tabs génériques ======================= */
-  function tabs(box, items, getLabel, onSelect) {
-    var cur = 0;
-    items.forEach(function (it, i) {
-      var b = el('button', 'chip' + (i === 0 ? ' is-on' : ''), getLabel(it));
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0);
-      b.addEventListener('click', function () {
-        cur = i; box.querySelectorAll('.chip').forEach(function (x, j) { x.classList.toggle('is-on', j === i); x.setAttribute('aria-selected', j === i); });
-        onSelect(it, i);
-      });
-      box.appendChild(b);
-    });
-    onSelect(items[0], 0, true);
+  /* ======================= Briques d'interface ======================= */
+  function head(title, lead, opts) {
+    opts = opts || {};
+    var box = h('header', { class: 'phead' });
+    if (opts.back) box.appendChild(h('a', { href: route(opts.back[0]), class: 'back' }, [svg(IC.back, 'back__ico'), opts.back[1]]));
+    if (opts.eyebrow) box.appendChild(h('p', { class: 'eyebrow', text: opts.eyebrow }));
+    box.appendChild(h('h1', { text: title, id: 'page-title', tabindex: '-1' }));
+    if (lead) box.appendChild(h('p', { class: 'lead', text: lead }));
+    return box;
   }
-  function list(items, cls) { var ul = el('ul', cls || 'bullets'); items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); return ul; }
-
-  /* ======================= Plans ======================= */
-  tabs($('#plan-tabs'), window.NOMA_PLANS, function (p) { return p.label; }, function (p, i, first) {
-    var v = $('#plan-view'); v.textContent = '';
-    var head = el('div', 'plan__head');
-    head.appendChild(el('h3', null, p.title));
-    var meta = el('p', 'plan__meta');
-    meta.textContent = p.weeks + ' semaines · ' + p.perWeek + ' · Prérequis : ' + p.prereq;
-    head.appendChild(meta); head.appendChild(el('p', null, 'Objectif : ' + p.goal)); v.appendChild(head);
-    var wrap = el('div', 'tablewrap');
-    var t = el('table', 'plan__table');
-    var cols = p.id === 'p5' ? ['Semaine', 'Sortie 1', 'Sortie 2', 'Sortie 3', 'À retenir'] : ['Semaine', 'Sortie 1', 'Qualité', 'Sortie 3', 'Sortie longue / course'];
-    var th = el('thead'); var trh = el('tr'); cols.forEach(function (c) { trh.appendChild(el('th', null, c)); }); th.appendChild(trh); t.appendChild(th);
-    var tb = el('tbody');
-    p.rows.forEach(function (r) {
-      var tr = el('tr'); r.forEach(function (c, k) { var td = el(k === 0 ? 'th' : 'td', null, k === 0 ? 'Semaine ' + c : c); if (k === 0) td.scope = 'row'; td.dataset.l = cols[k]; tr.appendChild(td); });
-      tb.appendChild(tr);
+  function subnav(items, cur, base) {
+    return h('nav', { class: 'seg', 'aria-label': 'Sections' }, items.map(function (it) {
+      return h('a', { href: route(base.concat([it[0]])), class: it[0] === cur ? 'is-on' : null, 'aria-current': it[0] === cur ? 'page' : null, text: it[1] });
+    }));
+  }
+  function card(to, ic, title, text, meta, done) {
+    return h('a', { href: route(to), class: 'rowcard' }, [
+      ic ? svg(ic, 'rowcard__ico') : null,
+      h('span', { class: 'rowcard__txt' }, [
+        h('span', { class: 'rowcard__t', text: title }),
+        text ? h('span', { class: 'rowcard__d', text: text }) : null,
+        meta ? h('span', { class: 'rowcard__m', text: meta }) : null
+      ]),
+      done ? h('span', { class: 'done', 'aria-label': 'Déjà consulté' }, [svg(IC.check, 'done__ico')]) : null,
+      svg(CHEV, 'rowcard__chev')
+    ]);
+  }
+  function section(title, kids) { return h('section', { class: 'blk' }, [h('h2', { text: title })].concat(kids)); }
+  function warn(text) { return h('p', { class: 'warn' }, [h('strong', { text: 'À garder en tête : ' }), text]); }
+  function disclaimer() { return h('p', { class: 'legal', text: 'Contenu éducatif : il ne remplace pas un avis médical ni un accompagnement par un professionnel. Les valeurs de zones, d’allures et de temps sont des estimations.' }); }
+  function pager(prev, next) {
+    return h('nav', { class: 'pager', 'aria-label': 'Navigation' }, [
+      prev ? h('a', { href: route(prev[0]), class: 'pager__a' }, [h('small', { text: 'Précédent' }), h('span', { text: prev[1] })]) : h('span'),
+      next ? h('a', { href: route(next[0]), class: 'pager__a pager__a--next' }, [h('small', { text: 'Suivant' }), h('span', { text: next[1] })]) : h('span')
+    ]);
+  }
+  function inputRow(label, name, val, ph, mode) {
+    return h('label', {}, [label, h('input', { name: name, value: val || '', placeholder: ph || '', inputmode: mode || 'text', autocomplete: 'off' })]);
+  }
+  function setErr(box, msg, inputs) {
+    box.textContent = msg || '';
+    inputs.forEach(function (i) { i.setAttribute('aria-invalid', msg ? 'true' : 'false'); });
+  }
+  function chipGroup(items, cur, label) {
+    return h('div', { class: 'chips', role: 'group', 'aria-label': label }, items.map(function (o) {
+      return h('button', { type: 'button', class: 'chip' + (cur === o[0] ? ' is-on' : ''), 'aria-pressed': String(cur === o[0]), 'data-v': o[0], text: o[1] });
+    }));
+  }
+  function onChips(chips, fn) {
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      chips.querySelectorAll('.chip').forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      fn(b.getAttribute('data-v'));
     });
-    t.appendChild(tb); wrap.appendChild(t); v.appendChild(wrap);
-    v.appendChild(el('p', 'foot', p.note));
-    if (!first) track('plan_view', p.id);
-  });
+  }
 
-  /* ======================= Corps ======================= */
-  tabs($('#body-tabs'), window.NOMA_BODY, function (b) { return b.label; }, function (b, i, first) {
-    var v = $('#body-view'); v.textContent = '';
-    v.appendChild(el('h3', null, b.title)); v.appendChild(el('p', 'body__intro', b.intro));
-    var g = el('div', 'body__grid');
-    b.blocks.forEach(function (bl) { var d = el('div', 'body__block'); d.appendChild(el('h4', null, bl.h)); d.appendChild(list(bl.items)); g.appendChild(d); });
-    v.appendChild(g);
-    var w = el('p', 'warn'); w.appendChild(el('strong', null, 'À garder en tête : ')); w.appendChild(document.createTextNode(b.warn)); v.appendChild(w);
-    if (!first) track('body_view', b.id);
-  });
+  /* ======================= ACCUEIL ======================= */
+  function viewHome() {
+    var root = h('div', { class: 'view' });
+    var hasPath = !!mem.path;
+    root.appendChild(h('section', { class: 'hero' }, [
+      h('svg', { class: 'hero__topo', viewBox: '0 0 800 400', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', html: '<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 330C90 290 150 350 260 310S440 210 540 250 720 310 840 240"/><path d="M-20 290C100 246 160 306 268 268S446 172 546 210 722 266 840 200"/><path d="M-20 250C110 202 170 262 276 226S452 134 552 170 724 222 840 160"/><path d="M-20 210C120 158 180 218 284 184S458 96 558 130 726 178 840 120"/><path d="M-20 170C130 114 190 174 292 142S464 58 564 90 728 134 840 80"/></g>' }),
+      h('div', { class: 'hero__in' }, [
+        h('p', { class: 'eyebrow eyebrow--light', text: 'Move with intent' }),
+        h('h1', { id: 'page-title', tabindex: '-1', text: 'Courir avec intention.' }),
+        h('p', { class: 'hero__lead', text: 'Comprendre ses chiffres, choisir ses séances, bien se préparer. Dites-nous où vous en êtes : on trace votre chemin.' }),
+        h('div', { class: 'hero__cta' }, [
+          h('a', { class: 'btn btn--primary', href: route(['parcours']), text: hasPath ? 'Reprendre mon parcours' : 'Créer mon parcours' }),
+          h('a', { class: 'btn btn--ghost', href: route(['comprendre']), text: 'Explorer librement' })
+        ])
+      ])
+    ]));
 
-  /* ======================= Équipement : guide chaussures ======================= */
-  (function () {
-    var S = window.NOMA_SHOE, form = $('#shoe-form'), res = $('#shoe-result'), ans = {};
-    S.questions.forEach(function (q) {
-      var fs = el('fieldset', 'q'); fs.appendChild(el('legend', null, q.q));
-      var opts = el('div', 'q__opts');
-      q.a.forEach(function (o) {
-        var lab = el('label', 'opt'); var inp = el('input'); inp.type = 'radio'; inp.name = 'shoe-' + q.id; inp.value = o[0];
-        inp.addEventListener('change', function () { ans[q.id] = o[0]; recommend(); });
-        lab.appendChild(inp); lab.appendChild(el('span', null, o[1])); opts.appendChild(lab);
-      });
-      fs.appendChild(opts); form.appendChild(fs);
-    });
-    function recommend() {
-      if (S.questions.some(function (q) { return !ans[q.id]; })) return;
-      var key;
-      if (ans.surface === 'trail') key = 'trail';
-      else if (ans.goal === 'fast') key = 'fast';
-      else if (ans.goal === 'long' || ans.volume === 'high' || ans.feel === 'soft') key = 'cushion';
-      else key = 'daily';
-      var r = S.results[key];
-      res.textContent = '';
-      var c = el('div', 'shoe__res');
-      c.appendChild(el('p', 'shoe__lbl', 'Recommandation')); c.appendChild(el('h4', null, r.t)); c.appendChild(el('p', null, r.d)); c.appendChild(list(r.crit, 'bullets bullets--light'));
-      if (key !== 'daily' && ans.surface === 'mixed') c.appendChild(el('p', 'foot foot--light', 'Vous courez un peu partout : une chaussure d’entraînement polyvalente avec une bonne accroche convient aussi.'));
-      c.appendChild(el('h5', null, 'Avant d’acheter'));
-      c.appendChild(list(S.tips, 'bullets bullets--light'));
-      res.appendChild(c); track('shoe_result', key);
+    var secs = [
+      { l: 'Comprendre', ids: ['term:', 'tool:'], n: TERMS.length + 4 },
+      { l: 'S’entraîner', ids: ['session:', 'plan:', 'effort', 'week'], n: SESSIONS.length + PLANS.length + 2 },
+      { l: 'Se préparer', ids: ['body:', 'gear:', 'shoe', 'meteo'], n: BODY.length + GEAR.length + 2 },
+      { l: 'Quiz', ids: ['quiz:'], n: QUIZ.length }
+    ];
+    var done = secs.map(function (s) { return Math.min(s.n, seenN(s.ids)); });
+    var total = done.reduce(function (a, b) { return a + b; }, 0);
+    root.appendChild(h('div', { class: 'wrap' }, [h('section', { class: 'trace', 'aria-labelledby': 'trace-t' }, [
+      h('h2', { id: 'trace-t', text: 'Votre trace' }),
+      h('p', { class: 'trace__sub', text: total ? 'Chaque lecture allume une étape. Votre progression reste sur cet appareil.' : 'Votre trace se dessine au fil de vos lectures.' }),
+      h('ol', { class: 'trace__line' }, secs.map(function (s, i) {
+        return h('li', { class: done[i] > 0 ? 'is-lit' : null }, [
+          h('span', { class: 'trace__dot', 'aria-hidden': 'true' }),
+          h('span', { class: 'trace__l', text: s.l }),
+          h('span', { class: 'trace__n', text: done[i] + ' sur ' + s.n })
+        ]);
+      }))
+    ])]));
+
+    var doors = [
+      { to: ['comprendre'], ic: IC.learn, t: 'Comprendre', d: 'Le glossaire du coureur et quatre calculateurs.', m: TERMS.length + ' termes' },
+      { to: ['entrainer'], ic: IC.train, t: 'S’entraîner', d: 'L’effort juste, les séances, les plans 5 km, 10 km, semi.', m: SESSIONS.length + ' séances · ' + PLANS.length + ' plans' },
+      { to: ['preparer'], ic: IC.prep, t: 'Se préparer', d: 'Échauffement, nutrition, chaleur, chaussures et tenue.', m: BODY.length + ' guides · ' + GEAR.length + ' fiches' },
+      { to: ['quiz'], ic: IC.quiz, t: 'Tester', d: 'Un quiz par thème, avec explications.', m: QUIZ.reduce(function (n, c) { return n + c.questions.length; }, 0) + ' questions' }
+    ];
+    root.appendChild(h('div', { class: 'wrap' }, [
+      h('h2', { class: 'blk__t', text: 'Que voulez-vous faire ?' }),
+      h('div', { class: 'doors' }, doors.map(function (d) {
+        return h('a', { class: 'door', href: route(d.to) }, [svg(d.ic, 'door__ico'), h('span', { class: 'door__t', text: d.t }), h('span', { class: 'door__d', text: d.d }), h('span', { class: 'door__m', text: d.m })]);
+      }))
+    ]));
+
+    var term = TERMS[Math.floor(Date.now() / 86400000) % TERMS.length];
+    root.appendChild(h('div', { class: 'wrap' }, [
+      h('a', { class: 'wotd', href: route(['comprendre', 'glossaire', term.id]) }, [
+        h('span', { class: 'wotd__l', text: 'Le mot du jour' }),
+        h('span', { class: 'wotd__t', text: term.title }),
+        h('span', { class: 'wotd__d', text: term.def }),
+        h('span', { class: 'wotd__go', text: 'Lire la fiche' })
+      ]),
+      disclaimer()
+    ]));
+    return root;
+  }
+
+  /* ======================= MON PARCOURS ======================= */
+  var LEVELS = [['new', 'Je démarre', 'Je ne cours pas encore, ou moins de 30 minutes d’affilée.'], ['reg', 'Je cours déjà', 'Je cours 5 km ou 30 minutes sans m’arrêter.'], ['adv', 'Je suis à l’aise', 'Je cours régulièrement 10 km ou plus.']];
+  var GOALS = [['start', 'Courir régulièrement'], ['5k', 'Mon premier 5 km'], ['10k', 'Mon premier 10 km'], ['21k', 'Un semi-marathon'], ['learn', 'Comprendre mes chiffres']];
+
+  function pathFor(p) {
+    var plan = null;
+    if (p.goal === '5k' || p.goal === 'start' || p.goal === '10k') plan = p.level === 'new' ? 'p5' : 'p10';
+    if (p.goal === '21k') plan = p.level === 'adv' ? 'p21' : p.level === 'reg' ? 'p10' : 'p5';
+    var steps = [];
+    if (p.level === 'new') steps.push({ t: 'Allure et effort perçu : les deux bases', to: ['comprendre', 'glossaire', 'rpe'], seen: 'term:rpe' }, { t: 'Le bon effort pour votre footing', to: ['entrainer', 'effort'], seen: 'effort' });
+    else steps.push({ t: 'Doser l’effort avec le curseur', to: ['entrainer', 'effort'], seen: 'effort' }, { t: 'Les séances qui vous font progresser', to: ['entrainer', 'seances'] });
+    if (plan) steps.push({ t: 'Votre plan : ' + byId(PLANS, plan).label, to: ['entrainer', 'plans', plan], seen: 'plan:' + plan });
+    if (p.goal === 'learn') steps.push({ t: 'VMA : le moteur du coureur', to: ['comprendre', 'glossaire', 'vma'], seen: 'term:vma' }, { t: 'Calculer sa VMA et ses allures', to: ['comprendre', 'outils', 'vma'], seen: 'tool:vma' });
+    steps.push({ t: 'Échauffement de 5 minutes', to: ['preparer', 'corps', 'warmup'], seen: 'body:warmup' }, { t: 'Choisir ses chaussures', to: ['preparer', 'equipement', 'chaussures'], seen: 'shoe' });
+    if (p.goal === '10k' || p.goal === '21k') steps.push({ t: 'Nutrition et hydratation', to: ['preparer', 'corps', 'nutrition'], seen: 'body:nutrition' });
+    steps.push({ t: 'Testez vos acquis', to: ['quiz'] });
+    return { plan: plan, steps: steps };
+  }
+
+  function viewPath() {
+    var root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head('Mon parcours', 'Deux questions, et on vous trace un chemin : un plan, des lectures dans le bon ordre.', { back: [[], 'Accueil'] }));
+    var box = h('div', { class: 'wiz' }); root.appendChild(box);
+    var draft = {};
+
+    function ask(n) {
+      box.textContent = '';
+      var opts = n === 1 ? LEVELS : GOALS;
+      box.appendChild(h('p', { class: 'wiz__step', text: 'Question ' + n + ' sur 2' }));
+      box.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + (n === 1 ? 25 : 65) + '%' })]));
+      box.appendChild(h('h2', { class: 'wiz__q', text: n === 1 ? 'Où en êtes-vous aujourd’hui ?' : 'Quel est votre objectif ?' }));
+      box.appendChild(h('div', { class: 'opts' }, opts.map(function (o) {
+        return h('button', { type: 'button', class: 'opt', onclick: function () {
+          if (n === 1) { draft.level = o[0]; ask(2); }
+          else { mem.path = { level: draft.level, goal: o[0] }; save(); track('path_created', draft.level + ':' + o[0]); result(); }
+        } }, [h('span', { class: 'opt__t', text: o[1] }), o[2] ? h('span', { class: 'opt__d', text: o[2] }) : null]);
+      })));
+      if (n === 2) box.appendChild(h('button', { type: 'button', class: 'btn btn--small', text: 'Retour', onclick: function () { ask(1); } }));
     }
-  })();
+    function result() {
+      box.textContent = '';
+      var p = mem.path, r = pathFor(p);
+      var lv = LEVELS.filter(function (x) { return x[0] === p.level; })[0][1], gl = GOALS.filter(function (x) { return x[0] === p.goal; })[0][1];
+      box.appendChild(h('p', { class: 'eyebrow', text: 'Votre parcours' }));
+      box.appendChild(h('h2', { class: 'wiz__q', text: lv + ' · ' + gl }));
+      if (r.plan) {
+        var pl = byId(PLANS, r.plan);
+        box.appendChild(h('a', { href: route(['entrainer', 'plans', r.plan]), class: 'planchip' }, [h('span', { class: 'planchip__l', text: 'Votre plan' }), h('strong', { text: pl.title }), h('span', { text: pl.weeks + ' semaines · ' + pl.perWeek })]));
+      }
+      box.appendChild(h('ol', { class: 'steps' }, r.steps.map(function (s) {
+        return h('li', {}, [h('a', { href: route(s.to), text: s.t }), s.seen && mem.seen[s.seen] ? h('span', { class: 'steps__ok', text: 'Fait' }) : null]);
+      })));
+      box.appendChild(h('div', { class: 'row-actions' }, [
+        h('a', { class: 'btn btn--primary', href: route(r.steps[0].to), text: 'Commencer' }),
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon parcours', onclick: function () { mem.path = null; save(); ask(1); } })
+      ]));
+    }
+    if (mem.path) result(); else ask(1);
+    return root;
+  }
 
-  /* ======================= Équipement : tenue ======================= */
-  (function () {
-    var ICONS = {
-      foot: '<path d="M7 20h10M8 20V9a4 4 0 0 1 8 0v11"/>', shirt: '<path d="m8 4-5 4 3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
-      short: '<path d="M5 5h14l1 14h-6l-2-7-2 7H4z"/>', legging: '<path d="M7 3h10l1 18h-4l-2-12-2 12H6z"/>',
-      support: '<path d="M5 8c0 6 3 8 7 8s7-2 7-8M8 4v4m8-4v4"/>', jacket: '<path d="m8 3-4 3v13h16V6l-4-3-4 4zM12 7v12"/>',
-      cap: '<path d="M4 15a8 8 0 0 1 16 0zM3 15h18l-3 3H6z"/>', watch: '<rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4M12 10v2l1.5 1"/>',
-      light: '<path d="M12 3v2M5 7l1.5 1.5M19 7l-1.5 1.5M8 14a4 4 0 1 1 8 0c0 2-1 2-1 4H9c0-2-1-2-1-4zM10 21h4"/>', bottle: '<path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 12h8"/>'
-    };
-    var box = $('#gear-list');
-    window.NOMA_GEAR.forEach(function (g) {
-      var c = el('article', 'gear__item reveal');
-      var ico = el('span', 'gear__ico'); ico.setAttribute('aria-hidden', 'true');
-      ico.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[g.ico] + '</svg>'; c.appendChild(ico);
-      c.appendChild(el('h4', null, g.title)); c.appendChild(el('p', 'gear__why', g.why));
-      c.appendChild(el('h5', null, 'Ce qu’il faut chercher')); c.appendChild(list(g.pick, 'bullets bullets--light'));
-      var av = el('p', 'gear__avoid'); av.appendChild(el('strong', null, 'À éviter : ')); av.appendChild(document.createTextNode(g.avoid)); c.appendChild(av);
-      box.appendChild(c);
+  /* ======================= COMPRENDRE ======================= */
+  var glState = { cat: 'all', q: '' };
+  var COMP_SUBS = [['glossaire', 'Glossaire'], ['outils', 'Outils']];
+
+  function viewLearn(p) {
+    var sub = p[1] || 'glossaire';
+    if (sub === 'glossaire' && p[2]) return viewTerm(p[2]);
+    if (sub === 'outils' && p[2]) return viewTool(p[2]);
+    var root = h('div', { class: 'view wrap' });
+    root.appendChild(head('Comprendre', 'Les mots du running, expliqués simplement, et des calculateurs pour les mettre en chiffres.'));
+    root.appendChild(subnav(COMP_SUBS, sub, ['comprendre']));
+    if (sub === 'outils') {
+      root.appendChild(h('div', { class: 'stack' }, TOOLS.map(function (t) { return card(['comprendre', 'outils', t.id], IC.calc, t.title, t.desc, null, mem.seen['tool:' + t.id]); })));
+      return root;
+    }
+    var input = h('input', { type: 'search', placeholder: 'Rechercher : allure, VMA, seuil…', value: glState.q, autocomplete: 'off', id: 'gl-q' });
+    var search = h('label', { class: 'search' }, [svg(IC.search, 'search__ico'), h('span', { class: 'sr-only', text: 'Rechercher un terme' }), input]);
+    var chips = chipGroup(CATS.map(function (c) { return [c.id, c.label]; }), glState.cat, 'Filtrer par thème');
+    var out = h('div', { class: 'stack', 'aria-live': 'polite' });
+    function paint() {
+      out.textContent = '';
+      var q = norm(glState.q.trim());
+      var shown = TERMS.filter(function (t) { return (glState.cat === 'all' || t.cat === glState.cat) && (!q || norm([t.title, t.def, t.why, t.how].join(' ')).indexOf(q) !== -1); });
+      if (!shown.length) out.appendChild(h('div', { class: 'empty' }, [h('strong', { text: 'Aucun terme ne correspond.' }), h('p', { text: 'Essayez un autre mot ou changez de thème.' })]));
+      shown.forEach(function (t) { out.appendChild(card(['comprendre', 'glossaire', t.id], null, t.title, t.def, null, mem.seen['term:' + t.id])); });
+    }
+    input.addEventListener('input', function () { glState.q = this.value; paint(); });
+    onChips(chips, function (v) { glState.cat = v; paint(); });
+    root.appendChild(h('div', { class: 'tools' }, [search, chips]));
+    root.appendChild(out); paint();
+    return root;
+  }
+
+  function viewTerm(id) {
+    var t = byId(TERMS, id); if (!t) return notFound();
+    see('term:' + id); track('term_open', id);
+    var i = TERMS.indexOf(t), root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head(t.title, null, { back: [['comprendre', 'glossaire'], 'Glossaire'], eyebrow: byId(CATS, t.cat).label }));
+    root.appendChild(h('p', { class: 'def', text: t.def }));
+    root.appendChild(section('Pourquoi c’est important', [h('p', { text: t.why })]));
+    root.appendChild(section('Comment le mesurer', [h('p', { text: t.how })]));
+    root.appendChild(h('p', { class: 'tip' }, [h('strong', { text: 'À savoir : ' }), t.tip]));
+    var rel = TERMS.filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 3);
+    if (rel.length) root.appendChild(section('Dans la même famille', [h('div', { class: 'stack' }, rel.map(function (r) { return card(['comprendre', 'glossaire', r.id], null, r.title, null); }))]));
+    var pv = TERMS[i - 1], nx = TERMS[i + 1];
+    root.appendChild(pager(pv && [['comprendre', 'glossaire', pv.id], pv.title], nx && [['comprendre', 'glossaire', nx.id], nx.title]));
+    return root;
+  }
+
+  /* ---- Outils ---- */
+  var TOOLS = [
+    { id: 'allure', title: 'Allure et vitesse', desc: 'Convertir min/km en km/h et voir vos temps de passage.', init: toolPace },
+    { id: 'temps', title: 'Prévoir un temps de course', desc: 'À partir d’une performance récente, une estimation sur d’autres distances.', init: toolPredict },
+    { id: 'zones', title: 'Zones de fréquence cardiaque', desc: 'Un ordre de grandeur à partir de votre FC max.', init: toolZones },
+    { id: 'vma', title: 'VMA et allures de séance', desc: 'Après un test de 6 ou 12 minutes, vos allures pour chaque séance.', init: toolVma }
+  ];
+  function viewTool(id) {
+    var t = byId(TOOLS, id); if (!t) return notFound();
+    see('tool:' + id); track('tool_open', id);
+    var root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head(t.title, t.desc, { back: [['comprendre', 'outils'], 'Outils'] }));
+    var box = h('div', { class: 'toolbox' }); root.appendChild(box);
+    t.init(box);
+    root.appendChild(disclaimer());
+    return root;
+  }
+  function resTable(headers, rows) {
+    return h('div', { class: 'tablewrap' }, [h('table', { class: 'res-table' }, [
+      h('thead', {}, [h('tr', {}, headers.map(function (x) { return h('th', { text: x }); }))]),
+      h('tbody', {}, rows.map(function (r) { return h('tr', {}, r.map(function (c, k) { return h('td', { class: k ? 'res-num' : null, text: c }); })); }))
+    ])]);
+  }
+  function bigRow(pairs) { return h('div', { class: 'big' }, pairs.map(function (x) { return h('div', {}, [h('strong', { text: x[0] }), h('span', { text: x[1] })]); })); }
+
+  function toolPace(box) {
+    var pace = inputRow('Allure (min:sec par km)', 'pace', '5:30', '5:30'), speed = inputRow('Vitesse (km/h)', 'speed', '10,9', '10,9', 'decimal');
+    var err = h('p', { class: 'err', role: 'alert' }), out = h('div', { class: 'result' }), sync = false;
+    box.appendChild(h('div', { class: 'row' }, [pace, speed])); box.appendChild(err); box.appendChild(out);
+    var pi = pace.querySelector('input'), si = speed.querySelector('input');
+    function show(m) {
+      out.textContent = ''; out.appendChild(bigRow([[fmtPace(m) + ' /km', 'allure'], [(60 / m).toFixed(1).replace('.', ',') + ' km/h', 'vitesse']]));
+      out.appendChild(resTable(['Distance', 'Temps à cette allure'], [[1, '1 km'], [5, '5 km'], [10, '10 km'], [21.0975, 'Semi-marathon'], [42.195, 'Marathon']].map(function (d) { return [d[1], fmtTime(m * 60 * d[0])]; })));
+    }
+    pi.addEventListener('input', function () {
+      if (sync) return; var m = parsePace(pi.value);
+      if (!(m >= 2 && m <= 20)) { setErr(err, 'Entrez une allure entre 2:00 et 20:00 min/km, par exemple 5:30.', [pi]); out.textContent = ''; return; }
+      setErr(err, '', [pi, si]); sync = true; si.value = (60 / m).toFixed(1).replace('.', ','); sync = false; show(m);
     });
-    var D = window.NOMA_DRESS, d = $('#dress');
-    d.appendChild(el('p', 'dress__rule', D.rule));
-    var wrap = el('div', 'tablewrap'); var t = el('table', 'plan__table plan__table--dark');
-    t.innerHTML = '<thead><tr><th>Température</th><th>Haut et bas</th><th>Accessoires</th></tr></thead>';
-    var tb = el('tbody');
-    D.rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (c, k) { var td = el(k === 0 ? 'th' : 'td', null, c); if (k === 0) td.scope = 'row'; td.dataset.l = ['Température', 'Haut et bas', 'Accessoires'][k]; tr.appendChild(td); }); tb.appendChild(tr); });
-    t.appendChild(tb); wrap.appendChild(t); d.appendChild(wrap);
-  })();
+    si.addEventListener('input', function () {
+      if (sync) return; var v = parseNum(si.value);
+      if (!(v >= 3 && v <= 30)) { setErr(err, 'Entrez une vitesse entre 3 et 30 km/h.', [si]); out.textContent = ''; return; }
+      setErr(err, '', [pi, si]); sync = true; pi.value = fmtPace(60 / v); sync = false; show(60 / v);
+    });
+    show(5.5);
+  }
+  function toolPredict(box) {
+    var sel = h('select', { name: 'd' }, [['1', '1 km'], ['3', '3 km'], ['5', '5 km'], ['10', '10 km'], ['21.0975', 'Semi-marathon']].map(function (o) { return h('option', { value: o[0], selected: o[0] === '5' ? true : null, text: o[1] }); }));
+    var time = inputRow('Temps réalisé (h:mm:ss ou mm:ss)', 't', '27:30', '27:30');
+    var err = h('p', { class: 'err', role: 'alert' }), out = h('div', { class: 'result' });
+    box.appendChild(h('div', { class: 'row' }, [h('label', {}, ['Distance de référence', sel]), time])); box.appendChild(err); box.appendChild(out);
+    box.appendChild(h('p', { class: 'foot', text: 'Formule de Riegel : T₂ = T₁ × (D₂ ÷ D₁)^1,06. C’est une estimation : elle suppose un entraînement adapté à la distance visée et devient moins fiable vers les longues distances.' }));
+    var ti = time.querySelector('input');
+    function run() {
+      var d1 = parseFloat(sel.value), t1 = parseTime(ti.value);
+      if (!(t1 >= 60 && t1 <= 21600)) { setErr(err, 'Entrez un temps valide, par exemple 27:30 ou 1:02:10.', [ti]); out.textContent = ''; return; }
+      setErr(err, '', [ti]); out.textContent = '';
+      out.appendChild(resTable(['Distance', 'Temps estimé', 'Allure'], [[1, '1 km'], [3, '3 km'], [5, '5 km'], [10, '10 km'], [21.0975, 'Semi-marathon'], [42.195, 'Marathon']].map(function (d) { var t2 = t1 * Math.pow(d[0] / d1, 1.06); return [d[1], fmtTime(t2), fmtPace(t2 / 60 / d[0]) + ' /km']; })));
+    }
+    sel.addEventListener('change', run); ti.addEventListener('input', run); run();
+  }
+  function toolZones(box) {
+    var mx = inputRow('FC max (bpm)', 'max', '185', '185', 'numeric'), rs = inputRow('FC de repos (bpm, optionnel)', 'rest', '', '60', 'numeric'), age = inputRow('Je ne connais pas ma FC max : mon âge', 'age', '', '35', 'numeric');
+    var est = h('button', { type: 'button', class: 'btn btn--small', text: 'Estimer ma FC max' });
+    var err = h('p', { class: 'err', role: 'alert' }), out = h('div', { class: 'result' });
+    box.appendChild(h('div', { class: 'row' }, [mx, rs])); box.appendChild(h('div', { class: 'row row--one' }, [age, est])); box.appendChild(err); box.appendChild(out);
+    box.appendChild(h('p', { class: 'foot', text: 'Estimation par la formule de Tanaka (208 − 0,7 × âge) : l’écart individuel peut dépasser 10 bpm. Sans FC de repos, les zones sont un pourcentage de la FC max ; avec, elles utilisent la réserve cardiaque (méthode Karvonen).' }));
+    var Z = [['Zone 1 · Récupération', 0.5, 0.6, '#9CC8D8'], ['Zone 2 · Endurance', 0.6, 0.7, '#4C8F89'], ['Zone 3 · Tempo', 0.7, 0.8, '#B9F34A'], ['Zone 4 · Seuil', 0.8, 0.9, '#D99A42'], ['Zone 5 · Maximal', 0.9, 1, '#FF704F']];
+    var mi = mx.querySelector('input'), ri = rs.querySelector('input'), ai = age.querySelector('input');
+    function run() {
+      var m = parseFloat(mi.value), r = ri.value.trim() === '' ? null : parseFloat(ri.value);
+      if (!(m >= 120 && m <= 230)) { setErr(err, 'Entrez une FC max entre 120 et 230 bpm.', [mi]); out.textContent = ''; return; }
+      if (r !== null && !(r >= 30 && r < m - 20)) { setErr(err, 'La FC de repos doit être comprise entre 30 bpm et votre FC max moins 20.', [ri]); out.textContent = ''; return; }
+      setErr(err, '', [mi, ri]); out.textContent = '';
+      var rows = Z.map(function (z) {
+        var lo = r === null ? m * z[1] : r + (m - r) * z[1], hi = r === null ? m * z[2] : r + (m - r) * z[2];
+        var dot = h('span', { class: 'zdot' }); dot.style.background = z[3];
+        return h('tr', {}, [h('td', {}, [dot, z[0]]), h('td', { class: 'res-num', text: Math.round(lo) + ' – ' + Math.round(hi) })]);
+      });
+      out.appendChild(h('div', { class: 'tablewrap' }, [h('table', { class: 'res-table' }, [h('thead', {}, [h('tr', {}, [h('th', { text: 'Zone' }), h('th', { text: 'Plage (bpm)' })])]), h('tbody', {}, rows)])]));
+    }
+    est.addEventListener('click', function () { var a = parseFloat(ai.value); if (!(a >= 10 && a <= 90)) { setErr(err, 'Entrez un âge entre 10 et 90 ans.', [ai]); return; } setErr(err, '', [ai]); mi.value = Math.round(208 - 0.7 * a); run(); });
+    mi.addEventListener('input', run); ri.addEventListener('input', run); run();
+  }
+  function toolVma(box) {
+    var sel = h('select', { name: 'test' }, [h('option', { value: '6', text: '6 minutes' }), h('option', { value: '12', text: '12 minutes (Cooper)' })]);
+    var dist = inputRow('Distance parcourue (mètres)', 'dist', '1500', '1500', 'numeric');
+    var err = h('p', { class: 'err', role: 'alert' }), out = h('div', { class: 'result' });
+    box.appendChild(h('div', { class: 'row' }, [h('label', {}, ['Test', sel]), dist])); box.appendChild(err); box.appendChild(out);
+    box.appendChild(h('p', { class: 'foot', text: 'VMA = distance ÷ 100 pour 6 minutes, distance ÷ 200 pour 12 minutes. À réaliser reposé, après un bon échauffement, à allure régulière.' }));
+    var P = [['Footing d’endurance', 0.6, 0.7], ['Tempo / seuil', 0.8, 0.9], ['Allure 10 km (indicatif)', 0.85, 0.9], ['Fractionné long', 0.9, 0.95], ['Fractionné court / VMA', 0.95, 1.05]];
+    var di = dist.querySelector('input');
+    function run() {
+      var d = parseNum(di.value), mins = parseFloat(sel.value), vma = d / (mins === 6 ? 100 : 200), lim = mins === 6 ? [900, 2500] : [1800, 5000];
+      if (!(d >= lim[0] && d <= lim[1])) { setErr(err, 'Entrez une distance réaliste en mètres (entre ' + lim[0] + ' et ' + lim[1] + ' m).', [di]); out.textContent = ''; return; }
+      setErr(err, '', [di]); out.textContent = '';
+      out.appendChild(bigRow([[vma.toFixed(1).replace('.', ',') + ' km/h', 'VMA estimée · ' + fmtPace(60 / vma) + ' /km']]));
+      out.appendChild(resTable(['Séance', 'Allure /km'], P.map(function (p) { return [p[0], fmtPace(60 / (vma * p[2])) + ' – ' + fmtPace(60 / (vma * p[1]))]; })));
+    }
+    sel.addEventListener('change', run); di.addEventListener('input', run); run();
+  }
 
-  /* ======================= Quiz ======================= */
-  (function () {
-    var box = $('#quiz-box'), Q = window.NOMA_QUIZ, chap, idx, score, locked;
-    function start(c) { chap = c; idx = 0; score = 0; render(); }
+  /* ======================= S'ENTRAÎNER ======================= */
+  var TRAIN_SUBS = [['effort', 'Effort'], ['seances', 'Séances'], ['plans', 'Plans'], ['semaine', 'Semaine']];
+  var sLevel = 'all', curWeek = 'starter';
+  var RPE = [
+    { n: 1, l: 'Très très facile', talk: 'Vous pourriez chanter.', z: 'Zone 1', s: ['recovery'] },
+    { n: 2, l: 'Très facile', talk: 'Vous parlez sans y penser.', z: 'Zone 1', s: ['recovery'] },
+    { n: 3, l: 'Facile', talk: 'Conversation sans effort, phrases longues.', z: 'Zones 1 à 2', s: ['easy', 'long', 'recovery'] },
+    { n: 4, l: 'Confortable', talk: 'Vous parlez en phrases complètes.', z: 'Zone 2', s: ['easy', 'long'] },
+    { n: 5, l: 'Modéré', talk: 'Phrases un peu plus courtes.', z: 'Zones 2 à 3', s: ['progressive', 'fartlek'] },
+    { n: 6, l: 'Un peu dur', talk: 'Quelques phrases, il faut respirer.', z: 'Zone 3', s: ['progressive', 'race-pace'] },
+    { n: 7, l: 'Soutenu', talk: 'Quelques mots à la fois.', z: 'Zones 3 à 4', s: ['tempo', 'race-pace'] },
+    { n: 8, l: 'Dur', talk: 'Un ou deux mots maximum.', z: 'Zone 4', s: ['long-intervals', 'hills'] },
+    { n: 9, l: 'Très dur', talk: 'Impossible de parler.', z: 'Zones 4 à 5', s: ['short', 'test'] },
+    { n: 10, l: 'Maximal', talk: 'Tenable quelques secondes seulement.', z: 'Zone 5', s: ['strides', 'test'] }
+  ];
+  var ZC = { 1: '#9CC8D8', 2: '#4C8F89', 3: '#B9F34A', 4: '#D99A42', 5: '#FF704F' };
+
+  function viewTrain(p) {
+    var sub = p[1] || 'effort';
+    if (sub === 'seances' && p[2]) return viewSession(p[2]);
+    if (sub === 'plans' && p[2]) return viewPlan(p[2]);
+    var root = h('div', { class: 'view wrap' });
+    root.appendChild(head('S’entraîner', 'Trouvez l’effort juste, choisissez une séance, suivez un plan.'));
+    root.appendChild(subnav(TRAIN_SUBS, sub, ['entrainer']));
+    if (sub === 'effort') root.appendChild(viewEffort());
+    else if (sub === 'seances') root.appendChild(viewSessions());
+    else if (sub === 'plans') root.appendChild(h('div', { class: 'stack' }, PLANS.map(function (pl) { return card(['entrainer', 'plans', pl.id], IC.plan, pl.title, 'Objectif : ' + pl.goal, pl.weeks + ' semaines · ' + pl.perWeek, mem.seen['plan:' + pl.id]); })));
+    else root.appendChild(viewWeek());
+    return root;
+  }
+
+  function viewEffort() {
+    see('effort');
+    var box = h('div', { class: 'effort' }), out = h('div', { class: 'effort__out', 'aria-live': 'polite' });
+    var range = h('input', { type: 'range', min: '1', max: '10', step: '1', value: '4', id: 'effort-r', 'aria-label': 'Effort perçu de 1 à 10' });
+    box.appendChild(h('p', { class: 'effort__q', text: 'Sur 10, à quel effort courez-vous ?' }));
+    box.appendChild(h('div', { class: 'effort__ctl' }, [range, h('div', { class: 'ticks', 'aria-hidden': 'true' }, RPE.map(function (r) { return h('span', { text: String(r.n) }); }))]));
+    box.appendChild(out);
+    function paint() {
+      var r = RPE[+range.value - 1]; out.textContent = '';
+      range.style.setProperty('--fill', ((r.n - 1) / 9 * 100) + '%'); range.style.setProperty('--zc', ZC[Math.min(5, Math.max(1, Math.round(r.n / 2)))]);
+      out.appendChild(h('div', { class: 'effort__big' }, [h('strong', { text: String(r.n) }), h('span', { text: r.l })]));
+      out.appendChild(h('dl', { class: 'facts' }, [h('div', {}, [h('dt', { text: 'Test de la parole' }), h('dd', { text: r.talk })]), h('div', {}, [h('dt', { text: 'Zone de FC' }), h('dd', { text: r.z })])]));
+      out.appendChild(h('h2', { class: 'effort__h', text: 'Séances à cet effort' }));
+      out.appendChild(h('div', { class: 'stack' }, r.s.map(function (id) { var s = byId(SESSIONS, id); return card(['entrainer', 'seances', id], null, s.title, s.goal); })));
+    }
+    range.addEventListener('input', paint); paint();
+    return box;
+  }
+
+  function viewSessions() {
+    var box = h('div', {}), out = h('div', { class: 'stack' });
+    var chips = chipGroup([['all', 'Toutes'], ['starter', 'Pour débuter'], ['regular', 'Pour progresser']], sLevel, 'Filtrer par niveau');
+    function paint() {
+      out.textContent = '';
+      SESSIONS.filter(function (s) { return sLevel === 'all' || (sLevel === 'starter' ? s.level === 'all' : s.level === 'regular'); })
+        .forEach(function (s) { out.appendChild(card(['entrainer', 'seances', s.id], null, s.title, s.goal, 'Effort ' + s.rpe + ' / 10 · ' + s.duration, mem.seen['session:' + s.id])); });
+    }
+    onChips(chips, function (v) { sLevel = v; track('session_filter', v); paint(); });
+    box.appendChild(h('div', { class: 'tools' }, [chips])); box.appendChild(out); paint();
+    return box;
+  }
+
+  function viewSession(id) {
+    var s = byId(SESSIONS, id); if (!s) return notFound();
+    see('session:' + id); track('session_open', id);
+    var i = SESSIONS.indexOf(s), root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head(s.title, s.goal, { back: [['entrainer', 'seances'], 'Séances'], eyebrow: s.tag }));
+    root.appendChild(h('dl', { class: 'stats' }, [['Effort perçu', s.rpe + ' / 10'], ['Zone de FC', s.zone], ['% de la VMA', s.vma], ['Durée', s.duration]].map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
+    root.appendChild(section('Exemple', [h('p', { text: s.example })]));
+    root.appendChild(section('Effet recherché', [h('p', { text: s.effect })]));
+    root.appendChild(section('Place dans la semaine', [h('p', { text: s.share })]));
+    root.appendChild(h('p', { class: 'warn' }, [h('strong', { text: 'Erreur fréquente : ' }), s.mistake]));
+    root.appendChild(h('div', { class: 'row-actions' }, [h('a', { class: 'btn btn--small', href: route(['entrainer', 'effort']), text: 'Régler mon effort' }), h('a', { class: 'btn btn--small', href: route(['comprendre', 'outils', 'vma']), text: 'Calculer mes allures' })]));
+    var pv = SESSIONS[i - 1], nx = SESSIONS[i + 1];
+    root.appendChild(pager(pv && [['entrainer', 'seances', pv.id], pv.title], nx && [['entrainer', 'seances', nx.id], nx.title]));
+    return root;
+  }
+
+  function viewPlan(id) {
+    var p = byId(PLANS, id); if (!p) return notFound();
+    see('plan:' + id); track('plan_view', id);
+    var root = h('div', { class: 'view wrap' });
+    root.appendChild(head(p.title, 'Objectif : ' + p.goal, { back: [['entrainer', 'plans'], 'Plans'] }));
+    root.appendChild(h('dl', { class: 'stats stats--two' }, [['Durée', p.weeks + ' semaines'], ['Rythme', p.perWeek]].map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
+    root.appendChild(h('p', { class: 'def', text: 'Prérequis : ' + p.prereq }));
+    var cols = p.id === 'p5' ? ['Semaine', 'Sortie 1', 'Sortie 2', 'Sortie 3', 'À retenir'] : ['Semaine', 'Sortie 1', 'Qualité', 'Sortie 3', 'Sortie longue / course'];
+    root.appendChild(h('div', { class: 'tablewrap' }, [h('table', { class: 'plan__table' }, [
+      h('thead', {}, [h('tr', {}, cols.map(function (c) { return h('th', { text: c }); }))]),
+      h('tbody', {}, p.rows.map(function (r) { return h('tr', {}, r.map(function (c, k) { return h(k === 0 ? 'th' : 'td', { text: k === 0 ? 'Semaine ' + c : c, 'data-l': cols[k], scope: k === 0 ? 'row' : null }); })); }))
+    ])]));
+    root.appendChild(h('p', { class: 'foot', text: p.note }));
+    root.appendChild(warn('Si une semaine est trop dure, répétez-la. En cas de douleur, levez le pied et consultez si elle persiste.'));
+    return root;
+  }
+
+  var RULES = [
+    ['La majorité des sorties est facile.', 'Environ 80 % de votre volume doit se faire à une allure où l’on peut parler.'],
+    ['Une ou deux séances exigeantes par semaine.', 'Pas plus, séparées par au moins un jour facile.'],
+    ['Augmentez doucement.', 'Repère courant : pas plus de 10 % de volume d’une semaine à l’autre, et une semaine plus légère toutes les 3 à 4 semaines.'],
+    ['Le repos fait partie de l’entraînement.', 'C’est là que le corps progresse.'],
+    ['Écoutez votre corps.', 'Une douleur qui s’aggrave n’est pas une courbature : levez le pied et, si elle persiste, consultez.']
+  ];
+  function viewWeek() {
+    see('week');
+    var box = h('div', {}), keys = Object.keys(WEEKS), note = h('p', { class: 'foot' }), grid = h('ol', { class: 'week', 'aria-label': 'Semaine type' });
+    var kl = { rest: 'Repos', easy: 'Facile', quality: 'Qualité', long: 'Longue' };
+    var chips = chipGroup(keys.map(function (k) { return [k, WEEKS[k].label]; }), curWeek, 'Niveau de la semaine type');
+    function paint() {
+      var w = WEEKS[curWeek]; note.textContent = w.note; grid.textContent = '';
+      w.days.forEach(function (d) { grid.appendChild(h('li', { class: 'day day--' + d.k }, [h('span', { class: 'day__n', text: d.d }), h('span', { class: 'day__s', text: d.s }), h('span', { class: 'day__k', text: kl[d.k] })])); });
+    }
+    onChips(chips, function (v) { curWeek = v; paint(); });
+    box.appendChild(h('div', { class: 'tools' }, [chips])); box.appendChild(note); box.appendChild(grid); paint();
+    box.appendChild(h('div', { class: 'rules' }, [h('h2', { text: 'Cinq règles qui valent de l’or' }), h('ol', {}, RULES.map(function (r) { return h('li', {}, [h('strong', { text: r[0] + ' ' }), r[1]]); }))]));
+    return box;
+  }
+
+  /* ======================= SE PRÉPARER ======================= */
+  var PREP_SUBS = [['corps', 'Corps'], ['equipement', 'Équipement']];
+  function viewPrep(p) {
+    var sub = p[1] || 'corps';
+    if (sub === 'corps' && p[2]) return viewBody(p[2]);
+    if (sub === 'equipement' && p[2] === 'chaussures') return viewShoe();
+    if (sub === 'equipement' && p[2] === 'meteo') return viewWeather();
+    if (sub === 'equipement' && p[2] === 'tenue') return p[3] ? viewGear(p[3]) : viewGearList();
+    var root = h('div', { class: 'view wrap' });
+    root.appendChild(head('Se préparer', 'Bien courir commence avant la sortie : le corps, puis l’équipement.'));
+    root.appendChild(subnav(PREP_SUBS, sub, ['preparer']));
+    var g = h('div', { class: 'stack' });
+    if (sub === 'corps') BODY.forEach(function (b) { g.appendChild(card(['preparer', 'corps', b.id], IC.body, b.title, b.intro.split('. ')[0] + '.', null, mem.seen['body:' + b.id])); });
+    else {
+      g.appendChild(card(['preparer', 'equipement', 'chaussures'], IC.shoe, 'Quelle chaussure pour moi ?', 'Quatre questions, une recommandation de type de chaussure.', null, mem.seen.shoe));
+      g.appendChild(card(['preparer', 'equipement', 'meteo'], IC.sun, 'Que mettre selon la météo ?', 'Réglez la température, on compose votre tenue.', null, mem.seen.meteo));
+      g.appendChild(card(['preparer', 'equipement', 'tenue'], IC.shirt, 'La tenue, pièce par pièce', GEAR.length + ' fiches : chaussettes, haut, short, legging, veste…'));
+    }
+    root.appendChild(g);
+    return root;
+  }
+
+  function viewBody(id) {
+    var b = byId(BODY, id); if (!b) return notFound();
+    see('body:' + id); track('body_view', id);
+    var i = BODY.indexOf(b), root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head(b.title, b.intro, { back: [['preparer', 'corps'], 'Corps'] }));
+    b.blocks.forEach(function (bl) { root.appendChild(section(bl.h, [list(bl.items)])); });
+    root.appendChild(warn(b.warn));
+    var pv = BODY[i - 1], nx = BODY[i + 1];
+    root.appendChild(pager(pv && [['preparer', 'corps', pv.id], pv.label], nx && [['preparer', 'corps', nx.id], nx.label]));
+    return root;
+  }
+
+  var shoeAns = {};
+  function viewShoe() {
+    see('shoe'); track('shoe_open');
+    var root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head('Quelle chaussure pour moi ?', 'Quatre questions, un type de chaussure. Aucune marque, aucun modèle : des critères pour choisir.', { back: [['preparer', 'equipement'], 'Équipement'] }));
+    var box = h('div', { class: 'wiz' }); root.appendChild(box);
+    function ask(n) {
+      var q = SHOE.questions[n]; box.textContent = '';
+      box.appendChild(h('p', { class: 'wiz__step', text: 'Question ' + (n + 1) + ' sur ' + SHOE.questions.length }));
+      box.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + ((n + 0.5) / SHOE.questions.length * 100) + '%' })]));
+      box.appendChild(h('h2', { class: 'wiz__q', text: q.q }));
+      box.appendChild(h('div', { class: 'opts' }, q.a.map(function (o) {
+        return h('button', { type: 'button', class: 'opt', onclick: function () { shoeAns[q.id] = o[0]; if (n + 1 < SHOE.questions.length) ask(n + 1); else result(); } }, [h('span', { class: 'opt__t', text: o[1] })]);
+      })));
+      if (n > 0) box.appendChild(h('button', { type: 'button', class: 'btn btn--small', text: 'Question précédente', onclick: function () { ask(n - 1); } }));
+    }
+    function result() {
+      var a = shoeAns, key = a.surface === 'trail' ? 'trail' : a.goal === 'fast' ? 'fast' : (a.goal === 'long' || a.volume === 'high' || a.feel === 'soft') ? 'cushion' : 'daily';
+      var r = SHOE.results[key]; box.textContent = ''; track('shoe_result', key);
+      box.appendChild(h('p', { class: 'eyebrow', text: 'Recommandation' }));
+      box.appendChild(h('h2', { class: 'wiz__q', text: r.t })); box.appendChild(h('p', { class: 'def', text: r.d })); box.appendChild(list(r.crit));
+      if (key !== 'daily' && a.surface === 'mixed') box.appendChild(h('p', { class: 'foot', text: 'Vous courez un peu partout : une chaussure d’entraînement polyvalente avec une bonne accroche convient aussi.' }));
+      box.appendChild(section('Avant d’acheter', [list(SHOE.tips)]));
+      box.appendChild(h('div', { class: 'row-actions' }, [h('button', { type: 'button', class: 'btn btn--small', text: 'Recommencer', onclick: function () { shoeAns = {}; ask(0); } }), h('a', { class: 'btn btn--small', href: route(['preparer', 'equipement', 'tenue']), text: 'Voir la tenue' })]));
+    }
+    ask(0); return root;
+  }
+
+  function viewGearList() {
+    var root = h('div', { class: 'view wrap' });
+    root.appendChild(head('La tenue, pièce par pièce', 'Pas besoin d’en acheter beaucoup, mais de bien choisir.', { back: [['preparer', 'equipement'], 'Équipement'] }));
+    root.appendChild(h('div', { class: 'stack' }, GEAR.map(function (g) { return card(['preparer', 'equipement', 'tenue', g.id], GEARICON[g.ico], g.title, g.why, null, mem.seen['gear:' + g.id]); })));
+    return root;
+  }
+  function viewGear(id) {
+    var g = byId(GEAR, id); if (!g) return notFound();
+    see('gear:' + id);
+    var i = GEAR.indexOf(g), root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head(g.title, g.why, { back: [['preparer', 'equipement', 'tenue'], 'La tenue'] }));
+    root.appendChild(section('Ce qu’il faut chercher', [list(g.pick)]));
+    root.appendChild(h('p', { class: 'warn' }, [h('strong', { text: 'À éviter : ' }), g.avoid]));
+    var pv = GEAR[i - 1], nx = GEAR[i + 1];
+    root.appendChild(pager(pv && [['preparer', 'equipement', 'tenue', pv.id], pv.title], nx && [['preparer', 'equipement', 'tenue', nx.id], nx.title]));
+    return root;
+  }
+
+  function viewWeather() {
+    see('meteo'); track('weather_open');
+    var root = h('div', { class: 'view wrap wrap--read' });
+    root.appendChild(head('Que mettre selon la météo ?', DRESS.rule, { back: [['preparer', 'equipement'], 'Équipement'] }));
+    var range = h('input', { type: 'range', min: '-5', max: '40', step: '1', value: '18', id: 'wx-r', 'aria-label': 'Température extérieure en degrés' });
+    var rain = h('input', { type: 'checkbox', id: 'wx-rain' }), wind = h('input', { type: 'checkbox', id: 'wx-wind' }), dark = h('input', { type: 'checkbox', id: 'wx-dark' });
+    var val = h('strong'), out = h('div', { class: 'wx__out', 'aria-live': 'polite' });
+    root.appendChild(h('div', { class: 'wx' }, [
+      h('div', { class: 'wx__t' }, [val, h('span', { text: 'température extérieure' })]),
+      range, h('div', { class: 'wx__scale', 'aria-hidden': 'true' }, [h('span', { text: '−5 °C' }), h('span', { text: '40 °C' })]),
+      h('div', { class: 'wx__opts' }, [h('label', { class: 'chk' }, [rain, 'Pluie']), h('label', { class: 'chk' }, [wind, 'Vent']), h('label', { class: 'chk' }, [dark, 'Nuit ou petit matin'])]),
+      out
+    ]));
+    function paint() {
+      var t = +range.value, row = t > 25 ? DRESS.rows[0] : t >= 15 ? DRESS.rows[1] : t >= 8 ? DRESS.rows[2] : t >= 0 ? DRESS.rows[3] : DRESS.rows[4];
+      val.textContent = t + ' °C'; range.style.setProperty('--fill', ((t + 5) / 45 * 100) + '%'); out.textContent = '';
+      out.appendChild(h('p', { class: 'wx__feel', text: 'Habillez-vous comme s’il faisait ' + (t + 10) + ' °C : un peu frais au départ, c’est normal.' }));
+      out.appendChild(h('dl', { class: 'facts' }, [h('div', {}, [h('dt', { text: 'Haut et bas' }), h('dd', { text: row[1] })]), h('div', {}, [h('dt', { text: 'Accessoires' }), h('dd', { text: row[2] })])]));
+      var extra = [];
+      if (rain.checked) extra.push('Pluie : veste légère respirante à capuche, casquette à visière pour garder le visage dégagé.');
+      if (wind.checked) extra.push('Vent : coupe-vent léger ; partez face au vent et rentrez vent dans le dos.');
+      if (dark.checked) extra.push('Visibilité : vêtement clair ou réfléchissant, lampe si l’éclairage est faible.');
+      if (t >= 28) extra.push('Forte chaleur : courez tôt ou tard, emportez de l’eau et ralentissez.');
+      if (t <= 2) extra.push('Froid : échauffez-vous à l’intérieur, attention au verglas.');
+      if (extra.length) out.appendChild(list(extra));
+      if (t >= 28) out.appendChild(h('a', { class: 'btn btn--small', href: route(['preparer', 'corps', 'heat']), text: 'Guide chaleur' }));
+    }
+    [range, rain, wind, dark].forEach(function (x) { x.addEventListener('input', paint); x.addEventListener('change', paint); });
+    paint(); return root;
+  }
+
+  /* ======================= QUIZ ======================= */
+  function viewQuiz(p) {
+    if (p[1]) return viewQuizRun(p[1]);
+    var root = h('div', { class: 'view wrap' });
+    root.appendChild(head('Quiz', 'Un quiz par thème. Pas de note, pas de classement : chaque réponse s’accompagne d’une explication.'));
+    root.appendChild(h('div', { class: 'stack' }, QUIZ.map(function (c) {
+      var d = !!mem.seen['quiz:' + c.id];
+      return card(['quiz', c.id], IC.quiz, c.label, c.questions.length + ' questions', d ? 'Terminé' : null, d);
+    })));
+    return root;
+  }
+  function viewQuizRun(id) {
+    var c = byId(QUIZ, id); if (!c) return notFound();
+    var root = h('div', { class: 'view wrap wrap--read' }), idx = 0, score = 0, locked = false;
+    root.appendChild(head(c.label, null, { back: [['quiz'], 'Tous les quiz'] }));
+    var box = h('div', { class: 'quiz', 'aria-live': 'polite' }); root.appendChild(box);
     function render() {
       box.textContent = '';
-      if (idx >= chap.questions.length) return done();
-      var q = chap.questions[idx]; locked = false;
-      var prog = el('div', 'quiz__prog'); prog.appendChild(el('span', null, 'Question ' + (idx + 1) + ' sur ' + chap.questions.length));
-      var bar = el('div', 'quiz__bar'); var fill = el('i'); fill.style.width = (idx / chap.questions.length * 100) + '%'; bar.appendChild(fill); prog.appendChild(bar); box.appendChild(prog);
-      var fs = el('fieldset', 'quiz__q'); fs.appendChild(el('legend', null, q.q));
-      var fb = el('div', 'quiz__fb'); fb.setAttribute('role', 'status');
-      var next = el('button', 'btn btn--primary btn--next', idx + 1 === chap.questions.length ? 'Voir mon résultat' : 'Question suivante'); next.type = 'button'; next.hidden = true;
-      next.addEventListener('click', function () { idx++; render(); });
+      if (idx >= c.questions.length) return done();
+      var q = c.questions[idx]; locked = false;
+      box.appendChild(h('p', { class: 'wiz__step', text: 'Question ' + (idx + 1) + ' sur ' + c.questions.length }));
+      box.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + (idx / c.questions.length * 100) + '%' })]));
+      box.appendChild(h('h2', { class: 'wiz__q', text: q.q }));
+      var fb = h('div', { class: 'quiz__fb', role: 'status' });
+      var next = h('button', { type: 'button', class: 'btn btn--primary', hidden: true, text: idx + 1 === c.questions.length ? 'Voir mon résultat' : 'Question suivante', onclick: function () { idx++; render(); } });
+      var opts = h('div', { class: 'opts' });
       q.a.forEach(function (txt, i) {
-        var b = el('button', 'quiz__opt', txt); b.type = 'button';
-        b.addEventListener('click', function () {
-          if (locked) return; locked = true;
-          var ok = i === q.c; if (ok) score++;
-          fs.querySelectorAll('.quiz__opt').forEach(function (x, j) {
+        opts.appendChild(h('button', { type: 'button', class: 'opt', onclick: function () {
+          if (locked) return; locked = true; var ok = i === q.c; if (ok) score++;
+          opts.querySelectorAll('.opt').forEach(function (x, j) {
             x.disabled = true;
-            if (j === q.c) { x.classList.add('is-right'); x.insertAdjacentHTML('afterbegin', '<span class="quiz__mark">Bonne réponse · </span>'); }
-            else if (j === i) { x.classList.add('is-wrong'); x.insertAdjacentHTML('afterbegin', '<span class="quiz__mark">Votre réponse · </span>'); }
+            if (j === q.c) { x.classList.add('is-right'); x.insertBefore(h('span', { class: 'opt__mark', text: 'Bonne réponse' }), x.firstChild); }
+            else if (j === i) { x.classList.add('is-wrong'); x.insertBefore(h('span', { class: 'opt__mark', text: 'Votre réponse' }), x.firstChild); }
           });
-          fb.textContent = (ok ? 'Exact. ' : 'Pas tout à fait. ') + q.e;
-          next.hidden = false; next.focus();
-        });
-        fs.appendChild(b);
+          fb.textContent = (ok ? 'Exact. ' : 'Pas tout à fait. ') + q.e; next.hidden = false; next.focus();
+        } }, [h('span', { class: 'opt__t', text: txt })]));
       });
-      box.appendChild(fs); box.appendChild(fb); box.appendChild(next);
+      box.appendChild(opts); box.appendChild(fb); box.appendChild(next);
     }
     function done() {
-      var n = chap.questions.length;
+      var n = c.questions.length; see('quiz:' + id); track('quiz_done', id + ':' + score + '/' + n);
       var msg = score === n ? 'Parfait : vous maîtrisez ce thème.' : score >= n / 2 ? 'Belle base : relisez les explications des questions manquées pour consolider.' : 'Bon début : ces notions s’apprennent avec la pratique. Relisez le chapitre et retentez.';
-      var d = el('div', 'quiz__done');
-      d.appendChild(el('p', 'quiz__score', score + ' / ' + n)); d.appendChild(el('p', null, msg));
-      var r = el('button', 'btn btn--small', 'Recommencer'); r.type = 'button'; r.addEventListener('click', function () { start(chap); });
-      d.appendChild(r); box.appendChild(d); track('quiz_done', chap.id + ':' + score + '/' + n);
+      var nx = QUIZ[QUIZ.indexOf(c) + 1];
+      box.appendChild(h('div', { class: 'quiz__done' }, [h('p', { class: 'quiz__score', text: score + ' / ' + n }), h('p', { text: msg }),
+        h('div', { class: 'row-actions' }, [h('button', { type: 'button', class: 'btn btn--small', text: 'Recommencer', onclick: function () { idx = 0; score = 0; render(); } }),
+          nx ? h('a', { class: 'btn btn--primary', href: route(['quiz', nx.id]), text: 'Quiz suivant' }) : h('a', { class: 'btn btn--primary', href: route([]), text: 'Retour à l’accueil' })])]));
     }
-    tabs($('#quiz-tabs'), Q, function (c) { return c.label; }, function (c) { start(c); });
-  })();
-
-  /* ======================= Apparition douce (respecte reduced-motion via CSS) ======================= */
-  var io = null;
-  function reveal() {
-    var nodes = document.querySelectorAll('.reveal:not(.is-in)');
-    if (!('IntersectionObserver' in window)) { nodes.forEach(function (n) { n.classList.add('is-in'); }); return; }
-    if (!io) io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -40px 0px' });
-    nodes.forEach(function (n) { io.observe(n); });
+    render(); return root;
   }
 
-  /* ======================= Init ======================= */
-  $('#stat-terms').textContent = terms.length;
-  $('#stat-sessions').textContent = sessions.length;
-  $('#stat-plans').textContent = window.NOMA_PLANS.length;
-  $('#stat-quiz').textContent = window.NOMA_QUIZ.reduce(function (n, c) { return n + c.questions.length; }, 0);
-  buildCats();
-  $('#gl-search').addEventListener('input', function () { state.q = this.value; renderTerms(); });
-  renderTerms();
-  renderSessions();
-  reveal();
+  /* ======================= Routeur ======================= */
+  function notFound() {
+    var root = h('div', { class: 'view wrap' });
+    root.appendChild(head('Page introuvable', 'Ce contenu n’existe pas ou a été déplacé.'));
+    root.appendChild(h('a', { class: 'btn btn--primary', href: '#', text: 'Retour à l’accueil' }));
+    return root;
+  }
+  var VIEWS = { '': viewHome, parcours: viewPath, comprendre: viewLearn, entrainer: viewTrain, preparer: viewPrep, quiz: viewQuiz };
+  var first = true;
+
+  function render() {
+    var p = location.hash.replace(/^#/, '').split('--').filter(Boolean);
+    var node = (VIEWS[p[0] || ''] || notFound)(p);
+    var view = document.getElementById('view');
+    view.textContent = ''; view.appendChild(node);
+    setActive({ comprendre: 'comprendre', entrainer: 'entrainer', preparer: 'preparer', quiz: 'quiz' }[p[0]] || (p[0] ? null : 'home'));
+    var t = document.getElementById('page-title');
+    document.title = (t && p[0] ? t.textContent + ' · ' : '') + 'NOMA Training';
+    if (!first) { window.scrollTo(0, 0); if (t) t.focus({ preventScroll: true }); }
+    first = false;
+    track('screen', p.join('/') || 'home');
+  }
+
+  buildNav();
+  window.addEventListener('hashchange', render);
+  render();
 })();
