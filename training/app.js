@@ -121,8 +121,12 @@
     shirt: '<path d="m8 4-5 4 3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.5 5.5 7 7M17 17l1.500 1.500M5.5 18.5 7 17M17 7l1.500-1.500"/>',
     plan: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    bandage: '<rect x="2.500" y="8.500" width="19" height="7" rx="3.500" transform="rotate(-45 12 12)"/><path d="M9.500 9.500 14.500 14.500M10 14h.01M14 10h.01M12 12h.01"/>',
+    muscle: '<circle cx="8" cy="5.500" r="2.500"/><path d="M5.500 7 4 17c-.2 1.500.8 3 2.500 3H16c3 0 4.500-2.500 4-5.500-.5-3.500-3.500-6.500-7-5.500l-2.500.7V8"/><path d="M11 15c1.500 1.200 3.500 1 5-.5"/>',
     body: '<circle cx="12" cy="5" r="2"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 10l5-2 5 2"/>'
   };
+  var BODYICON = { nutrition: GEARICON_BOTTLE(), injury: IC.bandage, strength: IC.muscle, heat: IC.sun, warmup: IC.body };
+  function GEARICON_BOTTLE() { return '<path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 12h8"/>'; }
   var GEARICON = {
     foot: '<path d="M7 20h10M8 20V9a4 4 0 0 1 8 0v11"/>', shirt: IC.shirt, short: '<path d="M5 5h14l1 14h-6l-2-7-2 7H4z"/>', legging: '<path d="M7 3h10l1 18h-4l-2-12-2 12H6z"/>',
     support: '<path d="M5 8c0 6 3 8 7 8s7-2 7-8M8 4v4m8-4v4"/>', jacket: '<path d="m8 3-4 3v13h16V6l-4-3-4 4zM12 7v12"/>', cap: '<path d="M4 15a8 8 0 0 1 16 0zM3 15h18l-3 3H6z"/>',
@@ -1013,7 +1017,7 @@
     root.appendChild(head('Se préparer', 'Bien courir commence avant la sortie : le corps, puis l’équipement.'));
     root.appendChild(subnav(PREP_SUBS, sub, ['preparer']));
     var g = h('div', { class: 'stack' });
-    if (sub === 'corps') BODY.forEach(function (b) { g.appendChild(pcard(['preparer', 'corps', b.id], 'body-' + b.id, b.title, IC.body, mem.seen['body:' + b.id])); });
+    if (sub === 'corps') BODY.forEach(function (b) { g.appendChild(pcard(['preparer', 'corps', b.id], 'body-' + b.id, b.title, BODYICON[b.id] || IC.body, mem.seen['body:' + b.id])); });
     else {
       g.appendChild(pcard(['preparer', 'equipement', 'chaussures'], 'prep-chaussures', 'Quelle chaussure pour moi ?', IC.shoe, mem.seen.shoe));
       g.appendChild(pcard(['preparer', 'equipement', 'meteo'], 'prep-meteo', 'Que mettre selon la météo ?', IC.sun, mem.seen.meteo));
