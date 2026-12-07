@@ -473,3 +473,5 @@ button.pager__a--next { text-align: right; }
 .trow__t { flex: 1; font-weight: 600; min-width: 0; }
 .trow__d { order: 3; flex-basis: 100%; color: var(--text-2); font-size: 14px; line-height: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .gl > .trow { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+
+.trow__m { font-size: 13px; color: var(--sea); white-space: nowrap; }

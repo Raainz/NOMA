@@ -402,7 +402,7 @@
       }
       CATS.filter(function (c) { return c.id !== 'all'; }).forEach(function (c) {
         var list = TERMS.filter(function (t) { return t.cat === c.id; });
-        var d = h('details', { class: 'grp' }, [h('summary', {}, [h('span', { class: 'grp__t', text: c.label }), h('span', { class: 'grp__n', text: F('{0} termes', list.length) })]), h('div', { class: 'grp__list' }, list.map(function (t) { return row(t, false); }))]);
+        var d = h('details', { class: 'grp' }, [h('summary', {}, [h('span', { class: 'grp__t', text: c.label })]), h('div', { class: 'grp__list' }, list.map(function (t) { return row(t, false); }))]);
         if (glState.open === c.id) d.open = true;
         d.addEventListener('toggle', function () { if (d.open) glState.open = c.id; else if (glState.open === c.id) glState.open = null; });
         out.appendChild(d);
@@ -859,16 +859,29 @@
     return box;
   }
 
+  var sOpen = null;
   function viewSessions() {
-    var box = h('div', {}), out = h('div', { class: 'stack' });
-    var chips = chipGroup([['all', 'Toutes'], ['starter', 'Pour débuter'], ['regular', 'Pour progresser']], sLevel, 'Filtrer par niveau');
-    function paint() {
-      out.textContent = '';
-      SESSIONS.filter(function (s) { return sLevel === 'all' || (sLevel === 'starter' ? s.level === 'all' : s.level === 'regular'); })
-        .forEach(function (s) { out.appendChild(card(['entrainer', 'seances', s.id], null, s.title, s.goal, F('Effort {0} / 10 · {1}', s.rpe, s.duration), mem.seen['session:' + s.id])); });
-    }
-    onChips(chips, function (v) { sLevel = v; track('session_filter', v); paint(); });
-    box.appendChild(h('div', { class: 'tools' }, [chips])); box.appendChild(out); paint();
+    var box = h('div', {});
+    var ess = ['easy', 'long', 'short', 'tempo'].map(function (id) { return byId(SESSIONS, id); }).filter(Boolean);
+    box.appendChild(h('section', { class: 'ess' }, [h('h2', { class: 'ess__t', text: 'Les essentiels' }), h('div', { class: 'ess__chips' }, ess.map(function (s) {
+      return h('a', { class: 'chip chip--dark', href: route(['entrainer', 'seances', s.id]), text: s.title.split(' (')[0].split(' / ')[0] });
+    }))]));
+    var out = h('div', { class: 'gl' });
+    [['all', 'Pour débuter'], ['regular', 'Pour progresser']].forEach(function (g) {
+      var list = SESSIONS.filter(function (s) { return s.level === g[0]; });
+      var d = h('details', { class: 'grp' }, [h('summary', {}, [h('span', { class: 'grp__t', text: g[1] })]), h('div', { class: 'grp__list' }, list.map(function (s) {
+        return h('a', { href: route(['entrainer', 'seances', s.id]), class: 'trow' }, [
+          h('span', { class: 'trow__t', text: s.title }),
+          h('span', { class: 'trow__m', text: F('Effort {0}/10', s.rpe) }),
+          mem.seen['session:' + s.id] ? h('span', { class: 'done', 'aria-label': 'Déjà consulté' }, [svg(IC.check, 'done__ico')]) : null,
+          svg(CHEV, 'rowcard__chev')
+        ]);
+      }))]);
+      if (sOpen === g[0]) d.open = true;
+      d.addEventListener('toggle', function () { if (d.open) sOpen = g[0]; else if (sOpen === g[0]) sOpen = null; });
+      out.appendChild(d);
+    });
+    box.appendChild(out);
     return box;
   }
 
