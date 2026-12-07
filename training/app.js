@@ -203,45 +203,99 @@
   }
 
   /* ======================= ACCUEIL ======================= */
+  /* ---- Recherche (accueil) ---- */
+  var SEARCH_IDX = null;
+  function searchIndex() {
+    if (SEARCH_IDX) return SEARCH_IDX;
+    var I = [];
+    function add(type, title, text, kw, to) { I.push({ type: type, title: title, text: text || '', t: norm(title), k: norm((kw || '') + ' ' + (text || '')), to: to }); }
+    TERMS.forEach(function (t) { add('Glossaire', t.title, t.def, t.id, ['comprendre', 'glossaire', t.id]); });
+    SESSIONS.forEach(function (s) { add('Séance', s.title, s.goal, s.tag + ' ' + s.id, ['entrainer', 'seances', s.id]); });
+    PLANS.forEach(function (p) { add('Plan type', p.title, p.goal, p.label, ['entrainer', 'plans', p.id]); });
+    BODY.forEach(function (b) { add('Guide', b.title, '', b.label, ['preparer', 'corps', b.id]); });
+    GEAR.forEach(function (g) { add('Équipement', g.title, '', '', ['preparer', 'equipement', 'tenue', g.id]); });
+    TOOLS.forEach(function (t) { add('Calculateur', t.title, t.desc, t.id, ['comprendre', 'outils', t.id]); });
+    add('Outil', 'Générer mon plan d’entraînement', 'Six questions, un plan semaine par semaine.', 'plan programme calendrier entrainement 5 km 10 km semi marathon objectif', ['entrainer', 'plan']);
+    add('Outil', 'Quelle chaussure pour moi ?', 'Quatre questions, un type de chaussure.', 'chaussures baskets running shoes', ['preparer', 'equipement', 'chaussures']);
+    add('Outil', 'Que mettre selon la météo ?', 'Réglez la température, on compose votre tenue.', 'meteo temps froid chaud pluie tenue vetements', ['preparer', 'equipement', 'meteo']);
+    add('Outil', 'Régler mon effort', 'Le bon effort pour chaque sortie.', 'effort rpe intensite essoufflement', ['entrainer', 'effort']);
+    SEARCH_IDX = I; return I;
+  }
+  function searchFor(q) {
+    var toks = norm(q).split(/\s+/).filter(Boolean);
+    if (!toks.length) return [];
+    var out = [];
+    searchIndex().forEach(function (it) {
+      var sc = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var tk = toks[i], s = it.t.indexOf(tk) === 0 ? 100 : it.t.indexOf(' ' + tk) !== -1 ? 80 : it.t.indexOf(tk) !== -1 ? 60 : it.k.indexOf(tk) !== -1 ? 20 : 0;
+        if (!s) return; sc += s;
+      }
+      out.push({ it: it, sc: sc + (it.type === 'Outil' ? 30 : 0) });
+    });
+    out.sort(function (x, y) { return y.sc - x.sc; });
+    return out.slice(0, 6).map(function (o) { return o.it; });
+  }
+  function homeSearch() {
+    var input = h('input', { type: 'search', id: 'hs', class: 'hs__in', placeholder: 'Un mot, une question…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Rechercher dans le guide' });
+    var res = h('div', { class: 'hs__res', 'aria-live': 'polite' });
+    var sugg = h('div', { class: 'hs__sugg' }, ['VMA', 'Fractionné', 'Allure', 'Chaussures'].map(function (w) {
+      return h('button', { type: 'button', class: 'chip', text: w, onclick: function () { input.value = T(w); draw(); input.focus(); } });
+    }));
+    function draw() {
+      res.textContent = '';
+      var q = input.value.trim();
+      sugg.style.display = q ? 'none' : '';
+      if (!q) return;
+      var r = searchFor(q);
+      if (!r.length) { res.appendChild(h('p', { class: 'hs__none', text: 'Aucun résultat. Essayez un autre mot, ou parcourez tout le glossaire.' })); res.appendChild(h('a', { class: 'btn btn--small', href: route(['comprendre', 'glossaire']), text: 'Ouvrir le glossaire' })); return; }
+      r.forEach(function (it) {
+        res.appendChild(h('a', { class: 'sr', href: route(it.to) }, [h('span', { class: 'sr__t', text: it.title }), h('span', { class: 'sr__k', text: it.type }), it.text ? h('span', { class: 'sr__d', text: it.text }) : null]));
+      });
+    }
+    input.addEventListener('input', draw);
+    return h('div', { class: 'hs' }, [h('label', { class: 'hs__l', for: 'hs', text: 'Que cherchez-vous ?' }), input, sugg, res]);
+  }
+
   function viewHome() {
     var root = h('div', { class: 'view' });
     var hasPath = !!mem.path;
-    root.appendChild(h('section', { class: 'hero' }, [
+    root.appendChild(h('section', { class: 'hero hero--search' }, [
       h('svg', { class: 'hero__topo', viewBox: '0 0 800 400', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', html: '<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 330C90 290 150 350 260 310S440 210 540 250 720 310 840 240"/><path d="M-20 290C100 246 160 306 268 268S446 172 546 210 722 266 840 200"/><path d="M-20 250C110 202 170 262 276 226S452 134 552 170 724 222 840 160"/><path d="M-20 210C120 158 180 218 284 184S458 96 558 130 726 178 840 120"/><path d="M-20 170C130 114 190 174 292 142S464 58 564 90 728 134 840 80"/></g>' }),
       h('div', { class: 'hero__in' }, [
         h('p', { class: 'eyebrow eyebrow--light', text: 'Move with intent' }),
-        h('h1', { id: 'page-title', tabindex: '-1', text: 'Courir avec intention.' }),
-        h('p', { class: 'hero__lead', text: 'Comprendre ses chiffres, choisir ses séances, bien se préparer. Dites-nous où vous en êtes : on trace votre chemin.' }),
+        h('h1', { id: 'page-title', tabindex: '-1', text: 'Le guide du coureur, sans prise de tête.' }),
+        h('p', { class: 'hero__lead', text: 'Un mot, une séance, un plan : la réponse en quelques secondes.' }),
+        homeSearch(),
         h('div', { class: 'hero__cta' }, [
-          h('a', { class: 'btn btn--primary', href: route(['parcours']), text: hasPath ? 'Reprendre mon parcours' : 'Créer mon parcours' }),
-          h('a', { class: 'btn btn--ghost', href: route(['comprendre']), text: 'Explorer librement' })
+          h('a', { class: 'btn btn--primary btn--small', href: route(['entrainer', 'plan']), text: 'Faire mon plan' }),
+          h('a', { class: 'btn btn--ghost btn--small', href: route(['comprendre', 'glossaire']), text: 'Comprendre un mot' }),
+          h('a', { class: 'btn btn--ghost btn--small', href: route(['preparer', 'equipement', 'chaussures']), text: 'Choisir mes chaussures' })
         ])
       ])
     ]));
 
     var doors = [
-      { to: ['comprendre'], ic: IC.learn, t: 'Comprendre', d: 'Le glossaire du coureur et quatre calculateurs.', m: F('{0} termes', TERMS.length) },
-      { to: ['entrainer'], ic: IC.train, t: 'S’entraîner', d: 'Votre plan personnalisé, l’effort juste, les séances.', m: F('{0} séances · {1} plans', SESSIONS.length, PLANS.length) },
-      { to: ['preparer'], ic: IC.prep, t: 'Se préparer', d: 'Échauffement, nutrition, chaleur, chaussures et tenue.', m: F('{0} guides · {1} fiches', BODY.length, GEAR.length) },
-      { to: ['quiz'], ic: IC.quiz, t: 'Tester', d: 'Un quiz par thème, avec explications.', m: F('{0} questions', QUIZ.reduce(function (n, c) { return n + c.questions.length; }, 0)) }
+      { to: ['comprendre'], ic: IC.learn, t: 'Comprendre', d: 'Le glossaire du coureur et quatre calculateurs.' },
+      { to: ['entrainer'], ic: IC.train, t: 'S’entraîner', d: 'Votre plan personnalisé, l’effort juste, les séances.' },
+      { to: ['preparer'], ic: IC.prep, t: 'Se préparer', d: 'Échauffement, nutrition, chaleur, chaussures et tenue.' },
+      { to: ['quiz'], ic: IC.quiz, t: 'Tester', d: 'Un quiz par thème, avec explications.' }
     ];
-    root.appendChild(h('div', { class: 'wrap' }, [
-      h('h2', { class: 'blk__t', text: 'Que voulez-vous faire ?' }),
-      h('div', { class: 'doors' }, doors.map(function (d) {
-        return h('a', { class: 'door', href: route(d.to) }, [svg(d.ic, 'door__ico'), h('span', { class: 'door__t', text: d.t }), h('span', { class: 'door__d', text: d.d }), h('span', { class: 'door__m', text: d.m })]);
-      }))
-    ]));
-
     var term = TERMS[Math.floor(Date.now() / 86400000) % TERMS.length];
-    root.appendChild(h('div', { class: 'wrap' }, [
+    var more = h('details', { class: 'more' }, [
+      h('summary', { text: 'Tout explorer' }),
+      h('div', { class: 'doors' }, doors.map(function (d) {
+        return h('a', { class: 'door', href: route(d.to) }, [svg(d.ic, 'door__ico'), h('span', { class: 'door__t', text: d.t }), h('span', { class: 'door__d', text: d.d })]);
+      })),
       h('a', { class: 'wotd', href: route(['comprendre', 'glossaire', term.id]) }, [
         h('span', { class: 'wotd__l', text: 'Le mot du jour' }),
         h('span', { class: 'wotd__t', text: term.title }),
         h('span', { class: 'wotd__d', text: term.def }),
         h('span', { class: 'wotd__go', text: 'Lire la fiche' })
       ]),
-      disclaimer()
-    ]));
+      h('p', { class: 'foot' }, [h('a', { href: route(['parcours']), text: hasPath ? 'Reprendre mon parcours guidé' : 'Créer mon parcours guidé' })])
+    ]);
+    root.appendChild(h('div', { class: 'wrap' }, [more, disclaimer()]));
     return root;
   }
 
