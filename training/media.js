@@ -45,3 +45,19 @@ window.NOMA_MEDIA = {
     ] }
   ]
 };
+
+/* Chaussures : 4 profils en langage simple (aucune marque). */
+window.NOMA_SHOE_PLAIN = {
+  fr: {
+    daily: { t: 'La polyvalente', why: 'Une paire de base qui fait bien presque tout : footing, sorties régulières, route ou parc.', plain: ['Confortable dès la première sortie', 'Solide : elle dure longtemps', 'Un bon choix quand on démarre'] },
+    cushion: { t: 'La très confortable', why: 'Beaucoup de matière sous le pied : le sol paraît plus doux, surtout sur les sorties longues.', plain: ['Très douce sous le pied', 'Agréable sur les longues sorties', 'Un peu plus lourde, mais rassurante'] },
+    fast: { t: 'La légère et vive', why: 'Plus légère et plus dynamique, pour les jours où vous voulez aller plus vite ou faire une course.', plain: ['Légère, on la sent à peine', 'Donne envie d’accélérer', 'À réserver aux séances rapides : elle s’use plus vite'] },
+    trail: { t: 'La chaussure de sentier', why: 'Une semelle qui accroche sur la terre, la boue et les cailloux, avec une protection pour les pieds.', plain: ['Accroche bien sur terrain glissant', 'Protège les orteils des cailloux', 'Trop rigide pour la route : à éviter en ville'] }
+  },
+  en: {
+    daily: { t: 'The all-rounder', why: 'A base pair that does almost everything well: easy runs, regular outings, road or park.', plain: ['Comfortable from the very first run', 'Hard-wearing: it lasts a long time', 'A good choice when you are starting'] },
+    cushion: { t: 'The very comfortable one', why: 'Plenty of material under the foot: the ground feels softer, especially on long runs.', plain: ['Very soft underfoot', 'Pleasant on long runs', 'A bit heavier, but reassuring'] },
+    fast: { t: 'The light and lively one', why: 'Lighter and more responsive, for days when you want to go faster or race.', plain: ['Light, you barely feel it', 'Makes you want to speed up', 'Keep it for fast sessions: it wears out sooner'] },
+    trail: { t: 'The trail shoe', why: 'A sole that grips on earth, mud and stones, with protection for the foot.', plain: ['Grips well on slippery ground', 'Protects the toes from stones', 'Too stiff for the road: avoid it in town'] }
+  }
+};

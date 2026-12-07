@@ -987,7 +987,7 @@
   function viewShoe() {
     see('shoe'); track('shoe_open');
     var root = h('div', { class: 'view wrap wrap--read' });
-    root.appendChild(head('Quelle chaussure pour moi ?', 'Quatre questions, un type de chaussure. Aucune marque, aucun modèle : des critères pour choisir.', { back: [['preparer', 'equipement'], 'Équipement'] }));
+    root.appendChild(head('Quelle chaussure pour moi ?', 'Quatre questions, trois types de chaussures. Aucune marque, aucun modèle : des critères pour choisir.', { back: [['preparer', 'equipement'], 'Équipement'] }));
     var box = h('div', { class: 'wiz' }); root.appendChild(box);
     function ask(n) {
       var q = SHOE.questions[n]; box.textContent = '';
@@ -999,12 +999,37 @@
       })));
       if (n > 0) box.appendChild(h('button', { type: 'button', class: 'btn btn--small', text: 'Question précédente', onclick: function () { ask(n - 1); } }));
     }
+    function shoeRank(a) {
+      var sc = { daily: 2, cushion: 0, fast: 0, trail: 0 };
+      if (a.goal === 'easy') { sc.daily += 3; sc.cushion += 1; }
+      if (a.goal === 'long') { sc.cushion += 3; sc.daily += 1; }
+      if (a.goal === 'fast') sc.fast += 4;
+      if (a.volume === 'low' || a.volume === 'mid') sc.daily += 1;
+      if (a.volume === 'high') sc.cushion += 2;
+      if (a.volume !== 'low') sc.fast += 1;
+      if (a.feel === 'balanced') sc.daily += 2;
+      if (a.feel === 'soft') sc.cushion += 3;
+      if (a.feel === 'firm') sc.fast += 3;
+      if (a.surface === 'road') { sc.fast += 1; sc.trail = -9; }
+      if (a.surface === 'mixed') { sc.trail += 2; sc.daily += 1; }
+      if (a.surface === 'trail') sc.trail += 7;
+      return Object.keys(sc).sort(function (x, y) { return sc[y] - sc[x]; }).slice(0, 3);
+    }
     function result() {
-      var a = shoeAns, key = a.surface === 'trail' ? 'trail' : a.goal === 'fast' ? 'fast' : (a.goal === 'long' || a.volume === 'high' || a.feel === 'soft') ? 'cushion' : 'daily';
-      var r = SHOE.results[key]; box.textContent = ''; track('shoe_result', key);
-      box.appendChild(h('p', { class: 'eyebrow', text: 'Recommandation' }));
-      box.appendChild(h('h2', { class: 'wiz__q', text: r.t })); box.appendChild(h('p', { class: 'def', text: r.d })); box.appendChild(list(r.crit));
-      if (key !== 'daily' && a.surface === 'mixed') box.appendChild(h('p', { class: 'foot', text: 'Vous courez un peu partout : une chaussure d’entraînement polyvalente avec une bonne accroche convient aussi.' }));
+      var a = shoeAns, keys = shoeRank(a); box.textContent = ''; track('shoe_result', keys[0]);
+      var PL = (window.NOMA_SHOE_PLAIN || {})[LANG] || (window.NOMA_SHOE_PLAIN || {}).fr || {};
+      box.appendChild(h('p', { class: 'eyebrow', text: 'Pour vous' }));
+      box.appendChild(h('h2', { class: 'wiz__q', text: 'Trois types de chaussures pour vous' }));
+      keys.forEach(function (k, i) {
+        var r = SHOE.results[k], pl = PL[k] || { t: r.t, why: r.d, plain: [] };
+        box.appendChild(h('article', { class: 'scard' + (i === 0 ? ' scard--top' : '') }, [
+          h('span', { class: 'scard__b', text: i === 0 ? 'Notre choix pour vous' : 'Autre option' }),
+          h('h3', { text: pl.t }),
+          h('p', { class: 'scard__w', text: pl.why }),
+          h('ul', { class: 'scard__l' }, pl.plain.map(function (t) { return h('li', { text: t }); })),
+          h('details', { class: 'fold' }, [h('summary', { text: 'Détails techniques' }), h('div', { class: 'fold__b' }, [h('p', { class: 'foot', text: 'Utile si vous voulez comparer des modèles. Pas indispensable pour choisir.' }), list(r.crit)])])
+        ]));
+      });
       box.appendChild(section('Avant d’acheter', [list(SHOE.tips)]));
       box.appendChild(h('div', { class: 'row-actions' }, [h('button', { type: 'button', class: 'btn btn--small', text: 'Recommencer', onclick: function () { shoeAns = {}; ask(0); } }), h('a', { class: 'btn btn--small', href: route(['preparer', 'equipement', 'tenue']), text: 'Voir la tenue' })]));
     }

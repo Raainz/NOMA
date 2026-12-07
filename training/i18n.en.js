@@ -147,7 +147,7 @@ window.NOMA_UI_EN = {
   'Quelle chaussure pour moi ?': 'Which shoe for me?', 'Quatre questions, une recommandation de type de chaussure.': 'Four questions, one shoe-type recommendation.',
   'Que mettre selon la météo ?': 'What to wear for the weather?', 'Réglez la température, on compose votre tenue.': 'Set the temperature, we put your outfit together.',
   'La tenue, pièce par pièce': 'Kit, piece by piece', '{0} fiches : chaussettes, haut, short, legging, veste…': '{0} sheets: socks, top, shorts, leggings, jacket…',
-  'Quatre questions, un type de chaussure. Aucune marque, aucun modèle : des critères pour choisir.': 'Four questions, one type of shoe. No brand, no model: criteria to choose.',
+  'Quatre questions, trois types de chaussures. Aucune marque, aucun modèle : des critères pour choisir.': 'Four questions, three types of shoe. No brand, no model: criteria to choose.',
   'Question précédente': 'Previous question', 'Recommandation': 'Recommendation',
   'Vous courez un peu partout : une chaussure d’entraînement polyvalente avec une bonne accroche convient aussi.': 'You run a bit everywhere: a versatile training shoe with good grip also suits.',
   'Avant d’acheter': 'Before buying', 'Recommencer': 'Start over', 'Voir la tenue': 'See the kit',
@@ -187,6 +187,8 @@ window.NOMA_UI_EN = {
   'Le footing, votre séance de base': 'The easy run, your base session',
   'Crédits photos': 'Photo credits', 'Photos issues de Wikimedia Commons, sous licences libres (CC BY, CC BY-SA, domaine public). Auteur, licence et source de chaque image :': 'Photos from Wikimedia Commons, under free licences (CC BY, CC BY-SA, public domain). Author, licence and source of each image:', 'source': 'source',
   'Détails': 'Details', 'Exporter mon plan': 'Export my plan',
+  'Pour vous': 'For you', 'Trois types de chaussures pour vous': 'Three types of shoe for you', 'Notre choix pour vous': 'Our pick for you', 'Autre option': 'Another option',
+  'Détails techniques': 'Technical details', 'Utile si vous voulez comparer des modèles. Pas indispensable pour choisir.': 'Useful if you want to compare models. Not essential to choose.',
   'Mentions légales': 'Legal notice',
   'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
   '© WikiRun by NOMA': '© WikiRun by NOMA'
