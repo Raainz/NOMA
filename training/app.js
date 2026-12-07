@@ -262,7 +262,7 @@
   function homeSearch() {
     var input = h('input', { type: 'search', id: 'hs', class: 'hs__in', placeholder: 'Un mot, une question…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Rechercher dans le guide' });
     var res = h('div', { class: 'hs__res', 'aria-live': 'polite' });
-    var sugg = h('div', { class: 'hs__sugg' }, ['VMA', 'Fractionné', 'Allure', 'Chaussures'].map(function (w) {
+    var sugg = h('div', { class: 'hs__sugg' }, ['VMA', 'Fractionné', 'Chaussures'].map(function (w) {
       return h('button', { type: 'button', class: 'chip', text: w, onclick: function () { input.value = T(w); draw(); input.focus(); } });
     }));
     function draw() {
@@ -282,7 +282,6 @@
 
   function viewHome() {
     var root = h('div', { class: 'view' });
-    var hasPath = !!mem.path;
     root.appendChild(h('section', { class: 'hero hero--search' }, [
       h('svg', { class: 'hero__topo', viewBox: '0 0 800 400', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', html: '<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 330C90 290 150 350 260 310S440 210 540 250 720 310 840 240"/><path d="M-20 290C100 246 160 306 268 268S446 172 546 210 722 266 840 200"/><path d="M-20 250C110 202 170 262 276 226S452 134 552 170 724 222 840 160"/><path d="M-20 210C120 158 180 218 284 184S458 96 558 130 726 178 840 120"/><path d="M-20 170C130 114 190 174 292 142S464 58 564 90 728 134 840 80"/></g>' }),
       h('div', { class: 'hero__in' }, [
@@ -292,7 +291,6 @@
         homeSearch(),
         h('div', { class: 'hero__cta' }, [
           h('a', { class: 'btn btn--primary btn--small', href: route(['entrainer', 'plan']), text: 'Faire mon plan' }),
-          h('a', { class: 'btn btn--ghost btn--small', href: route(['comprendre', 'glossaire']), text: 'Comprendre un mot' }),
           h('a', { class: 'btn btn--ghost btn--small', href: route(['preparer', 'equipement', 'chaussures']), text: 'Choisir mes chaussures' })
         ])
       ])
@@ -316,70 +314,8 @@
         h('span', { class: 'wotd__d', text: term.def }),
         h('span', { class: 'wotd__go', text: 'Lire la fiche' })
       ]),
-      h('p', { class: 'foot' }, [h('a', { href: route(['parcours']), text: hasPath ? 'Reprendre mon parcours guidé' : 'Créer mon parcours guidé' })])
     ]);
     root.appendChild(h('div', { class: 'wrap' }, [more, disclaimer()]));
-    return root;
-  }
-
-  /* ======================= MON PARCOURS ======================= */
-  var LEVELS = [['new', 'Je démarre', 'Je ne cours pas encore, ou moins de 30 minutes d’affilée.'], ['reg', 'Je cours déjà', 'Je cours 5 km ou 30 minutes sans m’arrêter.'], ['adv', 'Je suis à l’aise', 'Je cours régulièrement 10 km ou plus.']];
-  var GOALS = [['start', 'Courir régulièrement'], ['5k', 'Mon premier 5 km'], ['10k', 'Mon premier 10 km'], ['21k', 'Un semi-marathon'], ['learn', 'Comprendre mes chiffres']];
-
-  function pathFor(p) {
-    var plan = null;
-    if (p.goal === '5k' || p.goal === 'start' || p.goal === '10k') plan = p.level === 'new' ? 'p5' : 'p10';
-    if (p.goal === '21k') plan = p.level === 'adv' ? 'p21' : p.level === 'reg' ? 'p10' : 'p5';
-    var steps = [];
-    if (p.level === 'new') steps.push({ t: 'Allure et effort perçu : les deux bases', to: ['comprendre', 'glossaire', 'rpe'], seen: 'term:rpe' }, { t: 'Le footing, votre séance de base', to: ['entrainer', 'seances', 'easy'], seen: 'session:easy' });
-    else steps.push({ t: 'Les séances qui vous font progresser', to: ['entrainer', 'seances'] });
-    if (plan) steps.push({ t: 'Générer mon plan personnalisé', to: ['entrainer', 'plan'], seen: 'planner' }, { t: F('Plan type : {0}', byId(PLANS, plan).label), to: ['entrainer', 'plans', plan], seen: 'plan:' + plan });
-    if (p.goal === 'learn') steps.push({ t: 'VMA : le moteur du coureur', to: ['comprendre', 'glossaire', 'vma'], seen: 'term:vma' }, { t: 'Calculer sa VMA et ses allures', to: ['comprendre', 'outils', 'vma'], seen: 'tool:vma' });
-    steps.push({ t: 'Échauffement de 5 minutes', to: ['preparer', 'corps', 'warmup'], seen: 'body:warmup' }, { t: 'Choisir ses chaussures', to: ['preparer', 'equipement', 'chaussures'], seen: 'shoe' });
-    if (p.goal === '10k' || p.goal === '21k') steps.push({ t: 'Nutrition et hydratation', to: ['preparer', 'corps', 'nutrition'], seen: 'body:nutrition' });
-    steps.push({ t: 'Testez vos acquis', to: ['quiz'] });
-    return { plan: plan, steps: steps };
-  }
-
-  function viewPath() {
-    var root = h('div', { class: 'view wrap wrap--read' });
-    root.appendChild(head('Mon parcours', 'Deux questions, et on vous trace un chemin : un plan, des lectures dans le bon ordre.', { back: [[], 'Accueil'] }));
-    var box = h('div', { class: 'wiz' }); root.appendChild(box);
-    var draft = {};
-
-    function ask(n) {
-      box.textContent = '';
-      var opts = n === 1 ? LEVELS : GOALS;
-      box.appendChild(h('p', { class: 'wiz__step', text: F('Question {0} sur {1}', n, 2) }));
-      box.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + (n === 1 ? 25 : 65) + '%' })]));
-      box.appendChild(h('h2', { class: 'wiz__q', text: n === 1 ? 'Où en êtes-vous aujourd’hui ?' : 'Quel est votre objectif ?' }));
-      box.appendChild(h('div', { class: 'opts' }, opts.map(function (o) {
-        return h('button', { type: 'button', class: 'opt', onclick: function () {
-          if (n === 1) { draft.level = o[0]; ask(2); }
-          else { mem.path = { level: draft.level, goal: o[0] }; save(); track('path_created', draft.level + ':' + o[0]); result(); }
-        } }, [h('span', { class: 'opt__t', text: o[1] }), o[2] ? h('span', { class: 'opt__d', text: o[2] }) : null]);
-      })));
-      if (n === 2) box.appendChild(h('button', { type: 'button', class: 'btn btn--small', text: 'Retour', onclick: function () { ask(1); } }));
-    }
-    function result() {
-      box.textContent = '';
-      var p = mem.path, r = pathFor(p);
-      var lv = LEVELS.filter(function (x) { return x[0] === p.level; })[0][1], gl = GOALS.filter(function (x) { return x[0] === p.goal; })[0][1];
-      box.appendChild(h('p', { class: 'eyebrow', text: 'Votre parcours' }));
-      box.appendChild(h('h2', { class: 'wiz__q', text: T(lv) + ' · ' + T(gl) }));
-      if (r.plan) {
-        var pl = byId(PLANS, r.plan);
-        box.appendChild(h('a', { href: route(['entrainer', 'plans', r.plan]), class: 'planchip' }, [h('span', { class: 'planchip__l', text: 'Votre plan' }), h('strong', { text: pl.title }), h('span', { text: F('{0} semaines · {1}', pl.weeks, pl.perWeek) })]));
-      }
-      box.appendChild(h('ol', { class: 'steps' }, r.steps.map(function (s) {
-        return h('li', {}, [h('a', { href: route(s.to), text: s.t }), s.seen && mem.seen[s.seen] ? h('span', { class: 'steps__ok', text: 'Fait' }) : null]);
-      })));
-      box.appendChild(h('div', { class: 'row-actions' }, [
-        h('a', { class: 'btn btn--primary', href: route(r.steps[0].to), text: 'Commencer' }),
-        h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon parcours', onclick: function () { mem.path = null; save(); ask(1); } })
-      ]));
-    }
-    if (mem.path) result(); else ask(1);
     return root;
   }
 
@@ -556,8 +492,8 @@
   }
 
   /* ======================= S'ENTRAÎNER ======================= */
-  var TRAIN_SUBS = [['plan', 'Mon plan'], ['seances', 'Séances'], ['plans', 'Plans types'], ['semaine', 'Semaine']];
-  var sLevel = 'all', curWeek = 'starter';
+  var TRAIN_SUBS = [['plan', 'Mon plan'], ['seances', 'Séances'], ['plans', 'Plans types']];
+  var sLevel = 'all';
   var RPE = [
     { n: 1, l: 'Très très facile', talk: 'Vous pourriez chanter.', z: 'Zone 1', s: ['recovery'] },
     { n: 2, l: 'Très facile', talk: 'Vous parlez sans y penser.', z: 'Zone 1', s: ['recovery'] },
@@ -575,6 +511,7 @@
   function viewTrain(p) {
     var sub = p[1] || 'plan';
     if (sub === 'effort') sub = 'seances';
+    if (sub === 'semaine') sub = 'plan';
     if (sub === 'seances' && p[2]) return viewSession(p[2]);
     if (sub === 'plans' && p[2]) return viewPlan(p[2]);
     var root = h('div', { class: 'view wrap' });
@@ -583,7 +520,7 @@
     if (sub === 'plan') root.appendChild(viewPlanner());
     else if (sub === 'seances') root.appendChild(viewSessions());
     else if (sub === 'plans') root.appendChild(h('div', { class: 'stack' }, PLANS.map(function (pl) { return card(['entrainer', 'plans', pl.id], IC.plan, pl.title, F('Objectif : {0}', pl.goal), F('{0} semaines · {1}', pl.weeks, pl.perWeek), mem.seen['plan:' + pl.id]); })));
-    else root.appendChild(viewWeek());
+    else root.appendChild(viewPlanner());
     return root;
   }
 
@@ -708,13 +645,12 @@
       var plan = r.plan, now = Date.now(), cur = 0;
       plan.weeks.forEach(function (w, i) { if (w.startsAt <= now) cur = i; });
       box.textContent = '';
-      box.appendChild(indicativeBanner());
       var goalLbl = { '5k': '5 km', '10k': '10 km', '21k': 'semi-marathon' }[plan.goal];
       box.appendChild(h('h2', { class: 'planner__t', text: F('Votre plan {0}', T(goalLbl)) }));
       var stats = [['Durée', F('{0} semaines', plan.weeks.length)], ['Sorties', F('{0} par semaine', plan.daysPerWeek)], ['Pic hebdo', '≈ ' + Math.round(plan.peakKm) + ' km']];
       if (plan.vmaKmh) stats.push(['VMA estimée', String(plan.vmaKmh).replace('.', COMMA) + ' km/h']);
       box.appendChild(h('dl', { class: 'stats stats--auto' }, stats.map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
-      if (plan.warnings.length) box.appendChild(h('div', { class: 'warn' }, [h('strong', { text: 'À savoir' }), list(plan.warnings)]));
+      var warnBox = plan.warnings.length ? h('div', { class: 'warn' }, [h('strong', { text: 'À savoir' }), list(plan.warnings)]) : null;
 
       var strip = h('div', { class: 'wkstrip', role: 'group', 'aria-label': 'Choisir une semaine' });
       var view = h('div', { class: 'wk', 'aria-live': 'polite' });
@@ -735,9 +671,9 @@
             h('h4', { text: s.title }),
             h('p', { class: 'psess__m', text: meta }),
             s.paceRange ? h('p', { class: 'psess__p', text: F('Allure estimée : {0}', paceTxt(s.paceRange)) }) : null,
-            h('p', { text: s.detail }),
-            s.note ? h('p', { class: 'psess__n', text: s.note }) : null,
-            fiche ? h('a', { class: 'psess__l', href: route(['entrainer', 'seances', s.type]), text: 'Voir la fiche de cette séance' }) : null
+            h('details', { class: 'psess__more' }, [h('summary', { text: 'Détails' }), h('p', { text: s.detail }),
+              s.note ? h('p', { class: 'psess__n', text: s.note }) : null,
+              fiche ? h('a', { class: 'psess__l', href: route(['entrainer', 'seances', s.type]), text: 'Voir la fiche de cette séance' }) : null])
           ]));
         });
         view.appendChild(h('div', { class: 'pager' }, [
@@ -753,10 +689,10 @@
         Array.prototype.forEach.call(modes.children, function (b) { b.classList.toggle('is-on', b.dataset.m === m); b.setAttribute('aria-pressed', String(b.dataset.m === m)); });
       }
       [['week', 'Par semaine'], ['cal', 'Calendrier']].forEach(function (m) { modes.appendChild(h('button', { type: 'button', 'data-m': m[0], text: m[1], onclick: function () { setMode(m[0]); } })); });
-      box.appendChild(modes); box.appendChild(weekWrap); box.appendChild(calWrap); paint(); setMode('week');
+      box.appendChild(modes); box.appendChild(weekWrap); box.appendChild(calWrap); if (warnBox) box.appendChild(warnBox); paint(); setMode('week');
 
       var msg = h('p', { class: 'foot', role: 'status' });
-      box.appendChild(h('div', { class: 'row-actions noprint' }, [
+      var exp = h('div', { class: 'row-actions' }, [
         h('button', { type: 'button', class: 'btn btn--small', text: 'Imprimer le calendrier', onclick: function () { track('plan_printed'); try { window.print(); } catch (e) { msg.textContent = T('Impression impossible ici : ouvrez le site dans votre navigateur.'); } } }),
         h('button', { type: 'button', class: 'btn btn--small', text: 'Ajouter à mon agenda (.ics)', onclick: function () {
           track('plan_ics');
@@ -782,9 +718,12 @@
           else msg.textContent = T('Copie impossible sur cet appareil.');
           track('plan_copied');
         } }),
-        h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon plan', onclick: function () { draft = Object.assign({ daysPerWeek: 3 }, mem.planInput); step(1); } })
-      ]));
+      ]);
+      var expBox = h('details', { class: 'fold noprint' }, [h('summary', { text: 'Exporter mon plan' }), h('div', { class: 'fold__b' }, [exp])]);
+      box.appendChild(expBox);
+      box.appendChild(h('div', { class: 'row-actions noprint' }, [h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon plan', onclick: function () { draft = Object.assign({ daysPerWeek: 3 }, mem.planInput); step(1); } })]));
       box.appendChild(msg);
+      box.appendChild(indicativeBanner());
       box.appendChild(h('p', { class: 'legal', text: plan.disclaimer }));
     }
 
@@ -947,6 +886,7 @@
       out.appendChild(d);
     });
     box.appendChild(out);
+    box.appendChild(rulesBlock());
     return box;
   }
 
@@ -974,10 +914,12 @@
     root.appendChild(h('dl', { class: 'stats stats--two' }, [['Durée', F('{0} semaines', p.weeks)], ['Rythme', p.perWeek]].map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
     root.appendChild(h('p', { class: 'def', text: F('Prérequis : {0}', p.prereq) }));
     var cols = p.id === 'p5' ? ['Semaine', 'Sortie 1', 'Sortie 2', 'Sortie 3', 'À retenir'] : ['Semaine', 'Sortie 1', 'Qualité', 'Sortie 3', 'Sortie longue / course'];
-    root.appendChild(h('div', { class: 'tablewrap' }, [h('table', { class: 'plan__table' }, [
-      h('thead', {}, [h('tr', {}, cols.map(function (c) { return h('th', { text: c }); }))]),
-      h('tbody', {}, p.rows.map(function (r) { return h('tr', {}, r.map(function (c, k) { return h(k === 0 ? 'th' : 'td', { text: k === 0 ? F('Semaine {0}', c) : c, 'data-l': cols[k], scope: k === 0 ? 'row' : null }); })); }))
-    ])]));
+    root.appendChild(h('div', { class: 'gl' }, p.rows.map(function (r, ri) {
+      var d = h('details', { class: 'grp' }, [h('summary', {}, [h('span', { class: 'grp__t', text: F('Semaine {0}', r[0]) })]),
+        h('div', { class: 'grp__list pwk' }, r.slice(1).map(function (c, k) { return h('p', {}, [h('strong', { text: cols[k + 1] }), h('span', { text: c })]); }))]);
+      if (ri === 0) d.open = true;
+      return d;
+    })));
     root.appendChild(h('p', { class: 'foot', text: p.note }));
     root.appendChild(warn('Si une semaine est trop dure, répétez-la. En cas de douleur, levez le pied et consultez si elle persiste.'));
     return root;
@@ -990,19 +932,8 @@
     ['Le repos fait partie de l’entraînement.', 'C’est là que le corps progresse.'],
     ['Écoutez votre corps.', 'Une douleur qui s’aggrave n’est pas une courbature : levez le pied et, si elle persiste, consultez.']
   ];
-  function viewWeek() {
-    see('week');
-    var box = h('div', {}), keys = Object.keys(WEEKS), note = h('p', { class: 'foot' }), grid = h('ol', { class: 'week', 'aria-label': 'Semaine type' });
-    var kl = { rest: 'Repos', easy: 'Facile', quality: 'Qualité', long: 'Longue' };
-    var chips = chipGroup(keys.map(function (k) { return [k, WEEKS[k].label]; }), curWeek, 'Niveau de la semaine type');
-    function paint() {
-      var w = WEEKS[curWeek]; note.textContent = w.note; grid.textContent = '';
-      w.days.forEach(function (d) { grid.appendChild(h('li', { class: 'day day--' + d.k }, [h('span', { class: 'day__n', text: d.d }), h('span', { class: 'day__s', text: d.s }), h('span', { class: 'day__k', text: kl[d.k] })])); });
-    }
-    onChips(chips, function (v) { curWeek = v; paint(); });
-    box.appendChild(h('div', { class: 'tools' }, [chips])); box.appendChild(note); box.appendChild(grid); paint();
-    box.appendChild(h('div', { class: 'rules' }, [h('h2', { text: 'Cinq règles qui valent de l’or' }), h('ol', {}, RULES.map(function (r) { return h('li', {}, [h('div', {}, [h('strong', { text: T(r[0]) + ' ' }), T(r[1])])]); }))]));
-    return box;
+  function rulesBlock() {
+    return h('details', { class: 'fold' }, [h('summary', { text: 'Cinq règles qui valent de l’or' }), h('div', { class: 'fold__b rules' }, [h('ol', {}, RULES.map(function (r) { return h('li', {}, [h('div', {}, [h('strong', { text: T(r[0]) + ' ' }), T(r[1])])]); }))])]);
   }
 
   /* ======================= SE PRÉPARER ======================= */
@@ -1038,7 +969,9 @@
         root.appendChild(rail(bl.h, bl.items.map(function (it, n) { var k = it.search(/\s?:\s/), t = it.slice(0, k < 0 ? it.length : k), d = k < 0 ? '' : it.slice(k).replace(/^\s?:\s/, ''), m = t.match(/^(.*?)\s*\((.*)\)$/); if (m) { t = m[1]; d = m[2].charAt(0).toUpperCase() + m[2].slice(1) + '. ' + d; } return { img: 'body-injury-card-' + n, t: t, d: d }; })));
         return;
       }
-      root.appendChild(section(bl.h, [photo('body-' + b.id + '-' + bi, bl.h, 'ph--block'), list(bl.items)]));
+      var fd = h('details', { class: 'fold' }, [h('summary', { text: bl.h }), h('div', { class: 'fold__b' }, [photo('body-' + b.id + '-' + bi, bl.h, 'ph--block'), list(bl.items)])]);
+      if (bi === 0 || (b.id === 'injury' && bi === 1)) fd.open = true;
+      root.appendChild(fd);
     });
     ((window.NOMA_MEDIA || {})[b.id] || []).forEach(function (g) {
       root.appendChild(rail(LANG === 'en' ? g.en : g.h, g.cards.map(function (c) { return { img: c.id, t: LANG === 'en' ? c.en[0] : c.t, d: LANG === 'en' ? c.en[1] : c.d }; })));
@@ -1184,7 +1117,7 @@
     root.appendChild(h('a', { class: 'btn btn--primary', href: '#', text: 'Retour à l’accueil' }));
     return root;
   }
-  var VIEWS = { '': viewHome, parcours: viewPath, comprendre: viewLearn, entrainer: viewTrain, preparer: viewPrep, quiz: viewQuiz, mentions: viewLegal };
+  var VIEWS = { '': viewHome, parcours: function () { setTimeout(function () { location.replace(route(['entrainer', 'plan'])); }, 0); return h('div', { class: 'view' }); }, comprendre: viewLearn, entrainer: viewTrain, preparer: viewPrep, quiz: viewQuiz, mentions: viewLegal };
   var first = true;
 
   function render() {

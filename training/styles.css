@@ -537,3 +537,23 @@ button.pager__a--next { text-align: right; }
 .credits > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
 .credits__l { font-size: 12px; line-height: 18px; color: var(--text-2); padding-left: 18px; }
 .credits__l a { color: inherit; }
+
+/* Plans types et Corps repliables */
+.pwk { padding: 6px 18px 14px; display: grid; gap: 8px; }
+.pwk p { margin: 0; display: grid; gap: 2px; }
+.pwk strong { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--sea); }
+.fold { margin-top: 14px; border-top: 1px solid var(--border); }
+.fold > summary { cursor: pointer; list-style: none; padding: 14px 0; font: 700 13px/18px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--sea); display: flex; justify-content: space-between; gap: 12px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: '▾'; color: var(--text-2); }
+.fold[open] > summary::after { content: '▴'; }
+.fold__b { padding-bottom: 8px; }
+@media print { .fold > .fold__b, .grp > .grp__list { display: block !important; } }
+
+.stats--auto { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+.stats--auto > div { padding: 10px 12px; }
+.stats--auto dd { font-size: 17px; line-height: 22px; }
+.psess__more > summary { cursor: pointer; color: var(--sea); font-weight: 600; font-size: 14px; padding: 6px 0; list-style: none; }
+.psess__more > summary::after { content: ' ▾'; }
+.psess__more[open] > summary::after { content: ' ▴'; }
+@media print { .psess__more > * { display: block !important; } }
