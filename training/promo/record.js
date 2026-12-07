@@ -27,6 +27,7 @@ const OVERLAY = `(() => {
   #__card.on{opacity:1}
   #__card .k{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#B9F34A}
   #__card .k:before{content:'';display:inline-block;width:26px;height:3px;border-radius:2px;background:#FF704F;margin-right:10px;vertical-align:middle}
+  #__card h2:empty{display:none}
   #__card h2{margin:0;color:#F5F1E8;font:700 36px/1.12 'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-.01em}
   #__card p{margin:0;font:400 18px/1.45 Inter,system-ui,sans-serif;color:rgba(245,241,232,.78)}
   #__logo{position:fixed;inset:0;z-index:100000;background:#F5F1E8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .45s}
@@ -82,7 +83,7 @@ let OUTRO_TXT = null;
 function scenarios(L) {
   const t = (fr, en) => (L === 'en' ? en : fr);
   const BRAND = 'WikiRun · NOMA Training';
-  OUTRO_TXT = [BRAND, t('Le guide à voir sans être surmené.', 'The guide you can read without burning out.'), t('Contenu éducatif et plan indicatif : ne remplacent pas un avis médical.', 'Educational content and indicative plan: they do not replace medical advice.'), t('Move with intent', 'Move with intent')];
+  OUTRO_TXT = [BRAND, '', t('Contenu éducatif et plan indicatif : ne remplacent pas un avis médical.', 'Educational content and indicative plan: they do not replace medical advice.'), t('Move with intent', 'Move with intent')];
   const tab = (page, k) => page.locator('#nav-bottom a[data-k="' + k + '"]');
   const btn = (page, name) => page.getByRole('button', { name, exact: true });
   const date = new Date(Date.now() + 63 * 86400000).toISOString().slice(0, 10);
