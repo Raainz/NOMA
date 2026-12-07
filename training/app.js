@@ -218,7 +218,6 @@
     add('Outil', 'Générer mon plan d’entraînement', 'Six questions, un plan semaine par semaine.', 'plan programme calendrier entrainement 5 km 10 km semi marathon objectif', ['entrainer', 'plan']);
     add('Outil', 'Quelle chaussure pour moi ?', 'Quatre questions, un type de chaussure.', 'chaussures baskets running shoes', ['preparer', 'equipement', 'chaussures']);
     add('Outil', 'Que mettre selon la météo ?', 'Réglez la température, on compose votre tenue.', 'meteo temps froid chaud pluie tenue vetements', ['preparer', 'equipement', 'meteo']);
-    add('Outil', 'Régler mon effort', 'Le bon effort pour chaque sortie.', 'effort rpe intensite essoufflement', ['entrainer', 'effort']);
     SEARCH_IDX = I; return I;
   }
   function searchFor(q) {
@@ -308,8 +307,8 @@
     if (p.goal === '5k' || p.goal === 'start' || p.goal === '10k') plan = p.level === 'new' ? 'p5' : 'p10';
     if (p.goal === '21k') plan = p.level === 'adv' ? 'p21' : p.level === 'reg' ? 'p10' : 'p5';
     var steps = [];
-    if (p.level === 'new') steps.push({ t: 'Allure et effort perçu : les deux bases', to: ['comprendre', 'glossaire', 'rpe'], seen: 'term:rpe' }, { t: 'Le bon effort pour votre footing', to: ['entrainer', 'effort'], seen: 'effort' });
-    else steps.push({ t: 'Doser l’effort avec le curseur', to: ['entrainer', 'effort'], seen: 'effort' }, { t: 'Les séances qui vous font progresser', to: ['entrainer', 'seances'] });
+    if (p.level === 'new') steps.push({ t: 'Allure et effort perçu : les deux bases', to: ['comprendre', 'glossaire', 'rpe'], seen: 'term:rpe' }, { t: 'Le footing, votre séance de base', to: ['entrainer', 'seances', 'easy'], seen: 'session:easy' });
+    else steps.push({ t: 'Les séances qui vous font progresser', to: ['entrainer', 'seances'] });
     if (plan) steps.push({ t: 'Générer mon plan personnalisé', to: ['entrainer', 'plan'], seen: 'planner' }, { t: F('Plan type : {0}', byId(PLANS, plan).label), to: ['entrainer', 'plans', plan], seen: 'plan:' + plan });
     if (p.goal === 'learn') steps.push({ t: 'VMA : le moteur du coureur', to: ['comprendre', 'glossaire', 'vma'], seen: 'term:vma' }, { t: 'Calculer sa VMA et ses allures', to: ['comprendre', 'outils', 'vma'], seen: 'tool:vma' });
     steps.push({ t: 'Échauffement de 5 minutes', to: ['preparer', 'corps', 'warmup'], seen: 'body:warmup' }, { t: 'Choisir ses chaussures', to: ['preparer', 'equipement', 'chaussures'], seen: 'shoe' });
@@ -533,7 +532,7 @@
   }
 
   /* ======================= S'ENTRAÎNER ======================= */
-  var TRAIN_SUBS = [['plan', 'Mon plan'], ['effort', 'Effort'], ['seances', 'Séances'], ['plans', 'Plans types'], ['semaine', 'Semaine']];
+  var TRAIN_SUBS = [['plan', 'Mon plan'], ['seances', 'Séances'], ['plans', 'Plans types'], ['semaine', 'Semaine']];
   var sLevel = 'all', curWeek = 'starter';
   var RPE = [
     { n: 1, l: 'Très très facile', talk: 'Vous pourriez chanter.', z: 'Zone 1', s: ['recovery'] },
@@ -551,13 +550,13 @@
 
   function viewTrain(p) {
     var sub = p[1] || 'plan';
+    if (sub === 'effort') sub = 'seances';
     if (sub === 'seances' && p[2]) return viewSession(p[2]);
     if (sub === 'plans' && p[2]) return viewPlan(p[2]);
     var root = h('div', { class: 'view wrap' });
     root.appendChild(head('S’entraîner', 'Générez votre plan, trouvez l’effort juste, choisissez une séance.'));
     root.appendChild(subnav(TRAIN_SUBS, sub, ['entrainer']));
     if (sub === 'plan') root.appendChild(viewPlanner());
-    else if (sub === 'effort') root.appendChild(viewEffort());
     else if (sub === 'seances') root.appendChild(viewSessions());
     else if (sub === 'plans') root.appendChild(h('div', { class: 'stack' }, PLANS.map(function (pl) { return card(['entrainer', 'plans', pl.id], IC.plan, pl.title, F('Objectif : {0}', pl.goal), F('{0} semaines · {1}', pl.weeks, pl.perWeek), mem.seen['plan:' + pl.id]); })));
     else root.appendChild(viewWeek());
@@ -723,7 +722,7 @@
         ]));
       }
       var weekWrap = h('div', { class: 'noprint' }, [strip, view]);
-      var calWrap = h('div', { class: 'calwrap', hidden: true }, [planCalendar(plan)]);
+      var calWrap = h('div', { class: 'calwrap', hidden: true }, [planAgenda(plan), planCalendar(plan)]);
       var modes = h('div', { class: 'modes noprint', role: 'group', 'aria-label': 'Affichage du plan' });
       function setMode(m) {
         weekWrap.hidden = m === 'cal'; calWrap.hidden = m !== 'cal';
@@ -770,6 +769,46 @@
   }
 
   var DAYS = LANG === 'en' && EN.days ? EN.days : ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  var AG_GROUP = { easy: 'soft', recovery: 'soft', long: 'soft', progressive: 'soft', strides: 'soft', fartlek: 'mid', tempo: 'mid', 'race-pace': 'mid', short: 'hard', 'long-intervals': 'hard', hills: 'hard', test: 'hard', race: 'race' };
+  function planAgenda(plan) {
+    var root = h('div', { class: 'ag' });
+    root.appendChild(h('p', { class: 'ag__hint', text: 'Touchez une séance pour voir le détail.' }));
+    plan.weeks.forEach(function (w) {
+      var st = new Date(w.startsAt), dow = (st.getDay() + 6) % 7, mon = new Date(st.getFullYear(), st.getMonth(), st.getDate() - dow);
+      var detail = h('div', { class: 'ag__detail', hidden: true, 'aria-live': 'polite' });
+      var grid = h('div', { class: 'ag__grid' }), btns = [];
+      for (var i = 0; i < 7; i++) {
+        (function (i) {
+          var day = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+          var s = w.sessions.filter(function (x) { return (new Date(x.date).getDay() + 6) % 7 === i; })[0];
+          var lab = [h('span', { class: 'ag__dn', text: DAYS[i].charAt(0) }), h('span', { class: 'ag__dd', text: String(day.getDate()) })];
+          if (!s) { grid.appendChild(h('div', { class: 'ag__c' + (day < new Date(st.getFullYear(), st.getMonth(), st.getDate()) ? ' is-off' : '') }, lab)); return; }
+          var b = h('button', { type: 'button', class: 'ag__c ag__c--s ag__g-' + (AG_GROUP[s.type] || 'soft'), 'aria-expanded': 'false', 'aria-label': s.title + ', ' + dayFmt(s.date) },
+            lab.concat([h('span', { class: 'ag__m', text: s.minutes != null ? s.minutes + '’' : '●' }), h('span', { class: 'ag__k', text: s.title.split(/[ /(]/)[0] })]));
+          b.addEventListener('click', function () {
+            var open = b.getAttribute('aria-expanded') === 'true';
+            btns.forEach(function (x) { x.setAttribute('aria-expanded', 'false'); x.classList.remove('is-on'); });
+            detail.textContent = '';
+            if (open) { detail.hidden = true; return; }
+            b.setAttribute('aria-expanded', 'true'); b.classList.add('is-on'); detail.hidden = false;
+            var meta = [s.minutes != null ? s.minutes + ' min' : null, s.km != null ? '≈ ' + String(s.km).replace('.', COMMA) + ' km' : null].filter(Boolean).join(' · ');
+            detail.appendChild(h('strong', { text: s.title }));
+            detail.appendChild(h('span', { class: 'ag__dm', text: dayFmt(s.date) + (meta ? ' · ' + meta : '') }));
+            if (s.paceRange) detail.appendChild(h('span', { class: 'ag__dm', text: F('Allure estimée : {0}', paceTxt(s.paceRange)) }));
+            if (s.detail) detail.appendChild(h('span', { text: s.detail }));
+            if (byId(SESSIONS, s.type)) detail.appendChild(h('a', { class: 'psess__l', href: route(['entrainer', 'seances', s.type]), text: 'Voir la fiche de cette séance' }));
+          });
+          btns.push(b); grid.appendChild(b);
+        })(i);
+      }
+      root.appendChild(h('section', { class: 'ag__w ag__w--' + w.kind }, [
+        h('header', { class: 'ag__h' }, [h('strong', { text: F('S{0}', w.index + 1) }), h('span', { text: mon.toLocaleDateString(LOC, { day: 'numeric', month: 'short' }) }), h('em', { text: KIND[w.kind] })]),
+        grid, detail
+      ]));
+    });
+    root.appendChild(h('div', { class: 'ag__leg' }, [['soft', 'Facile'], ['mid', 'Soutenu'], ['hard', 'Intense'], ['race', 'Course']].map(function (g) { return h('span', {}, [h('i', { class: 'ag__g-' + g[0] }), T(g[1])]); })));
+    return root;
+  }
   function planCalendar(plan) {
     var head = h('tr', {}, [h('th', { scope: 'col', text: 'Semaine' })].concat(DAYS.map(function (d) { return h('th', { scope: 'col', text: d }); })));
     var rows = plan.weeks.map(function (w) {
@@ -895,7 +934,7 @@
     root.appendChild(section('Effet recherché', [h('p', { text: s.effect })]));
     root.appendChild(section('Place dans la semaine', [h('p', { text: s.share })]));
     root.appendChild(h('p', { class: 'warn' }, [h('strong', { text: 'Erreur fréquente : ' }), s.mistake]));
-    root.appendChild(h('div', { class: 'row-actions' }, [h('a', { class: 'btn btn--small', href: route(['entrainer', 'effort']), text: 'Régler mon effort' }), h('a', { class: 'btn btn--small', href: route(['comprendre', 'outils', 'vma']), text: 'Calculer mes allures' })]));
+    root.appendChild(h('div', { class: 'row-actions' }, [h('a', { class: 'btn btn--small', href: route(['comprendre', 'outils', 'vma']), text: 'Calculer mes allures' })]));
     var pv = SESSIONS[i - 1], nx = SESSIONS[i + 1];
     root.appendChild(pager(pv && [['entrainer', 'seances', pv.id], pv.title], nx && [['entrainer', 'seances', nx.id], nx.title]));
     return root;

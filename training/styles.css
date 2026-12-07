@@ -478,3 +478,33 @@ button.pager__a--next { text-align: right; }
 
 .btn--ghost.btn--small { border-color: rgba(245,241,232,.55); color: var(--sand); }
 .btn--ghost.btn--small:hover { background: var(--sand); color: var(--carbon); }
+
+/* Calendrier : vue agenda (écran) ; tableau réservé à l'impression */
+.calwrap .cal { display: none; }
+.ag { margin-top: 14px; display: grid; gap: 12px; }
+.ag__hint { margin: 0; font-size: 14px; color: var(--text-2); }
+.ag__w { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px 12px 12px; }
+.ag__h { display: flex; align-items: baseline; gap: 8px; padding: 0 4px 10px; flex-wrap: wrap; }
+.ag__h span { color: var(--text-2); font-size: 14px; }
+.ag__h em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--sea); font-weight: 600; }
+.ag__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.ag__c { display: grid; align-content: start; justify-items: center; gap: 2px; min-height: 76px; padding: 6px 2px; border-radius: 12px; border: 1px solid var(--border); background: transparent; font: inherit; color: var(--carbon); text-align: center; }
+.ag__c.is-off { opacity: .4; }
+.ag__dn { font-size: 11px; color: var(--text-2); font-weight: 600; }
+.ag__dd { font-size: 12px; color: var(--text-2); }
+.ag__c--s { cursor: pointer; border-color: transparent; }
+.ag__c--s .ag__dn, .ag__c--s .ag__dd { color: inherit; opacity: .75; }
+.ag__m { font: 700 17px/22px var(--f-head); }
+.ag__k { font-size: 10px; line-height: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ag__g-soft { background: rgba(76, 143, 137, .22); }
+.ag__g-mid { background: rgba(217, 154, 66, .38); }
+.ag__g-hard { background: rgba(255, 112, 79, .45); }
+.ag__g-race { background: var(--carbon); color: var(--sand); }
+.ag__c--s.is-on { outline: 2px solid var(--carbon); outline-offset: 1px; }
+.ag__detail { display: grid; gap: 4px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(20, 25, 22, .05); font-size: 14px; line-height: 20px; }
+.ag__detail[hidden] { display: none; }
+.ag__dm { color: var(--text-2); }
+.ag__leg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-2); }
+.ag__leg span { display: inline-flex; align-items: center; gap: 6px; }
+.ag__leg i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+@media print { .ag { display: none !important; } .calwrap .cal { display: block !important; } }

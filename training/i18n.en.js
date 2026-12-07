@@ -183,6 +183,8 @@ window.NOMA_UI_EN = {
   'Faire mon plan': 'Make my plan', 'Comprendre un mot': 'Understand a word', 'Choisir mes chaussures': 'Choose my shoes', 'Tout explorer': 'Explore everything',
   'Reprendre mon parcours guidé': 'Resume my guided path', 'Créer mon parcours guidé': 'Create my guided path',
   'Les essentiels': 'The essentials', 'Tapez un mot, ou choisissez un thème.': 'Type a word, or pick a theme.',
+  'Touchez une séance pour voir le détail.': 'Tap a session to see the details.', 'Facile': 'Easy', 'Soutenu': 'Steady', 'Intense': 'Hard', 'Course': 'Race',
+  'Le footing, votre séance de base': 'The easy run, your base session',
   'Mentions légales': 'Legal notice',
   'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
   '© WikiRun by NOMA': '© WikiRun by NOMA'
