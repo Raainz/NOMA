@@ -659,6 +659,25 @@
 
       var msg = h('p', { class: 'foot', role: 'status' });
       box.appendChild(h('div', { class: 'row-actions noprint' }, [
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Imprimer le calendrier', onclick: function () { track('plan_printed'); try { window.print(); } catch (e) { msg.textContent = T('Impression impossible ici : ouvrez le site dans votre navigateur.'); } } }),
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Ajouter à mon agenda (.ics)', onclick: function () {
+          track('plan_ics');
+          try {
+            var url = URL.createObjectURL(new Blob([planIcs(plan)], { type: 'text/calendar' }));
+            var a = h('a', { href: url, download: 'plan-noma-training.ics' }); document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+            msg.textContent = T('Fichier calendrier créé.');
+          } catch (e) { msg.textContent = T('Téléchargement impossible ici : ouvrez le site dans votre navigateur.'); }
+        } }),
+        h('button', { type: 'button', class: 'btn btn--small', text: 'Télécharger le plan (.txt)', onclick: function () {
+          track('plan_txt');
+          try {
+            var url = URL.createObjectURL(new Blob([planText(plan)], { type: 'text/plain;charset=utf-8' }));
+            var a = h('a', { href: url, download: 'plan-noma-training.txt' }); document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+            msg.textContent = T('Fichier créé.');
+          } catch (e) { msg.textContent = T('Téléchargement impossible ici : ouvrez le site dans votre navigateur.'); }
+        } }),
         h('button', { type: 'button', class: 'btn btn--small', text: 'Copier le plan en texte', onclick: function () {
           var txt = planText(plan);
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { msg.textContent = T('Plan copié.'); }, function () { msg.textContent = T('Copie impossible sur cet appareil.'); });
@@ -668,7 +687,6 @@
         h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon plan', onclick: function () { draft = Object.assign({ daysPerWeek: 3 }, mem.planInput); step(1); } })
       ]));
       box.appendChild(msg);
-      box.appendChild(mailForm());
       box.appendChild(h('p', { class: 'legal', text: plan.disclaimer }));
     }
 
@@ -697,41 +715,20 @@
       h('p', { class: 'cal__d', text: plan.disclaimer })
     ]);
   }
-  /* ---- Envoi du plan par e-mail ---- */
-  function mailForm() {
-    var email = h('input', { type: 'email', name: 'email', id: 'ml-email', autocomplete: 'email', inputmode: 'email', placeholder: 'prenom@exemple.fr', required: true });
-    var consent = h('input', { type: 'checkbox', id: 'ml-consent' }), wait = h('input', { type: 'checkbox', id: 'ml-wait' });
-    var trap = h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', class: 'hp' });
-    var status = h('p', { class: 'foot', role: 'status' }), err = h('p', { class: 'err', role: 'alert' });
-    var send = h('button', { type: 'submit', class: 'btn btn--primary', text: 'Envoyer mon plan' });
-    var form = h('form', { class: 'mail noprint', novalidate: true }, [
-      h('h3', { text: 'Recevoir mon plan par e-mail' }),
-      h('p', { class: 'foot', text: 'Le plan complet, semaine par semaine, dans votre boîte de réception. Votre adresse ne sert qu’à cet envoi.' }),
-      h('label', { class: 'fld' }, ['Votre adresse e-mail', email]),
-      trap,
-      h('label', { class: 'chk chk--block' }, [consent, h('span', {}, [T('J’accepte que mon adresse soit utilisée pour m’envoyer ce plan. '), h('a', { href: route(['mentions']), text: 'Mentions légales' })])]),
-      h('label', { class: 'chk chk--block' }, [wait, 'Prévenez-moi du lancement de NOMA (facultatif)']),
-      err, h('div', { class: 'row-actions' }, [send]), status
-    ]);
-    form.addEventListener('submit', function (e) {
-      e.preventDefault(); err.textContent = ''; status.textContent = '';
-      var v = email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { setErr(err, 'Entrez une adresse e-mail valide.', [email]); return; }
-      if (!consent.checked) { setErr(err, 'Cochez la case pour autoriser l’envoi.', [email]); return; }
-      setErr(err, '', [email]); send.disabled = true; status.textContent = T('Envoi en cours…');
-      fetch('/api/send-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, consent: true, waitlist: wait.checked, website: trap.value, lang: LANG, tz: new Date().getTimezoneOffset(), input: mem.planInput }) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
-        .then(function (o) {
-          send.disabled = false;
-          if (o.s === 200) { status.textContent = F('Plan envoyé à {0}. Pensez à vérifier vos courriers indésirables.', v); track('plan_emailed', wait.checked ? 'waitlist' : 'plan'); }
-          else if (o.s === 503) status.textContent = T('L’envoi par e-mail n’est pas encore activé sur ce site.');
-          else if (o.s === 429) status.textContent = T('Trop de demandes : réessayez dans quelques minutes.');
-          else if (o.s === 400) setErr(err, 'Adresse e-mail non valide.', [email]);
-          else status.textContent = T('Envoi impossible pour le moment. Réessayez plus tard.');
-        })
-        .catch(function () { send.disabled = false; status.textContent = T('Envoi impossible pour le moment. Réessayez plus tard.'); });
+  function planIcs(plan) {
+    function d2(n) { return pad(n); }
+    function ymd(t) { var d = new Date(t); return d.getFullYear() + d2(d.getMonth() + 1) + d2(d.getDate()); }
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NOMA Training//Plan indicatif//FR', 'CALSCALE:GREGORIAN'];
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    plan.weeks.forEach(function (w) {
+      w.sessions.forEach(function (s, i) {
+        var mins = s.minutes || 45;
+        var desc = [s.detail, s.paceRange ? paceTxt(s.paceRange) : null, F('Effort {0}/10', s.rpe), T('Plan indicatif : ne remplace ni avis médical ni coach.')].filter(Boolean).join(' \\n ');
+        L.push('BEGIN:VEVENT', 'UID:noma-' + ymd(s.date) + '-' + w.index + '-' + i + '@noma-training', 'DTSTAMP:' + stamp, 'DTSTART:' + ymd(s.date) + 'T180000', 'DURATION:PT' + mins + 'M', 'SUMMARY:' + String(s.title).replace(/[,;]/g, ' '), 'DESCRIPTION:' + desc.replace(/[,;]/g, ' '), 'END:VEVENT');
+      });
     });
-    return form;
+    L.push('END:VCALENDAR');
+    return L.join('\r\n');
   }
 
   /* ======================= MENTIONS LÉGALES ======================= */
@@ -740,14 +737,14 @@
       ['Éditeur du site', ['WikiRun by NOMA — projet NOMA (pré-lancement).', 'Éditeur : [À COMPLÉTER : nom ou raison sociale, forme juridique, adresse, numéro SIRET ou RCS].', 'Directeur de la publication : [À COMPLÉTER].', 'Contact : [À COMPLÉTER : adresse e-mail].']],
       ['Hébergement', ['Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.']],
       ['Nature des contenus', ['Les contenus de ce site sont éducatifs. Ils ne constituent ni un avis médical, ni un diagnostic, ni un programme validé par un coach. Les plans générés sont indicatifs et calculés à partir de vos réponses. En cas de douleur, de doute sur votre santé ou après une longue pause, consultez un médecin.', 'Les valeurs de zones, d’allures et de temps sont des estimations.']],
-      ['Données personnelles', ['Sans envoi par e-mail, ce site ne collecte aucune donnée vous concernant : pas de compte, pas de cookie publicitaire, pas de suivi.', 'Votre navigateur mémorise localement (localStorage) votre langue, votre parcours et votre dernier plan, pour que vous les retrouviez. Ces informations restent sur votre appareil et peuvent être effacées depuis les réglages de votre navigateur.', 'Si vous demandez l’envoi de votre plan par e-mail : votre adresse et vos réponses de plan sont utilisées uniquement pour vous envoyer ce message. Elles sont transmises au prestataire d’envoi d’e-mails (Resend, Inc., États-Unis) et ne sont pas conservées par ce site. Base légale : votre consentement (case à cocher).', 'Si vous cochez « Prévenez-moi du lancement de NOMA », votre adresse est transmise à l’éditeur, qui la conserve jusqu’au lancement ou jusqu’à votre demande de suppression, pour vous informer de la sortie de l’application.', 'Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition et de limitation. Pour l’exercer, écrivez à l’adresse de contact ci-dessus. Vous pouvez aussi saisir la CNIL (cnil.fr).']],
+      ['Données personnelles', ['Ce site ne collecte aucune donnée vous concernant : pas de compte, pas de cookie publicitaire, pas de suivi.', 'Votre navigateur mémorise localement (localStorage) votre langue, votre parcours et votre dernier plan, pour que vous les retrouviez. Ces informations restent sur votre appareil et peuvent être effacées depuis les réglages de votre navigateur.', 'Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition et de limitation. Pour l’exercer, écrivez à l’adresse de contact ci-dessus. Vous pouvez aussi saisir la CNIL (cnil.fr).']],
       ['Propriété intellectuelle', ['Les textes, visuels et le nom NOMA / WikiRun sont la propriété de leur éditeur. Toute reproduction sans autorisation est interdite.']]
     ] },
     en: { title: 'Legal notice', lead: 'Legal information and how your data is handled.', sections: [
       ['Publisher', ['WikiRun by NOMA — NOMA project (pre-launch).', 'Publisher: [TO BE COMPLETED: name or company name, legal form, address, registration number].', 'Publication director: [TO BE COMPLETED].', 'Contact: [TO BE COMPLETED: email address].']],
       ['Hosting', ['Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States — vercel.com.']],
       ['Nature of the content', ['The content of this site is educational. It is neither medical advice, nor a diagnosis, nor a programme validated by a coach. Generated plans are indicative and calculated from your answers. If you feel pain, have any doubt about your health or after a long break, see a doctor.', 'Zone, pace and time values are estimates.']],
-      ['Personal data', ['Unless you request an email, this site collects no data about you: no account, no advertising cookie, no tracking.', 'Your browser stores locally (localStorage) your language, your path and your latest plan, so you can find them again. This stays on your device and can be erased from your browser settings.', 'If you ask for your plan by email: your address and your plan answers are used only to send you that message. They are passed to the email-sending provider (Resend, Inc., United States) and are not kept by this site. Legal basis: your consent (checkbox).', 'If you tick “Notify me when NOMA launches”, your address is passed to the publisher, who keeps it until launch or until you ask for deletion, to tell you when the app is out.', 'You have the right of access, rectification, erasure, objection and restriction. To exercise it, write to the contact address above. You may also complain to your data protection authority (in France, the CNIL: cnil.fr).']],
+      ['Personal data', ['This site collects no data about you: no account, no advertising cookie, no tracking.', 'Your browser stores locally (localStorage) your language, your path and your latest plan, so you can find them again. This stays on your device and can be erased from your browser settings.', 'You have the right of access, rectification, erasure, objection and restriction. To exercise it, write to the contact address above. You may also complain to your data protection authority (in France, the CNIL: cnil.fr).']],
       ['Intellectual property', ['The texts, visuals and the NOMA / WikiRun name belong to their publisher. Any reproduction without permission is forbidden.']]
     ] }
   };

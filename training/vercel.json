@@ -29,10 +29,5 @@
         }
       ]
     }
-  ],
-  "functions": {
-    "api/send-plan.js": {
-      "maxDuration": 10
-    }
-  }
+  ]
 }
