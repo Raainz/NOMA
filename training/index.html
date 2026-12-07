@@ -24,9 +24,11 @@
       <nav class="nav" aria-label="Sections">
         <a href="#glossaire">Glossaire</a>
         <a href="#seances">Séances</a>
+        <a href="#plans">Plans</a>
         <a href="#outils">Outils</a>
-        <a href="#semaine">Ma semaine</a>
-        <a href="#idees">Idées</a>
+        <a href="#corps">Corps</a>
+        <a href="#equipement">Équipement</a>
+        <a href="#quiz">Quiz</a>
       </nav>
     </div>
   </header>
@@ -55,7 +57,8 @@
         <ul class="hero__stats" aria-label="Contenu du site">
           <li><strong id="stat-terms">0</strong><span>termes expliqués</span></li>
           <li><strong id="stat-sessions">0</strong><span>types de séances</span></li>
-          <li><strong>4</strong><span>calculateurs</span></li>
+          <li><strong id="stat-plans">0</strong><span>plans d’entraînement</span></li>
+          <li><strong id="stat-quiz">0</strong><span>questions de quiz</span></li>
         </ul>
       </div>
     </section>
@@ -70,9 +73,9 @@
           <p>Chaque fiche dit ce que c’est, pourquoi c’est important, comment le mesurer, et ce qu’il faut savoir pour ne pas se tromper.</p>
         </div>
         <div class="card">
-          <span class="ico ico--coral" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
-          <h3>Mesuré ou pas encore</h3>
-          <p>Le badge <span class="badge badge--noma">Dans NOMA</span> signale ce que l’application mesure déjà. <span class="badge badge--soon">Pas encore</span> indique une piste pour la suite. Rien n’est inventé.</p>
+          <span class="ico ico--coral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18 9 9l4 6 3-4 4 7z"/></svg></span>
+          <h3>Du concret, pas du jargon</h3>
+          <p>Des plans, des séances, des outils et un guide d’équipement : tout ce qu’il faut pour courir avec intention, à votre niveau.</p>
         </div>
         <div class="card">
           <span class="ico ico--sky" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span>
@@ -80,6 +83,14 @@
           <p>Ces contenus sont éducatifs. Ils ne remplacent pas l’avis d’un médecin ou d’un coach, surtout en cas de douleur, de reprise après une pause ou de problème de santé.</p>
         </div>
       </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="wrap paths" id="parcours" aria-labelledby="pa-title">
+      <p class="eyebrow">Par où commencer ?</p>
+      <h2 id="pa-title">Trois parcours d’apprentissage</h2>
+      <p class="lead">Chaque parcours enchaîne quelques lectures courtes, dans le bon ordre. Cliquez sur une étape pour y aller directement.</p>
+      <div class="paths__grid" id="path-list"></div>
     </section>
 
     <!-- GLOSSAIRE -->
@@ -96,10 +107,6 @@
             <input id="gl-search" type="search" placeholder="Rechercher : allure, VMA, seuil…" autocomplete="off">
           </label>
           <div class="chips" id="gl-cats" role="group" aria-label="Filtrer par thème"></div>
-          <label class="check">
-            <input id="gl-noma" type="checkbox">
-            <span>Seulement ce que NOMA mesure déjà</span>
-          </label>
         </div>
         <p class="count" id="gl-count" aria-live="polite"></p>
         <div class="terms" id="gl-list"></div>
@@ -138,10 +145,42 @@
       </div>
     </section>
 
+    <!-- SEMAINE -->
+    <section class="section section--sand" id="semaine" aria-labelledby="we-title">
+      <div class="wrap">
+        <p class="eyebrow">Chapitre 3</p>
+        <h2 id="we-title">Assembler sa semaine</h2>
+        <p class="lead">Voilà comment les séances s’agencent dans une semaine. Trois exemples, à adapter à votre vie, à votre niveau et à votre forme du moment.</p>
+        <div class="chips" id="we-tabs" role="tablist" aria-label="Niveau de la semaine type"></div>
+        <p class="week__note" id="we-note"></p>
+        <ol class="week" id="we-grid" aria-label="Semaine type"></ol>
+        <div class="rules">
+          <h3>Cinq règles qui valent de l’or</h3>
+          <ol>
+            <li><strong>La majorité des sorties est facile.</strong> Environ 80 % de votre volume doit se faire à une allure où l’on peut parler.</li>
+            <li><strong>Une ou deux séances exigeantes par semaine.</strong> Pas plus, séparées par au moins un jour facile.</li>
+            <li><strong>Augmentez doucement.</strong> Repère courant : pas plus de 10 % de volume d’une semaine à l’autre, et une semaine plus légère toutes les 3 à 4 semaines.</li>
+            <li><strong>Le repos fait partie de l’entraînement.</strong> C’est là que le corps progresse.</li>
+            <li><strong>Écoutez votre corps.</strong> Une douleur qui s’aggrave n’est pas une courbature : levez le pied et, si elle persiste, consultez.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- PLANS -->
+    <section class="section" id="plans" aria-labelledby="pl-title">
+      <div class="wrap">
+        <p class="eyebrow">Chapitre 4</p>
+        <h2 id="pl-title">Plans d’entraînement</h2>
+        <p class="lead">Trois plans progressifs, avec des semaines de décharge intégrées. Ils sont un cadre : si une semaine est difficile, répétez-la, vous ne perdez rien.</p>
+        <div class="chips" id="plan-tabs" role="tablist" aria-label="Choisir un plan"></div>
+        <div id="plan-view"></div>
+      </div>
+    </section>
+
     <!-- OUTILS -->
     <section class="section" id="outils" aria-labelledby="ou-title">
       <div class="wrap">
-        <p class="eyebrow">Chapitre 3</p>
+        <p class="eyebrow">Chapitre 5</p>
         <h2 id="ou-title">Les outils pour mesurer</h2>
         <p class="lead">Quatre calculateurs pour passer de la théorie à vos propres chiffres. Tout se calcule dans votre navigateur : rien n’est envoyé ni enregistré.</p>
 
@@ -231,35 +270,50 @@
       </div>
     </section>
 
-    <!-- SEMAINE -->
-    <section class="section section--sand" id="semaine" aria-labelledby="we-title">
+
+    <!-- CORPS -->
+    <section class="section section--sand" id="corps" aria-labelledby="co-title">
       <div class="wrap">
-        <p class="eyebrow">Chapitre 4</p>
-        <h2 id="we-title">Assembler sa semaine</h2>
-        <p class="lead">Voilà comment les séances s’agencent dans une semaine. Trois exemples, à adapter à votre vie, à votre niveau et à votre forme du moment.</p>
-        <div class="chips" id="we-tabs" role="tablist" aria-label="Niveau de la semaine type"></div>
-        <p class="week__note" id="we-note"></p>
-        <ol class="week" id="we-grid" aria-label="Semaine type"></ol>
-        <div class="rules">
-          <h3>Cinq règles qui valent de l’or</h3>
-          <ol>
-            <li><strong>La majorité des sorties est facile.</strong> Environ 80 % de votre volume doit se faire à une allure où l’on peut parler.</li>
-            <li><strong>Une ou deux séances exigeantes par semaine.</strong> Pas plus, séparées par au moins un jour facile.</li>
-            <li><strong>Augmentez doucement.</strong> Repère courant : pas plus de 10 % de volume d’une semaine à l’autre, et une semaine plus légère toutes les 3 à 4 semaines.</li>
-            <li><strong>Le repos fait partie de l’entraînement.</strong> C’est là que le corps progresse.</li>
-            <li><strong>Écoutez votre corps.</strong> Une douleur qui s’aggrave n’est pas une courbature : levez le pied et, si elle persiste, consultez.</li>
-          </ol>
-        </div>
+        <p class="eyebrow">Chapitre 6</p>
+        <h2 id="co-title">Préparer son corps</h2>
+        <p class="lead">Courir, c’est aussi s’échauffer, se renforcer, bien s’alimenter et savoir quand lever le pied. Cinq guides pratiques.</p>
+        <div class="chips" id="body-tabs" role="tablist" aria-label="Choisir un guide"></div>
+        <div id="body-view" class="bodyview"></div>
       </div>
     </section>
 
-    <!-- IDEES -->
-    <section class="section" id="idees" aria-labelledby="id-title">
+    <!-- EQUIPEMENT -->
+    <section class="section section--dark" id="equipement" aria-labelledby="eq-title">
       <div class="wrap">
-        <p class="eyebrow">Et après ?</p>
-        <h2 id="id-title">Douze idées pour aller plus loin</h2>
-        <p class="lead">NOMA Training peut devenir bien plus qu’un glossaire. Voici des pistes, classées par nature. Dites-moi celles qui vous parlent.</p>
-        <div class="ideas" id="idea-list"></div>
+        <p class="eyebrow eyebrow--light">Chapitre 7</p>
+        <h2 id="eq-title">Choisir son équipement</h2>
+        <p class="lead lead--light">Pas besoin d’en acheter beaucoup, mais de bien choisir. Commencez par un guide pour vos chaussures, puis passez en revue la tenue.</p>
+
+        <div class="shoe" id="shoe">
+          <div class="shoe__head">
+            <h3>Quelle chaussure pour moi ?</h3>
+            <p>Quatre questions, une recommandation de type de chaussure. Aucune marque, aucun modèle : des critères pour choisir.</p>
+          </div>
+          <div id="shoe-form"></div>
+          <div id="shoe-result" aria-live="polite"></div>
+        </div>
+
+        <h3 class="sub">La tenue, pièce par pièce</h3>
+        <div class="gear" id="gear-list"></div>
+
+        <h3 class="sub">S’habiller selon la température</h3>
+        <div class="dress" id="dress"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="qz-title">
+      <div class="wrap">
+        <p class="eyebrow">Chapitre 8</p>
+        <h2 id="qz-title">Testez ce que vous avez appris</h2>
+        <p class="lead">Un quiz par thème. Pas de note, pas de classement : chaque réponse s’accompagne d’une explication.</p>
+        <div class="chips" id="quiz-tabs" role="tablist" aria-label="Choisir un quiz"></div>
+        <div class="quiz" id="quiz-box" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -275,6 +329,7 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="content.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

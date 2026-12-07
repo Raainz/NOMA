@@ -45,7 +45,7 @@
   /* ======================= Glossaire ======================= */
   var terms = window.NOMA_TERMS, cats = window.NOMA_CATS;
   var catLabel = {}; cats.forEach(function (c) { catLabel[c.id] = c.label; });
-  var state = { cat: 'all', q: '', noma: false };
+  var state = { cat: 'all', q: '' };
 
   function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
@@ -66,7 +66,7 @@
   }
 
   function termCard(t) {
-    var card = el('article', 'term reveal');
+    var card = el('article', 'term reveal'); card.id = 't-' + t.id;
     var btn = el('button', 'term__btn');
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false');
@@ -75,7 +75,6 @@
     btn.insertAdjacentHTML('beforeend', CHEV);
     btn.appendChild(el('span', 'term__def', t.def));
     var meta = el('span', 'term__meta');
-    meta.appendChild(el('span', 'badge ' + (t.status === 'noma' ? 'badge--noma' : 'badge--soon'), t.status === 'noma' ? 'Dans NOMA' : 'Pas encore'));
     meta.appendChild(el('span', 'term__cat', catLabel[t.cat]));
     btn.appendChild(meta);
 
@@ -89,7 +88,7 @@
 
     btn.addEventListener('click', function () {
       var open = card.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open); body.hidden = !open;
+      btn.setAttribute('aria-expanded', open); body.hidden = !open; if (open) track('term_open', t.id);
     });
     card.appendChild(btn); card.appendChild(body);
     return card;
@@ -100,7 +99,6 @@
     var q = norm(state.q.trim());
     var shown = terms.filter(function (t) {
       if (state.cat !== 'all' && t.cat !== state.cat) return false;
-      if (state.noma && t.status !== 'noma') return false;
       if (!q) return true;
       return norm([t.title, t.def, t.why, t.how, t.tip].join(' ')).indexOf(q) !== -1;
     });
@@ -140,7 +138,7 @@
 
   $('#se-filter').addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
-    sLevel = b.dataset.level;
+    sLevel = b.dataset.level; track('session_filter', sLevel);
     this.querySelectorAll('.chip').forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
     renderSessions();
   });
@@ -291,12 +289,202 @@
     render();
   })();
 
-  /* ======================= Idées ======================= */
+
+  /* ======================= Mesure d'intérêt (optionnelle, anonyme) =======================
+     Aucun envoi tant que window.NOMA_TRAINING_ENDPOINT n'est pas défini (voir README).
+     Les événements ne contiennent ni identifiant ni donnée personnelle. */
+  function track(name, detail) {
+    var url = window.NOMA_TRAINING_ENDPOINT;
+    if (!url || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon(url, JSON.stringify({ e: name, d: detail || null, t: Date.now() })); } catch (err) { /* ignore */ }
+  }
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !seen[e.target.id]) { seen[e.target.id] = 1; track('section_view', e.target.id); } });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('main section[id]').forEach(function (s) { sio.observe(s); });
+  }
+
+  /* ======================= Parcours ======================= */
   (function () {
-    var box = $('#idea-list');
-    window.NOMA_IDEAS.forEach(function (i) {
-      var c = el('article', 'idea reveal'); c.appendChild(el('span', 'idea__tag', i.tag)); c.appendChild(el('h3', null, i.title)); c.appendChild(el('p', null, i.text)); box.appendChild(c);
+    var box = $('#path-list');
+    window.NOMA_PATHS.forEach(function (p) {
+      var c = el('article', 'card path reveal');
+      var head = el('div', 'path__head'); head.appendChild(el('h3', null, p.title)); head.appendChild(el('span', 'path__time', p.total)); c.appendChild(head);
+      c.appendChild(el('p', 'path__sub', p.sub));
+      var ol = el('ol', 'path__steps');
+      p.steps.forEach(function (s) {
+        var li = el('li'); var a = el('a', null, s.t); a.href = s.to;
+        if (s.term) a.dataset.term = s.term;
+        a.addEventListener('click', function (e) {
+          track('path_step', p.id + ':' + (s.term || s.to));
+          if (s.term) { e.preventDefault(); openTerm(s.term); }
+        });
+        li.appendChild(a); li.appendChild(el('span', 'path__min', s.min + ' min')); ol.appendChild(li);
+      });
+      c.appendChild(ol); box.appendChild(c);
     });
+  })();
+
+  function openTerm(id) {
+    state.cat = 'all'; state.q = ''; $('#gl-search').value = '';
+    $('#gl-cats').querySelectorAll('.chip').forEach(function (x) { var on = x.dataset.cat === 'all'; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+    renderTerms();
+    var card = document.getElementById('t-' + id); if (!card) return;
+    card.classList.add('is-in');
+    if (!card.classList.contains('is-open')) card.querySelector('.term__btn').click();
+    card.scrollIntoView({ block: 'center' });
+  }
+
+  /* ======================= Tabs génériques ======================= */
+  function tabs(box, items, getLabel, onSelect) {
+    var cur = 0;
+    items.forEach(function (it, i) {
+      var b = el('button', 'chip' + (i === 0 ? ' is-on' : ''), getLabel(it));
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0);
+      b.addEventListener('click', function () {
+        cur = i; box.querySelectorAll('.chip').forEach(function (x, j) { x.classList.toggle('is-on', j === i); x.setAttribute('aria-selected', j === i); });
+        onSelect(it, i);
+      });
+      box.appendChild(b);
+    });
+    onSelect(items[0], 0, true);
+  }
+  function list(items, cls) { var ul = el('ul', cls || 'bullets'); items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); return ul; }
+
+  /* ======================= Plans ======================= */
+  tabs($('#plan-tabs'), window.NOMA_PLANS, function (p) { return p.label; }, function (p, i, first) {
+    var v = $('#plan-view'); v.textContent = '';
+    var head = el('div', 'plan__head');
+    head.appendChild(el('h3', null, p.title));
+    var meta = el('p', 'plan__meta');
+    meta.textContent = p.weeks + ' semaines · ' + p.perWeek + ' · Prérequis : ' + p.prereq;
+    head.appendChild(meta); head.appendChild(el('p', null, 'Objectif : ' + p.goal)); v.appendChild(head);
+    var wrap = el('div', 'tablewrap');
+    var t = el('table', 'plan__table');
+    var cols = p.id === 'p5' ? ['Semaine', 'Sortie 1', 'Sortie 2', 'Sortie 3', 'À retenir'] : ['Semaine', 'Sortie 1', 'Qualité', 'Sortie 3', 'Sortie longue / course'];
+    var th = el('thead'); var trh = el('tr'); cols.forEach(function (c) { trh.appendChild(el('th', null, c)); }); th.appendChild(trh); t.appendChild(th);
+    var tb = el('tbody');
+    p.rows.forEach(function (r) {
+      var tr = el('tr'); r.forEach(function (c, k) { var td = el(k === 0 ? 'th' : 'td', null, k === 0 ? 'Semaine ' + c : c); if (k === 0) td.scope = 'row'; td.dataset.l = cols[k]; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t); v.appendChild(wrap);
+    v.appendChild(el('p', 'foot', p.note));
+    if (!first) track('plan_view', p.id);
+  });
+
+  /* ======================= Corps ======================= */
+  tabs($('#body-tabs'), window.NOMA_BODY, function (b) { return b.label; }, function (b, i, first) {
+    var v = $('#body-view'); v.textContent = '';
+    v.appendChild(el('h3', null, b.title)); v.appendChild(el('p', 'body__intro', b.intro));
+    var g = el('div', 'body__grid');
+    b.blocks.forEach(function (bl) { var d = el('div', 'body__block'); d.appendChild(el('h4', null, bl.h)); d.appendChild(list(bl.items)); g.appendChild(d); });
+    v.appendChild(g);
+    var w = el('p', 'warn'); w.appendChild(el('strong', null, 'À garder en tête : ')); w.appendChild(document.createTextNode(b.warn)); v.appendChild(w);
+    if (!first) track('body_view', b.id);
+  });
+
+  /* ======================= Équipement : guide chaussures ======================= */
+  (function () {
+    var S = window.NOMA_SHOE, form = $('#shoe-form'), res = $('#shoe-result'), ans = {};
+    S.questions.forEach(function (q) {
+      var fs = el('fieldset', 'q'); fs.appendChild(el('legend', null, q.q));
+      var opts = el('div', 'q__opts');
+      q.a.forEach(function (o) {
+        var lab = el('label', 'opt'); var inp = el('input'); inp.type = 'radio'; inp.name = 'shoe-' + q.id; inp.value = o[0];
+        inp.addEventListener('change', function () { ans[q.id] = o[0]; recommend(); });
+        lab.appendChild(inp); lab.appendChild(el('span', null, o[1])); opts.appendChild(lab);
+      });
+      fs.appendChild(opts); form.appendChild(fs);
+    });
+    function recommend() {
+      if (S.questions.some(function (q) { return !ans[q.id]; })) return;
+      var key;
+      if (ans.surface === 'trail') key = 'trail';
+      else if (ans.goal === 'fast') key = 'fast';
+      else if (ans.goal === 'long' || ans.volume === 'high' || ans.feel === 'soft') key = 'cushion';
+      else key = 'daily';
+      var r = S.results[key];
+      res.textContent = '';
+      var c = el('div', 'shoe__res');
+      c.appendChild(el('p', 'shoe__lbl', 'Recommandation')); c.appendChild(el('h4', null, r.t)); c.appendChild(el('p', null, r.d)); c.appendChild(list(r.crit, 'bullets bullets--light'));
+      if (key !== 'daily' && ans.surface === 'mixed') c.appendChild(el('p', 'foot foot--light', 'Vous courez un peu partout : une chaussure d’entraînement polyvalente avec une bonne accroche convient aussi.'));
+      c.appendChild(el('h5', null, 'Avant d’acheter'));
+      c.appendChild(list(S.tips, 'bullets bullets--light'));
+      res.appendChild(c); track('shoe_result', key);
+    }
+  })();
+
+  /* ======================= Équipement : tenue ======================= */
+  (function () {
+    var ICONS = {
+      foot: '<path d="M7 20h10M8 20V9a4 4 0 0 1 8 0v11"/>', shirt: '<path d="m8 4-5 4 3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
+      short: '<path d="M5 5h14l1 14h-6l-2-7-2 7H4z"/>', legging: '<path d="M7 3h10l1 18h-4l-2-12-2 12H6z"/>',
+      support: '<path d="M5 8c0 6 3 8 7 8s7-2 7-8M8 4v4m8-4v4"/>', jacket: '<path d="m8 3-4 3v13h16V6l-4-3-4 4zM12 7v12"/>',
+      cap: '<path d="M4 15a8 8 0 0 1 16 0zM3 15h18l-3 3H6z"/>', watch: '<rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4M12 10v2l1.5 1"/>',
+      light: '<path d="M12 3v2M5 7l1.5 1.5M19 7l-1.5 1.5M8 14a4 4 0 1 1 8 0c0 2-1 2-1 4H9c0-2-1-2-1-4zM10 21h4"/>', bottle: '<path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 12h8"/>'
+    };
+    var box = $('#gear-list');
+    window.NOMA_GEAR.forEach(function (g) {
+      var c = el('article', 'gear__item reveal');
+      var ico = el('span', 'gear__ico'); ico.setAttribute('aria-hidden', 'true');
+      ico.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[g.ico] + '</svg>'; c.appendChild(ico);
+      c.appendChild(el('h4', null, g.title)); c.appendChild(el('p', 'gear__why', g.why));
+      c.appendChild(el('h5', null, 'Ce qu’il faut chercher')); c.appendChild(list(g.pick, 'bullets bullets--light'));
+      var av = el('p', 'gear__avoid'); av.appendChild(el('strong', null, 'À éviter : ')); av.appendChild(document.createTextNode(g.avoid)); c.appendChild(av);
+      box.appendChild(c);
+    });
+    var D = window.NOMA_DRESS, d = $('#dress');
+    d.appendChild(el('p', 'dress__rule', D.rule));
+    var wrap = el('div', 'tablewrap'); var t = el('table', 'plan__table plan__table--dark');
+    t.innerHTML = '<thead><tr><th>Température</th><th>Haut et bas</th><th>Accessoires</th></tr></thead>';
+    var tb = el('tbody');
+    D.rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (c, k) { var td = el(k === 0 ? 'th' : 'td', null, c); if (k === 0) td.scope = 'row'; td.dataset.l = ['Température', 'Haut et bas', 'Accessoires'][k]; tr.appendChild(td); }); tb.appendChild(tr); });
+    t.appendChild(tb); wrap.appendChild(t); d.appendChild(wrap);
+  })();
+
+  /* ======================= Quiz ======================= */
+  (function () {
+    var box = $('#quiz-box'), Q = window.NOMA_QUIZ, chap, idx, score, locked;
+    function start(c) { chap = c; idx = 0; score = 0; render(); }
+    function render() {
+      box.textContent = '';
+      if (idx >= chap.questions.length) return done();
+      var q = chap.questions[idx]; locked = false;
+      var prog = el('div', 'quiz__prog'); prog.appendChild(el('span', null, 'Question ' + (idx + 1) + ' sur ' + chap.questions.length));
+      var bar = el('div', 'quiz__bar'); var fill = el('i'); fill.style.width = (idx / chap.questions.length * 100) + '%'; bar.appendChild(fill); prog.appendChild(bar); box.appendChild(prog);
+      var fs = el('fieldset', 'quiz__q'); fs.appendChild(el('legend', null, q.q));
+      var fb = el('div', 'quiz__fb'); fb.setAttribute('role', 'status');
+      var next = el('button', 'btn btn--primary btn--next', idx + 1 === chap.questions.length ? 'Voir mon résultat' : 'Question suivante'); next.type = 'button'; next.hidden = true;
+      next.addEventListener('click', function () { idx++; render(); });
+      q.a.forEach(function (txt, i) {
+        var b = el('button', 'quiz__opt', txt); b.type = 'button';
+        b.addEventListener('click', function () {
+          if (locked) return; locked = true;
+          var ok = i === q.c; if (ok) score++;
+          fs.querySelectorAll('.quiz__opt').forEach(function (x, j) {
+            x.disabled = true;
+            if (j === q.c) { x.classList.add('is-right'); x.insertAdjacentHTML('afterbegin', '<span class="quiz__mark">Bonne réponse · </span>'); }
+            else if (j === i) { x.classList.add('is-wrong'); x.insertAdjacentHTML('afterbegin', '<span class="quiz__mark">Votre réponse · </span>'); }
+          });
+          fb.textContent = (ok ? 'Exact. ' : 'Pas tout à fait. ') + q.e;
+          next.hidden = false; next.focus();
+        });
+        fs.appendChild(b);
+      });
+      box.appendChild(fs); box.appendChild(fb); box.appendChild(next);
+    }
+    function done() {
+      var n = chap.questions.length;
+      var msg = score === n ? 'Parfait : vous maîtrisez ce thème.' : score >= n / 2 ? 'Belle base : relisez les explications des questions manquées pour consolider.' : 'Bon début : ces notions s’apprennent avec la pratique. Relisez le chapitre et retentez.';
+      var d = el('div', 'quiz__done');
+      d.appendChild(el('p', 'quiz__score', score + ' / ' + n)); d.appendChild(el('p', null, msg));
+      var r = el('button', 'btn btn--small', 'Recommencer'); r.type = 'button'; r.addEventListener('click', function () { start(chap); });
+      d.appendChild(r); box.appendChild(d); track('quiz_done', chap.id + ':' + score + '/' + n);
+    }
+    tabs($('#quiz-tabs'), Q, function (c) { return c.label; }, function (c) { start(c); });
   })();
 
   /* ======================= Apparition douce (respecte reduced-motion via CSS) ======================= */
@@ -313,9 +501,10 @@
   /* ======================= Init ======================= */
   $('#stat-terms').textContent = terms.length;
   $('#stat-sessions').textContent = sessions.length;
+  $('#stat-plans').textContent = window.NOMA_PLANS.length;
+  $('#stat-quiz').textContent = window.NOMA_QUIZ.reduce(function (n, c) { return n + c.questions.length; }, 0);
   buildCats();
   $('#gl-search').addEventListener('input', function () { state.q = this.value; renderTerms(); });
-  $('#gl-noma').addEventListener('change', function () { state.noma = this.checked; renderTerms(); });
   renderTerms();
   renderSessions();
   reveal();

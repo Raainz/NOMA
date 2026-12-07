@@ -1,52 +1,51 @@
-/* NOMA Training — contenu pédagogique (français, phrases complètes, sans fausses données).
-   status : 'noma' = déjà mesuré par l'app NOMA ; 'soon' = pas encore mesuré, piste d'évolution. */
+/* NOMA Training — contenu pédagogique (français, phrases complètes). */
 
 window.NOMA_TERMS = [
   /* ---------- Mesures de base ---------- */
   {
-    id: 'distance', cat: 'base', title: 'Distance', status: 'noma',
+    id: 'distance', cat: 'base', title: 'Distance',
     def: 'La longueur du parcours que vous avez couru, en kilomètres.',
     why: 'C’est la base de tout : volume, records, progression. Sans distance fiable, impossible de comparer deux sorties.',
-    how: 'Le GPS enregistre votre position toutes les secondes ; la distance est la somme des petits segments. NOMA écarte les points imprécis et n’ajoute rien pendant une perte de signal.',
+    how: 'Le GPS enregistre votre position toutes les secondes ; la distance est la somme des petits segments. Une bonne application écarte les points imprécis et n’ajoute rien pendant une perte de signal.',
     tip: 'Sous les arbres ou entre des immeubles, le GPS peut varier de quelques dizaines de mètres. Pour un record, courez en terrain dégagé.'
   },
   {
-    id: 'elapsed', cat: 'base', title: 'Temps écoulé et temps en mouvement', status: 'noma',
+    id: 'elapsed', cat: 'base', title: 'Temps écoulé et temps en mouvement',
     def: 'Le temps écoulé va du départ à l’arrivée, arrêts compris. Le temps en mouvement ne compte que les moments où vous avancez vraiment.',
     why: 'Un feu rouge de 40 secondes ne dit rien sur votre forme. L’allure se calcule sur le temps en mouvement pour rester juste.',
-    how: 'NOMA considère que vous bougez dès que la vitesse atteint 0,5 m/s (environ 1,8 km/h). Les pauses et les silences GPS sont exclus.',
+    how: 'On considère généralement que vous bougez dès que la vitesse atteint 0,5 m/s (environ 1,8 km/h). Les pauses et les silences GPS sont exclus.',
     tip: 'Si les deux temps sont très différents, c’est que la sortie comportait beaucoup d’arrêts : rien de grave, mais c’est utile à savoir.'
   },
   {
-    id: 'pace', cat: 'base', title: 'Allure', status: 'noma',
+    id: 'pace', cat: 'base', title: 'Allure',
     def: 'Le temps nécessaire pour parcourir un kilomètre, exprimé en min/km. Plus le chiffre est petit, plus vous êtes rapide.',
     why: 'C’est la langue commune des coureurs : « je cours en 5:30 au kilomètre ». Elle sert à fixer l’intensité de chaque séance.',
     how: 'Temps en mouvement divisé par la distance. 30 min pour 5 km, c’est 6:00 min/km.',
     tip: 'L’allure instantanée bouge beaucoup (GPS, relief, vent). Regardez plutôt l’allure moyenne et les splits.'
   },
   {
-    id: 'speed', cat: 'base', title: 'Vitesse', status: 'noma',
+    id: 'speed', cat: 'base', title: 'Vitesse',
     def: 'La distance parcourue en une heure, en km/h. C’est l’inverse de l’allure.',
     why: 'Utile pour comparer avec le vélo ou un tapis de course, qui parlent en km/h. En course à pied, l’allure reste préférée.',
     how: '60 divisé par l’allure en minutes décimales. 6:00 min/km correspond à 10 km/h.',
     tip: 'Le calculateur plus bas convertit les deux dans les deux sens.'
   },
   {
-    id: 'split', cat: 'base', title: 'Split (temps de passage)', status: 'noma',
+    id: 'split', cat: 'base', title: 'Split (temps de passage)',
     def: 'Le temps de chaque tranche de parcours, en général chaque kilomètre.',
     why: 'Les splits montrent comment vous avez géré votre effort : départ trop rapide, régularité, fin de course forte.',
     how: 'La trace est découpée tous les 1 000 m ; on mesure le temps de chaque tranche.',
     tip: 'Un « negative split » (deuxième moitié plus rapide que la première) est le signe d’une course bien dosée.'
   },
   {
-    id: 'elevation', cat: 'base', title: 'Dénivelé positif (D+)', status: 'noma',
+    id: 'elevation', cat: 'base', title: 'Dénivelé positif (D+)',
     def: 'Le total des mètres que vous avez montés pendant la sortie.',
     why: 'Cent mètres de D+ sur 5 km changent profondément l’effort. Deux parcours de même distance ne se valent pas.',
     how: 'L’altitude GPS est lissée puis seules les variations d’au moins 3 m comptent, pour ne pas gonfler le chiffre avec le bruit.',
-    tip: 'L’altitude GPS est une estimation. NOMA ne l’affiche que si les données sont suffisantes.'
+    tip: 'L’altitude GPS est une estimation : prenez le chiffre comme un ordre de grandeur, surtout sur de petits dénivelés.'
   },
   {
-    id: 'maxspeed', cat: 'base', title: 'Vitesse maximale', status: 'noma',
+    id: 'maxspeed', cat: 'base', title: 'Vitesse maximale',
     def: 'Votre pointe de vitesse maintenue au moins 5 secondes.',
     why: 'Utile pour repérer vos accélérations (fin de fractionné, sprint final), pas pour juger l’endurance.',
     how: 'Distance parcourue sur une fenêtre d’au moins 5 s, sur la trace nettoyée, et non la vitesse brute du GPS qui saute souvent.',
@@ -55,28 +54,28 @@ window.NOMA_TERMS = [
 
   /* ---------- Cardio ---------- */
   {
-    id: 'hr', cat: 'cardio', title: 'Fréquence cardiaque (FC)', status: 'soon',
+    id: 'hr', cat: 'cardio', title: 'Fréquence cardiaque (FC)',
     def: 'Le nombre de battements de votre cœur par minute (bpm).',
     why: 'Elle reflète l’effort que fournit votre corps, indépendamment de l’allure : chaleur, fatigue et relief la font monter même à allure constante.',
     how: 'Avec une ceinture pectorale (la plus fiable) ou une montre à capteur optique au poignet.',
-    tip: 'NOMA n’enregistre pas encore la FC. La FC se lit sur des tendances, pas sur un chiffre isolé.'
+    tip: 'La FC se lit sur des tendances, pas sur un chiffre isolé.'
   },
   {
-    id: 'fcmax', cat: 'cardio', title: 'FC max et FC de repos', status: 'soon',
+    id: 'fcmax', cat: 'cardio', title: 'FC max et FC de repos',
     def: 'La FC max est le plus haut rythme que votre cœur peut atteindre. La FC de repos est mesurée au réveil, allongé, avant de vous lever.',
     why: 'Ce sont les deux bornes qui permettent de calculer vos zones cardiaques personnelles.',
     how: 'FC de repos : moyenne de plusieurs matins. FC max : un test d’effort ou, à défaut, une estimation par formule (ex. 208 − 0,7 × âge), à prendre avec prudence : l’écart individuel peut dépasser 10 bpm.',
     tip: 'Une FC de repos qui baisse au fil des semaines est souvent le signe d’une meilleure condition.'
   },
   {
-    id: 'zones', cat: 'cardio', title: 'Zones d’entraînement', status: 'soon',
+    id: 'zones', cat: 'cardio', title: 'Zones d’entraînement',
     def: 'Cinq tranches d’intensité, de très facile à maximal, qui servent à doser chaque séance.',
     why: 'Courir « trop vite tout le temps » est l’erreur la plus fréquente. Les zones aident à garder les sorties faciles vraiment faciles.',
     how: 'En pourcentage de la FC max, ou selon la méthode Karvonen (réserve cardiaque). Le calculateur plus bas vous donne un ordre de grandeur.',
     tip: 'Les zones sont un repère, pas une loi. Votre ressenti (voir RPE) reste le meilleur contrôle.'
   },
   {
-    id: 'drift', cat: 'cardio', title: 'Dérive cardiaque', status: 'soon',
+    id: 'drift', cat: 'cardio', title: 'Dérive cardiaque',
     def: 'La hausse progressive de la FC à allure constante au fil d’une longue sortie.',
     why: 'Elle apparaît avec la chaleur, la déshydratation ou la fatigue. Une dérive faible sur une même allure indique une bonne endurance.',
     how: 'Comparer la FC de la première et de la dernière partie d’une sortie à allure stable.',
@@ -85,42 +84,42 @@ window.NOMA_TERMS = [
 
   /* ---------- Physiologie ---------- */
   {
-    id: 'rpe', cat: 'physio', title: 'RPE — effort perçu', status: 'soon',
+    id: 'rpe', cat: 'physio', title: 'RPE — effort perçu',
     def: 'Une note de 1 à 10 que vous donnez à l’effort ressenti. 3 à 4 : vous pouvez tenir une conversation. 7 à 8 : phrases courtes. 10 : maximum.',
     why: 'C’est gratuit, immédiat et étonnamment fiable. Il tient compte de tout : sommeil, chaleur, stress, fatigue.',
     how: 'Une question simple à la fin de chaque sortie : « sur 10, c’était quel niveau ? ».',
     tip: 'Test de la parole : si vous ne pouvez plus parler en phrases entières, vous êtes au-dessus d’une allure d’endurance.'
   },
   {
-    id: 'vma', cat: 'physio', title: 'VMA — Vitesse Maximale Aérobie', status: 'soon',
+    id: 'vma', cat: 'physio', title: 'VMA — Vitesse Maximale Aérobie',
     def: 'La vitesse à laquelle votre consommation d’oxygène atteint son maximum. Vous pouvez la tenir environ 5 à 6 minutes.',
     why: 'C’est le point de départ de nombreux plans : l’allure de chaque séance s’exprime en pourcentage de la VMA.',
     how: 'Test de 6 minutes (distance parcourue ÷ 100 = VMA en km/h), test Cooper de 12 minutes (distance ÷ 200) ou test sur piste. Le calculateur plus bas fait le calcul.',
     tip: 'Passez un test frais et reposé, avec un bon échauffement. Refaites-le tous les 6 à 8 semaines.'
   },
   {
-    id: 'vo2', cat: 'physio', title: 'VO2max', status: 'soon',
+    id: 'vo2', cat: 'physio', title: 'VO2max',
     def: 'Le volume maximal d’oxygène que votre corps peut utiliser par minute et par kilo de poids (ml/kg/min).',
     why: 'C’est le « moteur » : un indicateur de potentiel cardio-respiratoire. Il progresse avec l’entraînement, mais moins que l’endurance.',
     how: 'Mesuré en laboratoire. Les montres en donnent une estimation, utile pour suivre une tendance mais pas pour comparer deux personnes.',
     tip: 'Deux coureurs de même VO2max peuvent courir à des allures très différentes : l’économie de course et le seuil comptent aussi.'
   },
   {
-    id: 'threshold', cat: 'physio', title: 'Seuil lactique (allure seuil)', status: 'soon',
+    id: 'threshold', cat: 'physio', title: 'Seuil lactique (allure seuil)',
     def: 'L’allure la plus rapide que vous pouvez tenir longtemps (environ 45 à 60 minutes), à la limite entre effort « confortablement dur » et effort qui s’effondre.',
     why: 'C’est le meilleur prédicteur de vos performances sur 10 km et semi-marathon. Le repousser, c’est pouvoir courir plus vite sans s’épuiser.',
     how: 'Environ 85 à 90 % de la VMA, ou l’allure que vous tenez sur 30 minutes à fond. RPE autour de 7.',
     tip: 'Séances typiques : tempo continu de 20 à 40 minutes, ou 3 × 10 minutes avec courte récupération.'
   },
   {
-    id: 'economy', cat: 'physio', title: 'Économie de course', status: 'soon',
+    id: 'economy', cat: 'physio', title: 'Économie de course',
     def: 'Combien d’énergie vous dépensez pour courir à une allure donnée.',
     why: 'À VO2max égale, le plus économe va plus loin et plus vite. Elle s’améliore avec le volume, les côtes, le renforcement et la technique.',
     how: 'Mesurée en labo. Dans la vie réelle, on la devine par une FC plus basse à même allure au fil des mois.',
     tip: 'Le renforcement musculaire et les éducatifs sont les leviers les plus sous-estimés.'
   },
   {
-    id: 'cadence', cat: 'physio', title: 'Cadence et longueur de foulée', status: 'soon',
+    id: 'cadence', cat: 'physio', title: 'Cadence et longueur de foulée',
     def: 'La cadence est le nombre de pas par minute. La longueur de foulée, la distance entre deux appuis.',
     why: 'Allure = cadence × longueur de foulée. Une cadence trop basse allonge le temps de contact au sol et peut fatiguer les articulations.',
     how: 'Un capteur de montre ou de smartphone. Repère courant : 165 à 185 pas/min en endurance, selon la taille et l’allure.',
@@ -129,54 +128,54 @@ window.NOMA_TERMS = [
 
   /* ---------- Charge et progression ---------- */
   {
-    id: 'volume', cat: 'load', title: 'Volume', status: 'noma',
+    id: 'volume', cat: 'load', title: 'Volume',
     def: 'La quantité de course sur une période : kilomètres ou heures par semaine.',
     why: 'Le volume construit l’endurance. C’est le levier principal pour progresser, mais aussi celui qui blesse s’il augmente trop vite.',
-    how: 'NOMA additionne les distances et temps en mouvement par semaine et par mois dans Analyses.',
+    how: 'Additionnez les distances (ou les heures) de vos sorties de la semaine, puis comparez d’une semaine à l’autre.',
     tip: 'Un repère prudent : n’augmentez pas de plus de 10 % d’une semaine à l’autre, et placez une semaine plus légère toutes les 3 à 4 semaines.'
   },
   {
-    id: 'frequency', cat: 'load', title: 'Fréquence et régularité', status: 'noma',
+    id: 'frequency', cat: 'load', title: 'Fréquence et régularité',
     def: 'Le nombre de sorties par semaine et la constance sur la durée.',
     why: 'Quatre sorties de 30 minutes sont généralement plus efficaces qu’une sortie de deux heures. La régularité bat l’intensité.',
-    how: 'NOMA compte les sorties par semaine et les jours actifs sur 8 semaines.',
+    how: 'Comptez vos sorties par semaine et le nombre de jours actifs sur 8 semaines.',
     tip: 'Une semaine manquée n’efface rien. Reprenez à votre rythme, sans culpabiliser.'
   },
   {
-    id: 'load', cat: 'load', title: 'Charge d’entraînement', status: 'soon',
+    id: 'load', cat: 'load', title: 'Charge d’entraînement',
     def: 'L’effort total d’une période : volume multiplié par intensité.',
     why: 'Deux semaines de 30 km ne se valent pas si l’une est faite en endurance et l’autre en fractionné. La charge capture les deux.',
     how: 'Méthode simple : durée en minutes × RPE de la séance, puis somme sur la semaine.',
     tip: 'Surveillez les sauts brusques d’une semaine à l’autre plus que la valeur absolue.'
   },
   {
-    id: 'recovery', cat: 'load', title: 'Récupération et surcompensation', status: 'soon',
+    id: 'recovery', cat: 'load', title: 'Récupération et surcompensation',
     def: 'On ne progresse pas pendant la séance mais après, quand le corps se reconstruit un peu plus fort.',
     why: 'Sans repos, la fatigue s’accumule et la performance stagne ou baisse. Le sommeil est le premier outil de récupération.',
     how: 'Alternez jours faciles et jours exigeants, prévoyez au moins un jour de repos complet, et surveillez votre FC de repos et votre humeur.',
     tip: 'Si votre FC de repos est durablement plus haute et que les jambes sont lourdes, allégez quelques jours.'
   },
   {
-    id: 'taper', cat: 'load', title: 'Affûtage', status: 'soon',
+    id: 'taper', cat: 'load', title: 'Affûtage',
     def: 'La réduction du volume dans les 7 à 14 jours avant une course, en gardant un peu d’intensité.',
     why: 'Il permet d’arriver frais et reposé le jour J, avec des jambes pleines d’énergie.',
     how: 'Réduire le volume de 30 à 50 % progressivement, garder quelques courtes accélérations, dormir et bien s’alimenter.',
     tip: 'Résistez à l’envie de « rattraper » en dernière minute : ce qui n’est pas fait à J−10 ne se rattrape pas.'
   },
 
-  /* ---------- Repères NOMA ---------- */
+  /* ---------- Records et segments ---------- */
   {
-    id: 'pr', cat: 'load', title: 'Record personnel (PR)', status: 'noma',
+    id: 'pr', cat: 'load', title: 'Record personnel (PR)',
     def: 'Votre meilleur temps sur une distance donnée (1 km, 5 km, 10 km…).',
     why: 'Un PR est une mesure claire de progression, comparée uniquement à vous-même.',
-    how: 'NOMA cherche votre meilleure fenêtre de distance dans chaque activité et la compare à vos records précédents, avec la date et la sortie d’origine.',
+    how: 'On cherche votre meilleur passage sur la distance (le plus rapide 5 km au sein d’une sortie, même s’il n’est pas au départ) et on le compare à vos records précédents, en notant la date.',
     tip: 'Comparez des mesures homogènes : un PR sur 5 km en course et un 5 km en sortie longue ne racontent pas la même histoire.'
   },
   {
-    id: 'segment', cat: 'load', title: 'Segment', status: 'noma',
+    id: 'segment', cat: 'load', title: 'Segment',
     def: 'Un tronçon de parcours (une côte, une corniche, une boucle de parc) que vous repassez régulièrement.',
     why: 'Un même tronçon mesuré à chaque passage est le meilleur étalon de comparaison : même distance, même relief.',
-    how: 'NOMA détecte vos passages sur un segment et garde votre meilleur temps personnel et vos dernières tentatives.',
+    how: 'Notez votre temps à chaque passage : votre meilleur temps est votre record sur ce segment, et les derniers passages montrent la tendance.',
     tip: 'Le vent, la chaleur et la fatigue influencent le temps : regardez la tendance sur plusieurs passages.'
   }
 ];
@@ -341,67 +340,3 @@ window.NOMA_WEEKS = {
     ]
   }
 };
-
-/* ---------- Idées pour la suite ---------- */
-window.NOMA_IDEAS = [
-  {
-    title: 'Mon dernier run, expliqué',
-    text: 'Chaque terme du glossaire relié à vos vraies données : « votre allure moyenne était 5:48 ; voici ce que cela veut dire ».',
-    tag: 'Lien avec l’app'
-  },
-  {
-    title: 'Séance du jour, liée au Plan',
-    text: 'Choisir une fiche séance ici et l’ajouter directement au calendrier NOMA avec rappel.',
-    tag: 'Lien avec l’app'
-  },
-  {
-    title: 'Parcours d’apprentissage',
-    text: 'Trois chemins courts : « Je démarre », « Je veux courir mon premier 10 km », « Je veux comprendre mes chiffres ». 5 minutes de lecture par étape.',
-    tag: 'Contenu'
-  },
-  {
-    title: 'Plans 5 km, 10 km, semi',
-    text: 'Programmes de 6 à 12 semaines qui s’adaptent au niveau, avec semaines de décharge et affûtage intégrés.',
-    tag: 'Contenu'
-  },
-  {
-    title: 'Quiz de compréhension',
-    text: 'Quelques questions par chapitre pour vérifier qu’on a compris, sans notes ni classement.',
-    tag: 'Engagement'
-  },
-  {
-    title: 'Courir sous la chaleur',
-    text: 'Guide local : horaires (tôt le matin ou au coucher du soleil), hydratation, adaptation des allures, signes d’alerte. Pensé pour l’été méditerranéen.',
-    tag: 'Local'
-  },
-  {
-    title: 'Échauffement et mobilité',
-    text: 'Routines vidéo de 5 à 10 minutes : avant la séance, après la sortie, et les jours de repos.',
-    tag: 'Contenu'
-  },
-  {
-    title: 'Renforcement pour coureurs',
-    text: '15 minutes, sans matériel : gainage, fentes, mollets, hanches. Les exercices qui comptent vraiment pour l’économie de course.',
-    tag: 'Contenu'
-  },
-  {
-    title: 'Nutrition et hydratation',
-    text: 'Quoi manger avant, pendant et après, selon la durée de la sortie. Informatif, sans régime ni conseil médical.',
-    tag: 'Contenu'
-  },
-  {
-    title: 'Choisir ses chaussures',
-    text: 'Amorti, drop, usage (route, trail, vitesse), quand changer de paire. Lien naturel avec la future section Gear.',
-    tag: 'Gear'
-  },
-  {
-    title: 'Prévenir les bobos',
-    text: 'Repères sur les douleurs courantes (périoste, genou, tendon d’Achille), quand lever le pied et quand consulter. Éducatif uniquement.',
-    tag: 'Contenu'
-  },
-  {
-    title: 'Journal de sensations',
-    text: 'Noter son effort perçu, son sommeil et son humeur après chaque sortie. NOMA fait ressortir des tendances à partir de vos notes.',
-    tag: 'Lien avec l’app'
-  }
-];
