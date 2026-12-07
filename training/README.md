@@ -40,3 +40,14 @@ Bouton FR | EN dans l’en-tête (choix mémorisé dans `localStorage`, clé `no
 - Générateur de plan : option `lang: 'en'` dans `PlanInput` (textes anglais générés par `app/plan/planGenerator.ts`).
 
 Pour ajouter un texte : l’écrire en français dans `app.js`, puis ajouter sa traduction dans `i18n.en.js`.
+
+## Déploiement sur Vercel
+
+Site statique, sans build. Dans Vercel : **Add New → Project → importer le dépôt**, puis :
+
+- **Root Directory** : `training`
+- **Framework Preset** : Other ; **Build Command** et **Output Directory** : laisser vides
+- **Production Branch** : la branche à publier (par exemple `main` après fusion, ou `claude/nifty-mendel-ajxp0g`)
+
+`vercel.json` ajoute les en-têtes de sécurité de base. Ensuite, un domaine personnalisé se branche dans *Settings → Domains*.
+Avant de communiquer : renseigner `window.NOMA_TRAINING_ENDPOINT` ou une solution de statistiques, ajouter une page de mentions légales, et faire relire les contenus santé.
