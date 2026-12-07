@@ -437,8 +437,8 @@ button.pager__a--next { text-align: right; }
 .hs__in { width: 100%; box-sizing: border-box; padding: 16px 18px; font-size: 17px; border-radius: 14px; border: 2px solid transparent; background: #FBF8F1; color: #151711; }
 .hs__in:focus { outline: none; border-color: var(--run, #C6F135); }
 .hs__sugg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chip { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(245,241,232,.4); background: transparent; color: var(--sand); font: inherit; cursor: pointer; }
-.chip:hover { border-color: var(--sand); }
+.hs__sugg .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(245,241,232,.4); background: transparent; color: var(--sand); font: inherit; cursor: pointer; }
+.hs__sugg .chip:hover { border-color: var(--sand); }
 .hs__res { display: grid; gap: 8px; margin-top: 12px; }
 .sr { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: #FBF8F1; color: #151711; text-decoration: none; }
 .sr:hover, .sr:focus-visible { outline: 2px solid var(--run, #C6F135); }
@@ -475,3 +475,6 @@ button.pager__a--next { text-align: right; }
 .gl > .trow { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
 
 .trow__m { font-size: 13px; color: var(--sea); white-space: nowrap; }
+
+.btn--ghost.btn--small { border-color: rgba(245,241,232,.55); color: var(--sand); }
+.btn--ghost.btn--small:hover { background: var(--sand); color: var(--carbon); }
