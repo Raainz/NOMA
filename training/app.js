@@ -886,6 +886,8 @@
     var d = LEGAL[LANG] || LEGAL.fr, root = h('div', { class: 'view wrap wrap--read' });
     root.appendChild(head(d.title, d.lead, { back: [[], 'Accueil'] }));
     d.sections.forEach(function (sc) { root.appendChild(h('section', { class: 'blk' }, [h('h2', { text: sc[0] })].concat(sc[1].map(function (p) { return h('p', { class: 'legal-p', text: p }); })))); });
+    var cr = window.NOMA_CREDITS || [];
+    if (cr.length) root.appendChild(h('details', { class: 'blk credits' }, [h('summary', { text: 'Crédits photos' }), h('p', { class: 'legal-p', text: 'Photos issues de Wikimedia Commons, sous licences libres (CC BY, CC BY-SA, domaine public). Auteur, licence et source de chaque image :' }), h('ul', { class: 'credits__l' }, cr.map(function (c) { return h('li', {}, [c[0] + ' — ' + c[1] + ' — ' + c[2] + ' — ', h('a', { href: c[3], rel: 'noopener', target: '_blank', text: 'source' })]); }))]));
     return root;
   }
 

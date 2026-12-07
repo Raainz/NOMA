@@ -185,6 +185,7 @@ window.NOMA_UI_EN = {
   'Les essentiels': 'The essentials', 'Tapez un mot, ou choisissez un thème.': 'Type a word, or pick a theme.',
   'Touchez une séance pour voir le détail.': 'Tap a session to see the details.', 'Facile': 'Easy', 'Soutenu': 'Steady', 'Intense': 'Hard', 'Course': 'Race',
   'Le footing, votre séance de base': 'The easy run, your base session',
+  'Crédits photos': 'Photo credits', 'Photos issues de Wikimedia Commons, sous licences libres (CC BY, CC BY-SA, domaine public). Auteur, licence et source de chaque image :': 'Photos from Wikimedia Commons, under free licences (CC BY, CC BY-SA, public domain). Author, licence and source of each image:', 'source': 'source',
   'Mentions légales': 'Legal notice',
   'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
   '© WikiRun by NOMA': '© WikiRun by NOMA'

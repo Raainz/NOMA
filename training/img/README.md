@@ -15,3 +15,8 @@ l'aliment, le geste ou le décor, jamais une blessure. Gardez la liste des créd
 | Blessures fréquentes (cartes) | `body-injury-card-0` à `body-injury-card-4` : périostite, genou du coureur, tendon d'Achille, fasciite plantaire, ampoules (photos neutres : coureur de dos, chaussures sur la route, sentier…) |
 | Équipement | `prep-chaussures`, `prep-meteo`, `prep-tenue` |
 | Pièces de la tenue | `gear-<id>.jpg` : socks, tee, short, legging, bra, jacket, cap, watch (voir `content.js`) |
+
+## État actuel
+Des photos libres (Wikimedia Commons) sont déjà en place pour la plupart des éléments ; les crédits sont dans `CREDITS.md` et sur la page Mentions légales.
+**Photos encore manquantes** (les cartes s'affichent sans image) : `chevilles`, `montees-genoux`, `pont-fessier`, `step-up`, `casquette`, `gear-socks`, `gear-tee`, `gear-short`, `gear-bra`, `gear-jacket`, `gear-cap`, `gear-watch` (à vérifier), `gear-safety`, `gear-hydra`.
+Pour remplacer une photo, gardez le même nom de fichier et ajoutez son crédit dans `CREDITS.md` et `credits.js`.

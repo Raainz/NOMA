@@ -533,3 +533,7 @@ button.pager__a--next { text-align: right; }
 .rcard__b h3 { margin: 0 0 4px; font: 600 16px/22px var(--f-head); }
 .rcard__b p { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-2); }
 @media print { .rail { display: block; overflow: visible; } .rcard { width: auto; margin-bottom: 8px; break-inside: avoid; } }
+
+.credits > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.credits__l { font-size: 12px; line-height: 18px; color: var(--text-2); padding-left: 18px; }
+.credits__l a { color: inherit; }
