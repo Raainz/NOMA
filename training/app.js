@@ -529,6 +529,7 @@
   var KIND = { build: 'Progression', recovery: 'Semaine légère', taper: 'Affûtage', race: 'Semaine de course' };
   var dayFmt = function (ts) { return new Date(ts).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' }); };
   var paceTxt = function (r) { return fmtPace(r[0]) + ' – ' + fmtPace(r[1]) + ' /km'; };
+  var LEVELS = [['new', 'Je démarre', 'Je ne cours pas encore, ou moins de 30 minutes d’affilée.'], ['reg', 'Je cours déjà', 'Je cours 5 km ou 30 minutes sans m’arrêter.'], ['adv', 'Je suis à l’aise', 'Je cours régulièrement 10 km ou plus.']];
   var GOAL_OPTS = [['5k', 'Mon 5 km'], ['10k', 'Mon 10 km'], ['21k', 'Un semi-marathon']];
   var REFUSAL_STEP = { invalid: 5, pain: 6, minor: 6, too_soon: 4, too_hard: 1, past_date: 4 };
 
