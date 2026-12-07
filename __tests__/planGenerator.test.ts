@@ -27,6 +27,10 @@ describe('safety refusals', () => {
     expect(p.warnings.some((w) => w.includes('Préparation courte'))).toBe(true);
   });
   it('refuses a race date in the past', () => expect(code({ raceDate: day(2026, 6, 1) })).toBe('past_date'));
+  it('accepts a slow recent time without paces instead of refusing', () => {
+    const p = plan({ recentTime: { distanceKm: 5, seconds: 45 * 60 } });
+    expect(p.paceSource).toBe('none');
+  });
   it('refuses invalid inputs', () => {
     expect(code({ daysPerWeek: 7 })).toBe('invalid');
     expect(code({ weeklyKm: -3 })).toBe('invalid');

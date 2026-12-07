@@ -132,8 +132,12 @@ function validate(input) {
         return 'Le volume hebdomadaire doit être compris entre 0 et 150 km.';
     if (input.vmaKmh != null && !(input.vmaKmh >= 8 && input.vmaKmh <= 25))
         return 'La VMA doit être comprise entre 8 et 25 km/h.';
-    if (input.recentTime != null && estimateVma(input.recentTime.distanceKm, input.recentTime.seconds) === null)
-        return 'Ce temps récent semble irréaliste : vérifiez la distance et le temps.';
+    if (input.recentTime != null) {
+        const { distanceKm, seconds } = input.recentTime;
+        const speed = distanceKm / (seconds / 3600);
+        if (!(distanceKm > 0) || !(seconds > 0) || !(speed >= 2 && speed <= 25))
+            return 'Ce temps récent semble irréaliste : vérifiez la distance et le temps (ex. 5 km en 30:00).';
+    }
     if (input.age != null && !(input.age >= 5 && input.age <= 100))
         return 'Âge invalide.';
     return null;
@@ -230,7 +234,9 @@ function generatePlan(input, now = Date.now()) {
     }
     else if (input.recentTime) {
         vma = estimateVma(input.recentTime.distanceKm, input.recentTime.seconds);
-        paceSource = 'recent-time';
+        paceSource = vma === null ? 'none' : 'recent-time';
+        if (vma === null)
+            warnings.push('Votre temps récent est plus lent que ce que le calcul d’allures peut estimer : le plan donne l’effort à viser (sur 10) plutôt que des allures.');
     }
     const easyPace = vma ? 60 / (vma * 0.65) : DEFAULT_EASY_PACE[level];
     const avgPace = (t) => easyPace * AVG_MULT[t];
@@ -240,7 +246,7 @@ function generatePlan(input, now = Date.now()) {
         const f = t === 'race-pace' ? RACE_PACE_FRACTION[goal] : VMA_FRACTION[t];
         return f ? [60 / (vma * f[1]), 60 / (vma * f[0])] : null;
     };
-    if (paceSource === 'none')
+    if (paceSource === 'none' && !input.recentTime)
         warnings.push('Sans VMA ni temps récent, le plan donne l’effort à viser (sur 10) mais pas d’allure. Ajoutez un temps récent pour obtenir des allures estimées.');
     /* volume */
     const minMinutes = level === 'new' ? 15 : 20;

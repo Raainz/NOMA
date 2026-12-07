@@ -479,7 +479,7 @@
   var dayFmt = function (ts) { return new Date(ts).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }); };
   var paceTxt = function (r) { return fmtPace(r[0]) + ' – ' + fmtPace(r[1]) + ' /km'; };
   var GOAL_OPTS = [['5k', 'Mon 5 km'], ['10k', 'Mon 10 km'], ['21k', 'Un semi-marathon']];
-  var REFUSAL_STEP = { invalid: 3, pain: 6, minor: 6, too_soon: 4, too_hard: 1, past_date: 4 };
+  var REFUSAL_STEP = { invalid: 5, pain: 6, minor: 6, too_soon: 4, too_hard: 1, past_date: 4 };
 
   function indicativeBanner(text) {
     return h('div', { class: 'indic', role: 'note' }, [h('strong', { text: 'Plan indicatif' }), h('span', { text: text || 'Généré à partir de vos réponses. Il ne remplace ni un avis médical ni un coach.' })]);
