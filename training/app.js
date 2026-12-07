@@ -987,7 +987,7 @@
   function viewShoe() {
     see('shoe'); track('shoe_open');
     var root = h('div', { class: 'view wrap wrap--read' });
-    root.appendChild(head('Quelle chaussure pour moi ?', 'Quatre questions, trois types de chaussures. Aucune marque, aucun modèle : des critères pour choisir.', { back: [['preparer', 'equipement'], 'Équipement'] }));
+    root.appendChild(head('Quelle chaussure pour moi ?', 'Quatre questions, trois types de chaussures adaptés à votre façon de courir.', { back: [['preparer', 'equipement'], 'Équipement'] }));
     var box = h('div', { class: 'wiz' }); root.appendChild(box);
     function ask(n) {
       var q = SHOE.questions[n]; box.textContent = '';

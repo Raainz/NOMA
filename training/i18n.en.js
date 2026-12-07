@@ -147,7 +147,7 @@ window.NOMA_UI_EN = {
   'Quelle chaussure pour moi ?': 'Which shoe for me?', 'Quatre questions, une recommandation de type de chaussure.': 'Four questions, one shoe-type recommendation.',
   'Que mettre selon la météo ?': 'What to wear for the weather?', 'Réglez la température, on compose votre tenue.': 'Set the temperature, we put your outfit together.',
   'La tenue, pièce par pièce': 'Kit, piece by piece', '{0} fiches : chaussettes, haut, short, legging, veste…': '{0} sheets: socks, top, shorts, leggings, jacket…',
-  'Quatre questions, trois types de chaussures. Aucune marque, aucun modèle : des critères pour choisir.': 'Four questions, three types of shoe. No brand, no model: criteria to choose.',
+  'Quatre questions, trois types de chaussures adaptés à votre façon de courir.': 'Four questions, three types of shoe suited to the way you run.',
   'Question précédente': 'Previous question', 'Recommandation': 'Recommendation',
   'Vous courez un peu partout : une chaussure d’entraînement polyvalente avec une bonne accroche convient aussi.': 'You run a bit everywhere: a versatile training shoe with good grip also suits.',
   'Avant d’acheter': 'Before buying', 'Recommencer': 'Start over', 'Voir la tenue': 'See the kit',
