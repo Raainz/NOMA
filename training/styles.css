@@ -680,3 +680,13 @@ body.modal-open { overflow: hidden; }
 .hero__cta .btn--ghost:hover { background: #cbff6a; border-color: #cbff6a; color: var(--carbon); }
 .more > summary { background: var(--coral); border-color: var(--coral); color: var(--carbon); }
 .more > summary:hover, .more[open] > summary { background: #ff8467; border-color: #ff8467; color: var(--carbon); }
+
+/* Courses : colonne unique (la grille .stack à 2 colonnes étirait le bouton) */
+.rc { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+.rc > p { margin: 0; }
+.rc__bars { display: grid; gap: 10px; min-width: 0; }
+.rc__list { display: grid; gap: 10px; grid-template-columns: 1fr; min-width: 0; }
+@media (min-width: 900px) { .rc__list { grid-template-columns: repeat(2, 1fr); } }
+.rc > .btn--auto { align-self: flex-start; }
+.stack1 { margin-top: 14px; display: grid; gap: 10px; }
+.wiz__sub { margin: 0; font-weight: 600; }

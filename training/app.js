@@ -667,15 +667,15 @@
   }
 
   function viewRaces() {
-    var root = h('div', { class: 'stack' });
-    var list = h('div', { class: 'stack', 'aria-live': 'polite' });
+    var root = h('div', { class: 'rc' });
+    var list = h('div', { class: 'rc__list', 'aria-live': 'polite' });
     var races = null;
     function filters(rows, key) {
       return h('div', { class: 'rcf', role: 'group' }, rows.map(function (o) {
         return h('button', { type: 'button', class: 'rcf__b' + (raceF[key] === o[0] ? ' is-on' : ''), 'aria-pressed': String(raceF[key] === o[0]), text: o[1], onclick: function () { raceF[key] = o[0]; paint(); } });
       }));
     }
-    var bars = h('div', { class: 'stack' });
+    var bars = h('div', { class: 'rc__bars' });
     function paint() {
       bars.textContent = ''; bars.appendChild(filters(RKIND, 'kind')); bars.appendChild(filters(RDIST, 'dist'));
       list.textContent = '';
@@ -796,7 +796,7 @@
     var pre = mem.path || {};
     var draft = Object.assign({ daysPerWeek: 3, goal: { '5k': '5k', '10k': '10k', '21k': '21k' }[pre.goal] || null, level: pre.level || null }, mem.planInput || {});
     var rt = pendingRace; pendingRace = null;
-    if (rt) draft = { daysPerWeek: draft.daysPerWeek, goal: rt.goal, goalKm: rt.goalKm, raceDate: rt.ts, level: null };
+    if (rt) draft = { daysPerWeek: draft.daysPerWeek, goal: rt.goal, goalKm: rt.goalKm, raceDate: rt.ts, level: null, raceFixed: true, raceTitle: rt.title };
     var wiz = h('div', { class: 'wiz' });
 
     function shell(n, title, help) {
@@ -806,7 +806,7 @@
       wiz.appendChild(h('h2', { class: 'wiz__q', text: title }));
       if (help) wiz.appendChild(h('p', { class: 'lead', text: help }));
       box.appendChild(indicativeBanner());
-      if (rt) box.appendChild(h('p', { class: 'rtnote', text: F('Plan pour : {0} · {1}', rt.title, new Date(rt.ts).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' })) }));
+      if (draft.raceFixed && draft.raceTitle) box.appendChild(h('p', { class: 'rtnote', text: F('Plan pour : {0} · {1}', draft.raceTitle, new Date(draft.raceDate).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' })) }));
       box.appendChild(wiz);
     }
     function back(n) { return h('button', { type: 'button', class: 'btn btn--small', text: 'Retour', onclick: function () { step(n); } }); }
@@ -814,9 +814,43 @@
     var err = function () { return h('p', { class: 'err', role: 'alert' }); };
 
     function step(n) {
+      if (n === 4 && draft.raceFixed && draft.raceDate) n = 5;
       if (n === 1) {
         shell(1, 'Quel est votre objectif ?');
-        wiz.appendChild(h('div', { class: 'opts' }, GOAL_OPTS.map(function (o) { return h('button', { type: 'button', class: 'opt' + (draft.goal === o[0] ? ' is-sel' : ''), onclick: function () { draft.goal = o[0]; step(2); } }, [h('span', { class: 'opt__t', text: o[1] })]); })));
+        var rsel = h('select', { id: 'pl-race' }, [h('option', { value: '', text: T('Non, je choisis mon objectif') })]);
+        var zone = h('div', { class: 'stack1' }), upc = [];
+        var pickGoal = function (goal, goalKm, race) {
+          draft.goal = goal; draft.goalKm = goalKm == null ? undefined : goalKm;
+          if (race) { draft.raceFixed = true; draft.raceDate = new Date(race.date + 'T00:00:00').getTime(); draft.raceTitle = race.title; }
+          else draft.raceFixed = false;
+          step(2);
+        };
+        function draw() {
+          zone.textContent = '';
+          var race = upc.filter(function (r) { return r.id === rsel.value; })[0];
+          var opts;
+          if (race) {
+            var ds = race.distances_km.map(function (km) { return [km, raceGoal(race.kind, km)]; }).filter(function (x) { return x[1]; });
+            if (ds.length) {
+              zone.appendChild(h('p', { class: 'wiz__sub', text: 'Quelle distance courez-vous ?' }));
+              opts = ds.map(function (x) { return h('button', { type: 'button', class: 'opt', onclick: function () { pickGoal(x[1].goal, x[1].goalKm, race); } }, [h('span', { class: 'opt__t', text: String(x[0]).replace('.', COMMA) + ' km' })]); });
+            } else {
+              zone.appendChild(h('p', { class: 'wiz__sub', text: 'Distances non renseignées : choisissez votre objectif. La date de la course est reprise automatiquement.' }));
+              opts = GOAL_OPTS.map(function (o) { return h('button', { type: 'button', class: 'opt', onclick: function () { pickGoal(o[0], undefined, race); } }, [h('span', { class: 'opt__t', text: o[1] })]); });
+            }
+          } else {
+            opts = GOAL_OPTS.map(function (o) { return h('button', { type: 'button', class: 'opt' + (draft.goal === o[0] && !draft.raceFixed ? ' is-sel' : ''), onclick: function () { pickGoal(o[0]); } }, [h('span', { class: 'opt__t', text: o[1] })]); });
+          }
+          zone.appendChild(h('div', { class: 'opts' }, opts));
+        }
+        loadRaces().then(function (all) {
+          upc = all.filter(function (r) { return r.upcoming && r.date && !r.hidden; }).sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+          if (!upc.length) { rsel.closest('label').remove(); return; }
+          upc.forEach(function (r) { rsel.appendChild(h('option', { value: r.id, text: r.title + ' · ' + new Date(r.date + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short', year: 'numeric' }) })); });
+        }).catch(function () { var l = rsel.closest('label'); if (l) l.remove(); });
+        rsel.addEventListener('change', draw);
+        wiz.appendChild(field('Vous préparez une course du calendrier ?', rsel, 'Si oui, l’objectif et la date sont repris automatiquement.'));
+        wiz.appendChild(zone); draw();
       } else if (n === 2) {
         shell(2, 'Où en êtes-vous aujourd’hui ?');
         var lvls = draft.goal === 'ultra' ? LEVELS.filter(function (o) { return o[0] === 'adv'; }) : (draft.goal === '42k' || draft.goal === 'trail') ? LEVELS.filter(function (o) { return o[0] !== 'new'; }) : LEVELS;
@@ -849,20 +883,7 @@
         var tomorrow = new Date(Date.now() + 86400000), iso = tomorrow.getFullYear() + '-' + pad(tomorrow.getMonth() + 1) + '-' + pad(tomorrow.getDate());
         var dt = h('input', { type: 'date', min: iso, id: 'pl-date', value: draft.raceDate ? (function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); })(new Date(draft.raceDate)) : '' });
         var e4 = err();
-        var rsel = h('select', { id: 'pl-race' }, [h('option', { value: '', text: T('Choisir dans les courses à venir') })]);
-        loadRaces().then(function (all) {
-          var up = all.filter(function (r) { return r.upcoming && r.date && !r.hidden; }).sort(function (x, y) { return x.date < y.date ? -1 : 1; });
-          if (!up.length) { rsel.parentNode && rsel.parentNode.remove(); return; }
-          up.forEach(function (r) {
-            var o = h('option', { value: r.date, text: r.title + ' · ' + new Date(r.date + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short', year: 'numeric' }) });
-            if (dt.value === r.date) o.selected = true;
-            rsel.appendChild(o);
-          });
-        }).catch(function () { rsel.parentNode && rsel.parentNode.remove(); });
-        rsel.addEventListener('change', function () { if (rsel.value) { dt.value = rsel.value; e4.textContent = ''; } });
-        dt.addEventListener('input', function () { if (rsel.value && rsel.value !== dt.value) rsel.value = ''; });
-        wiz.appendChild(field('Une course du calendrier', rsel, 'La date est reprise automatiquement.'));
-        wiz.appendChild(field('Ou saisissez la date de la course', dt)); wiz.appendChild(e4);
+        wiz.appendChild(field('Date de la course', dt)); wiz.appendChild(e4);
         wiz.appendChild(h('div', { class: 'row-actions' }, [back(3),
           h('button', { type: 'button', class: 'btn btn--primary', text: 'Continuer', onclick: function () {
             var ts = dt.value ? new Date(dt.value + 'T00:00:00').getTime() : null;
@@ -880,7 +901,7 @@
         wiz.appendChild(h('div', { class: 'row' }, [field('Distance d’un effort récent', dsel), field('Temps réalisé (mm:ss ou h:mm:ss)', tm)]));
         wiz.appendChild(field('Ou votre VMA connue (km/h)', vm, 'Pas de VMA ? Le calculateur de l’onglet Comprendre vous aide à la mesurer.'));
         wiz.appendChild(e5);
-        wiz.appendChild(h('div', { class: 'row-actions' }, [back(4),
+        wiz.appendChild(h('div', { class: 'row-actions' }, [back(draft.raceFixed && draft.raceDate ? 3 : 4),
           h('button', { type: 'button', class: 'btn btn--primary', text: 'Continuer', onclick: function () {
             draft.recentTime = null; draft.vmaKmh = null;
             if (tm.value.trim()) { var s = parseTime(tm.value); if (!(s >= 60)) { setErr(e5, 'Temps invalide : essayez 27:30 ou 1:02:10.', [tm]); return; } draft.recentTime = { distanceKm: parseFloat(dsel.value), seconds: s }; }
