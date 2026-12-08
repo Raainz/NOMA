@@ -1,0 +1,7 @@
+{
+  "name": "noma-training",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NOMA Training / WikiRun : site statique + fonction d'administration du calendrier.",
+  "engines": { "node": "20.x" }
+}

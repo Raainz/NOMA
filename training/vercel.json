@@ -29,5 +29,7 @@
         }
       ]
     }
-  ]
+  ],
+  "installCommand": "echo 'rien à installer'",
+  "buildCommand": "echo 'site statique'"
 }
