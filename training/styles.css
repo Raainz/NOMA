@@ -678,3 +678,5 @@ body.modal-open { overflow: hidden; }
 .hero__cta .btn--primary:hover { background: #cbff6a; border-color: #cbff6a; }
 .hero__cta .btn--ghost { background: var(--lime); color: var(--carbon); border-color: var(--lime); }
 .hero__cta .btn--ghost:hover { background: #cbff6a; border-color: #cbff6a; color: var(--carbon); }
+.more > summary { background: var(--coral); border-color: var(--coral); color: var(--carbon); }
+.more > summary:hover, .more[open] > summary { background: #ff8467; border-color: #ff8467; color: var(--carbon); }
