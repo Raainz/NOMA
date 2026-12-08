@@ -1,0 +1,32 @@
+{
+  "user_agent": "NOMA-race-calendar/1.0 (+https://github.com/Raainz/NOMA)",
+  "delay_seconds": 2,
+  "sources": [
+    {
+      "id": "sportsense",
+      "name": "Sportsense",
+      "adapter": "woocommerce",
+      "enabled": true,
+      "base_url": "https://sportsense.tn",
+      "api": "/wp-json/wc/store/v1/products?per_page=100&page={page}",
+      "category_map": {
+        "course trail": "trail",
+        "course sur route": "road"
+      }
+    },
+    {
+      "id": "myevents",
+      "name": "MyEvents",
+      "adapter": "myevents",
+      "enabled": true,
+      "base_url": "https://myevents.tn",
+      "list_path": "/liste_evenement.php?y={year}",
+      "detail_path": "/event_detail.php?page=info&id={id}",
+      "sports": {
+        "1": "road",
+        "3": "trail"
+      },
+      "years_ahead": 1
+    }
+  ]
+}

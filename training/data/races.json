@@ -1,0 +1,1740 @@
+{
+  "generated": "2026-12-08",
+  "sources": {
+    "sportsense": 4,
+    "myevents": 80
+  },
+  "races": [
+    {
+      "id": "myevents-449",
+      "source": "myevents",
+      "title": "Tabarka Trail el Machina 2.0",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=449",
+      "date": "2026-01-04",
+      "date_confidence": "listing",
+      "place": "Tabarka Jendouba",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/2c11ebadae/affiche-tabarka-2026_Plan-de-travail-1.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-410",
+      "source": "myevents",
+      "title": "UTGS Ultra Trail Gazelles Sahara 6.0",
+      "url": "https://www.ultratrailgazelles.com/",
+      "date": "2026-01-10",
+      "date_confidence": "listing",
+      "place": "Tozeur",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/10a09f67b1a2d6c0/481903040_987888900114238_7340546330217493709_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-452",
+      "source": "myevents",
+      "title": "UTHINA QUEST – NATURE & CHALLENGE (AJIK 6.0)",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=452",
+      "date": "2026-01-11",
+      "date_confidence": "listing",
+      "place": "Khelidia Ben Arous",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/da2e0090a2/AFFICHE-web.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-446",
+      "source": "myevents",
+      "title": "Hippo Diarrhytus Run Semi-Marathon",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=446",
+      "date": "2026-01-18",
+      "date_confidence": "listing",
+      "place": "Bizerte Bizerte",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/b85f36312e/1920x580-(2).jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-450",
+      "source": "myevents",
+      "title": "Semi-Marathon AFH2 Nabeul 2026",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=450",
+      "date": "2026-02-01",
+      "date_confidence": "listing",
+      "place": "Cité Wafa AFH2 Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/6ec6aca960/AFFICHE-web-AFH2.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-462",
+      "source": "myevents",
+      "title": "Semi marathon boujaafer kantaoui sousse",
+      "url": "https://finisher.tn/course-sur-route/?evenement=91354&fbclid=IwY2xjawPd0KBleHRuA2FlbQIxMABicmlkETE2dENFbHhhUm9EOHI1aUpGc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHttFEMV37FIWUno60zKAEe5etRwyGzOlRuOxVyeEZDWibc4JHIHMhBZ_AIlM_aem_hcbfF4zw10-swzzbMWtAGw",
+      "date": "2026-02-15",
+      "date_confidence": "listing",
+      "place": "boujaafer kantaoui Sousse",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/24d67123ef/591836700_122212003460316607_3942344759573217199_n.png",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-484",
+      "source": "myevents",
+      "title": "La 5ème édition de Ooredoo Night Run by Xiaomi",
+      "url": "https://ooredoorun.tn/",
+      "date": "2026-03-14",
+      "date_confidence": "listing",
+      "place": "Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/fee328c915/Capture-d-ecran-2026-02-13-125710.png",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-479",
+      "source": "myevents",
+      "title": "VENERIA TRAIL 2.0",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=479",
+      "date": "2026-03-22",
+      "date_confidence": "listing",
+      "place": "Majaz Al Bab Béja",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/da12def73c/WhatsApp-Image-2026-02-06-at-20.40.38.jpeg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-429",
+      "source": "myevents",
+      "title": "Phoenix Running Challenge",
+      "url": "https://www.facebook.com/phoenix.running.challenge",
+      "date": "2026-03-28",
+      "date_confidence": "listing",
+      "place": "",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/1906cc39f2/568650280_790759283851218_1848796116476711002_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-463",
+      "source": "myevents",
+      "title": "Rabia Alim",
+      "url": "https://www.facebook.com/profile.php?id=61580664034700",
+      "date": "2026-03-29",
+      "date_confidence": "listing",
+      "place": "Gafsa",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/116edd285d/564769690_122109930831022134_7807512615341511291_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-406",
+      "source": "myevents",
+      "title": "GAÂFOUR TRAIL CHALLENGE 4.0",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=406",
+      "date": "2026-04-05",
+      "date_confidence": "listing",
+      "place": "GAÂFOUR Siliana",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/08e1ab29a007787b/627149629_926462153230422_364314716842110400_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-367",
+      "source": "myevents",
+      "title": "Semi Marathon Khélidia 2.0",
+      "url": "https://www.facebook.com/AJIK2020",
+      "date": "2026-04-05",
+      "date_confidence": "listing",
+      "place": "Khélidia Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/df3e79e3bffe79da/514008765_1106641751511372_3174527939043508088_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-490",
+      "source": "myevents",
+      "title": "Festival National Universitaire de Course à Pied 10e",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=490",
+      "date": "2026-04-09",
+      "date_confidence": "listing",
+      "place": "Menzel Abderrahmane Bizerte",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/f3a11d7f95/58562ba8-4299-4a44-9581-27201c87dfdd.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-456",
+      "source": "myevents",
+      "title": "Laroussia Trail Festival 2nd Edition",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=456",
+      "date": "2026-04-11",
+      "date_confidence": "listing",
+      "place": "Laroussia Manouba",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/ba95fab886/AFFICHE-web-Laarousseya-trail.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-441",
+      "source": "myevents",
+      "title": "TRAIL CASCADES BLELMA",
+      "url": "https://www.facebook.com/profile.php?id=100066988150540",
+      "date": "2026-04-12",
+      "date_confidence": "listing",
+      "place": "BLELMA Bizerte",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/b36b0fcb89/505931344_1031771122399150_2320786221858059478_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-489",
+      "source": "myevents",
+      "title": "RUNFEST L.C.I.C",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=489",
+      "date": "2026-04-19",
+      "date_confidence": "listing",
+      "place": "Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/af0985b1a0/affiche-fn_Plan-de-travail-1.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-444",
+      "source": "myevents",
+      "title": "TRAIL BNI MTIR",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=444",
+      "date": "2026-04-19",
+      "date_confidence": "listing",
+      "place": "BNI MTIR Jendouba",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/dea7a08462/622795623_893068680138803_2566789530187289448_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-453",
+      "source": "myevents",
+      "title": "Semi marathon Vaga RUN By Kromberg & Schubert 3.0",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=453",
+      "date": "2026-04-26",
+      "date_confidence": "listing",
+      "place": "------- Devant siège ------- Kromberg et Schubert Béja",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/525df55f63/Visuel-Vaga-Run-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-464",
+      "source": "myevents",
+      "title": "Shitana 7ᵉ édition",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSethhBGnVIsiR4Dcf4vBJuGbcFxQVNo42dbB1HbHQZYRNmtKw/viewform",
+      "date": "2026-05-01",
+      "date_confidence": "listing",
+      "place": "Nefza Béja",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/ea52741fef/577638557_1294033089187427_191825998119273695_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-438",
+      "source": "myevents",
+      "title": "Les Foulées de Mekna 3.0",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=438",
+      "date": "2026-05-03",
+      "date_confidence": "listing",
+      "place": "Moknine Monastir",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/38348a1d1b/WhatsApp-Image-2026-02-24-at-08.18.30.jpeg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-404",
+      "source": "myevents",
+      "title": "Semi-marathon de Bizerte 2.0",
+      "url": "https://www.facebook.com/profile.php?id=61575595014919",
+      "date": "2026-05-10",
+      "date_confidence": "listing",
+      "place": "Bizerte",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/519dd87097f1c2a7/508717798_1323409402857017_6892737752558681013_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-498",
+      "source": "myevents",
+      "title": "Semi-Marathon Militaire",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=498",
+      "date": "2026-05-17",
+      "date_confidence": "listing",
+      "place": "Avenue Habib Bourguiba Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/735996cff3/affiche-web.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-465",
+      "source": "myevents",
+      "title": "Trail & MTB Sidi Medien - Zaghouan",
+      "url": "https://www.facebook.com/outdoor.e",
+      "date": "2026-05-17",
+      "date_confidence": "listing",
+      "place": "Sidi Medien Zaghouan",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/2d6337a7d3/612450248_1184020347172288_6676890579920374667_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-496",
+      "source": "myevents",
+      "title": "ONE RUN TUNISIA 2026",
+      "url": "https://sportsense.tn/evenement/one-run-2026-kelibia/?fbclid=IwY2xjawRF5UFleHRuA2FlbQIxMABicmlkETFXZnNCMFU0TVh2c291ekFFc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHoVPv_Q1FbhEnPal_EgIre9Y3D0KVj0zr-FeVChhBY1P-Pth4dlXfvPPMVAG_aem_8wZsDDjvoN9MBEGay-jV7Q",
+      "date": "2026-05-23",
+      "date_confidence": "listing",
+      "place": "Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/37b258c490/668799136_1577189484413397_3506396729141352655_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-466",
+      "source": "myevents",
+      "title": "Neferis – Entre Histoire et Nature",
+      "url": "https://outdoorevents.tn/neferis-mtb-xcm/?fbclid=IwY2xjawPd1dpleHRuA2FlbQIxMABicmlkETE2dENFbHhhUm9EOHI1aUpGc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHuT6-MqlRgsrcwNl8YpHqRfYKpBbFubo7ogIvRd3hDPf7rO-NMOIbMa3nT3b_aem_jfj82_HuVsM1raBTw3_RsA",
+      "date": "2026-06-07",
+      "date_confidence": "listing",
+      "place": "Khanguet El Hojjej Nabeul",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/b2eff31ef0/NEFERIS-AFFICHE-5-300x275.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-460",
+      "source": "myevents",
+      "title": "Run Of Heroes 0.5",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=460",
+      "date": "2026-06-07",
+      "date_confidence": "listing",
+      "place": "La Marsa Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/3b047cb4c0/1920-x-580-Run-of-Heroes-V.jpeg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-471",
+      "source": "myevents",
+      "title": "TRAIL 3R",
+      "url": "https://www.facebook.com/profile.php?id=100048671597601",
+      "date": "2026-06-21",
+      "date_confidence": "listing",
+      "place": "Korbous Nabeul",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/b50dfa7f99/599410668_25831342306471557_1981002911335554785_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-485",
+      "source": "myevents",
+      "title": "Rimel By Night 2ᵉ",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=485",
+      "date": "2026-06-27",
+      "date_confidence": "listing",
+      "place": "Rimel Beach Menzel Jemil Bizerte",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/c9f9cb12da/Capture-d-ecran-2026-05-08-093821.png",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-510",
+      "source": "myevents",
+      "title": "Les Foulées de l'ATUMAL",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=510",
+      "date": "2026-09-06",
+      "date_confidence": "listing",
+      "place": "Les Berges du Lac Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/2c79edd435/affiche-ATUMA-RUN_Plan-de-travail-1.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-511",
+      "source": "myevents",
+      "title": "UGFS Run 5.0",
+      "url": "https://sportsense.tn/evenement/ugfs-5eme-edition/",
+      "date": "2026-09-20",
+      "date_confidence": "listing",
+      "place": "La Marsa Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/e4a3cee8da/753164124_877118772139265_6019354334719896076_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-439",
+      "source": "myevents",
+      "title": "MAHDIA Run 2.0 By Vitalait",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=439",
+      "date": "2026-09-27",
+      "date_confidence": "listing",
+      "place": "Grande Mosquée Fatimide Mahdia",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/9201030f5b/ChatGPT-Image-28-juil.-2026--11_47_11.png",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-472",
+      "source": "myevents",
+      "title": "Ultra Mirage El Djerid 10e",
+      "url": "https://www.ultramirage.com/?fbclid=IwY2xjawPgGmxleHRuA2FlbQIxMABicmlkETFGbG1sam1IQ3llcFkweElac3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHrJrGI0-C6XMZsWn8osFxo3kxW5oDb8EbhyIRU2NxfoVWe-6G4xkgjQg46N3_aem_EI_t3ciXpkAfDYvJ_Cny1g",
+      "date": "2026-10-03",
+      "date_confidence": "listing",
+      "place": "Tozeur",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/09e3542125/482250136_1017480853746104_8193482939036278572_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-473",
+      "source": "myevents",
+      "title": "Run In Carthage 10e",
+      "url": "https://sportsense.tn/evenement/run-in-carthage-2026/",
+      "date": "2026-10-04",
+      "date_confidence": "listing",
+      "place": "Carthage Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/20ee149808/581933672_830529893060798_3195334835269949706_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-477",
+      "source": "myevents",
+      "title": "Semi-Marathon Oasis Gabès 6.0",
+      "url": "https://www.facebook.com/semimarathonoasisdegabes",
+      "date": "2026-10-04",
+      "date_confidence": "listing",
+      "place": "Gabès",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/bfa4a3e167/621271205_1432375462019467_4085354627381812195_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-448",
+      "source": "myevents",
+      "title": "Kyranis Run – 3ᵉ Édition",
+      "url": "https://www.kyranisrun.tn/#races",
+      "date": "2026-10-10",
+      "date_confidence": "listing",
+      "place": "Kerkenah Sfax",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/6ec5a583d1/567298875_122191243730336458_5677261393475876202_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-518",
+      "source": "myevents",
+      "title": "Goulette family Run",
+      "url": "https://www.facebook.com/profile.php?id=61593965503833",
+      "date": "2026-10-15",
+      "date_confidence": "listing",
+      "place": "La Goulette Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/28bc093a3f/824934693_122115372375465516_4235485139328941375_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-475",
+      "source": "myevents",
+      "title": "Défis du chott tunisie 29e",
+      "url": "https://www.facebook.com/groups/394056072155606/user/100054409302813/",
+      "date": "2026-10-24",
+      "date_confidence": "listing",
+      "place": "sud Tunisien Tozeur",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/0fb027f47d/618307311_1364523572037940_6129188282355988490_n.png",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-487",
+      "source": "myevents",
+      "title": "Semi Marathon Nourane 11e",
+      "url": "https://sportsense.tn/evenement/semi-marathon-nourane/",
+      "date": "2026-10-25",
+      "date_confidence": "listing",
+      "place": "Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/4f3742f6e6/644242768_1318391960334369_76798249728513261_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-520",
+      "source": "myevents",
+      "title": "Trai'ELLE",
+      "url": "https://www.facebook.com/TraiElle2023",
+      "date": "2026-10-30",
+      "date_confidence": "listing",
+      "place": "Tabarka Jendouba",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/fea5f69ef3/717297908_976381435379306_6584334662337127878_n.png",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-521",
+      "source": "myevents",
+      "title": "PINK TRAIL",
+      "url": "https://finisher.tn/event/91368?fbclid=IwY2xjawUrUg5leHRuA2FlbQIxMABwZG9mBWJyaWQRMU5oOUxqekVuSE5PMXVKMG1zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeTFmiH5PnQ_wOTuRQU548Vbum-k_RpdcJ89M-H3Hx-c2YtSTf_TccftYWS8I_aem_c1WaXOXxqOwqwcxYOvxSMg",
+      "date": "2026-10-31",
+      "date_confidence": "listing",
+      "place": "Aïn Draham Jendouba",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/777cfc5804/773339173_4695576904004844_5944797189882482957_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-522",
+      "source": "myevents",
+      "title": "Steps for Peace 2.0",
+      "url": "https://www.facebook.com/steps.for.peace.sfax",
+      "date": "2026-11-01",
+      "date_confidence": "listing",
+      "place": "Sfax",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/7b49a5a958/813959161_122139504537029472_3486167596122154175_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-476",
+      "source": "myevents",
+      "title": "RIMEL CHALLENGE 5.0",
+      "url": "https://sportsense.tn/evenement/rimel-challenge-by-natilait/",
+      "date": "2026-11-08",
+      "date_confidence": "listing",
+      "place": "Rimel Beach Menzel Jemil Bizerte",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/2e818a63cb/591222049_824390717166815_436639795983087002_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-481",
+      "source": "myevents",
+      "title": "Earth Run 2ème édition",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=481",
+      "date": "2026-11-15",
+      "date_confidence": "listing",
+      "place": "Sidi Hassine Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/11a4053e92/16264.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-494",
+      "source": "myevents",
+      "title": "Marathon Trail des Oasis",
+      "url": "https://marathondesoasis.com/index.php",
+      "date": "2026-11-16",
+      "date_confidence": "listing",
+      "place": "Tozeur",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/570dff9de3/631788861_122211259238348290_2205823212547812523_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-504",
+      "source": "myevents",
+      "title": "SOS RUN",
+      "url": "https://www.sosrun.tn/",
+      "date": "2026-11-22",
+      "date_confidence": "listing",
+      "place": "Sousse",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/03edb81122/SOS_Run_2026_.png",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "sportsense-30443",
+      "source": "sportsense",
+      "title": "Touza Trail Challenge 2026",
+      "url": "https://sportsense.tn/evenement/touza-trail-challenge-2026/",
+      "date": "2026-11-22",
+      "date_confidence": "listing",
+      "kind": "trail",
+      "distances_km": [
+        1,
+        8,
+        20
+      ],
+      "goal": "trail",
+      "price_from_tnd": 10.0,
+      "image": "https://sportsense.tn/wp-content/uploads/2026/09/825329709_122095791153497088_8274104173204005031_n-e1790669928303.jpg",
+      "summary": " Bienvenue à la première édition du Touza Trail Challenge ! Le dimanche 22 novembre 2026 , nous vous invitons à vivre une journée sportive, conviviale et authentique au cœur des campagnes de Touza. En pleine saison de la cueillette des olives, nos parcours vous emmèneront à trave",
+      "needs_review": false,
+      "sources": [
+        "sportsense",
+        "myevents"
+      ],
+      "place": "Touza Monastir",
+      "urls": {
+        "sportsense": "https://sportsense.tn/evenement/touza-trail-challenge-2026/",
+        "myevents": "https://sportsense.tn/evenement/touza-trail-challenge-2026/"
+      },
+      "upcoming": false
+    },
+    {
+      "id": "myevents-523",
+      "source": "myevents",
+      "title": "Marathon COMAR de Tunis Carthage 39ème édition",
+      "url": "https://myevents.tn/comar/event_detail.php?id=417&subpage=info",
+      "date": "2026-12-06",
+      "date_confidence": "listing",
+      "place": "Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/dfb3fc76d9/BANNER-1920X580.jpg",
+      "summary": "",
+      "needs_review": false,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "myevents-508",
+      "source": "myevents",
+      "title": "CHALLENGE KORBOS ULTRA TRAIL 2026",
+      "url": "https://www.facebook.com/events/1286765926885838/?acontext=%7B%22event_action_history%22%3A[%7B%22mechanism%22%3A%22attachment%22%2C%22surface%22%3A%22newsfeed%22%7D]%2C%22ref_notif_type%22%3Anull%7D",
+      "date": "2026-12-13",
+      "date_confidence": "listing",
+      "place": "KORBOS Nabeul",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/dafdd5f3e1/568597461_25303761772562949_3160140033399497309_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "sportsense-21101",
+      "source": "sportsense",
+      "title": "Semi-Marathon de l’Amitié Tuniso-Allemande",
+      "url": "https://sportsense.tn/evenement/semi-marathon-de-lamitie-tuniso-allemande/",
+      "date": "2026-12-13",
+      "date_confidence": "listing",
+      "kind": "road",
+      "distances_km": [
+        2,
+        5,
+        21
+      ],
+      "goal": "21k",
+      "price_from_tnd": 10.0,
+      "image": "https://sportsense.tn/wp-content/uploads/2026/09/IMG-20260930-WA0017.jpg",
+      "summary": "Rendez-vous le 13 décembre 2026 à Nabeul pour la 37ᵉ édition du Semi-Marathon de l’Amitié Tuniso-Allemande , un événement sportif placé sous le signe de l’amitié, du partage et de la convivialité entre la Tunisie et l’Allemagne. Venez relever le défi sur un parcours au cœur de Na",
+      "needs_review": false,
+      "sources": [
+        "sportsense",
+        "myevents"
+      ],
+      "place": "Nabeul",
+      "urls": {
+        "sportsense": "https://sportsense.tn/evenement/semi-marathon-de-lamitie-tuniso-allemande/",
+        "myevents": "https://sportsense.tn/evenement/semi-marathon-de-lamitie-tuniso-allemande/"
+      },
+      "upcoming": true
+    },
+    {
+      "id": "myevents-537",
+      "source": "myevents",
+      "title": "OLIVE TRAIL TUNISIA | 1ᵉ édition",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=537",
+      "date": "2026-12-18",
+      "date_confidence": "listing",
+      "place": "Hania, Kalâa Kébira Sousse",
+      "kind": "trail",
+      "distances_km": [
+        6,
+        20
+      ],
+      "goal": "trail",
+      "price_from_tnd": 20.0,
+      "image": "https://myevents.tn/espace_client/uploads/dadcf8f556/olive_trail_desktop.jpg.jpeg",
+      "summary": "Préparez-vous à vivre une aventure sportive au cœur de la nature !Le vendredi 18 décembre 2026, Hania, à Kalâa Kébira, accueillera la première édition de l’Olive Trail Tunisia, une expérience qui invite les passionnés de trail et les amo... En savoir plus Préparez-vous à vivre un",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-470",
+      "source": "myevents",
+      "title": "Endurance Trail Series 6.0",
+      "url": "https://www.facebook.com/Endurance.trail.challenge",
+      "date": "2026-12-19",
+      "date_confidence": "listing",
+      "place": "Sajnen Bizerte",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/108635b390/599945597_1332869648638279_3149077804932135404_n.png",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-468",
+      "source": "myevents",
+      "title": "Chrahil Olive Challenge 5.0",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=468",
+      "date": "2026-12-20",
+      "date_confidence": "listing",
+      "place": "Chrahil Monastir",
+      "kind": "trail",
+      "distances_km": [
+        1,
+        8,
+        21
+      ],
+      "goal": "trail",
+      "price_from_tnd": 10.0,
+      "image": "https://myevents.tn/espace_client/uploads/9c58f87d7c/affiche-1920-x-580-px.jpg",
+      "summary": "Chers coureurs et trailers,Prêts à relever le défi ? Rendez-vous le 20 décembre 2026 à Chrahil pour la 5ᵉ édition du CHRAHIL OLIVE CHALLENGE !Une nouvelle édition, de nouveaux défis et toujours la même passion pour le sport et la nature ! ... En savoir plus Chers coureurs et trai",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-535",
+      "source": "myevents",
+      "title": "Trail Dog Master 2.0",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=535",
+      "date": "2026-12-20",
+      "date_confidence": "listing",
+      "place": "Ranch Felix Haddad Bizerte",
+      "kind": "trail",
+      "distances_km": [
+        2,
+        3
+      ],
+      "goal": null,
+      "price_from_tnd": 80.0,
+      "image": "https://myevents.tn/espace_client/uploads/355a155378/d8bd72cb-ed7a-4c7f-823d-bf5ea7540d23-(1).jpg",
+      "summary": "Ranch Felix Haddad organise la deuxième édition de la course “Trail Dog Masters”Date: Le 20 December 2026Lieux: Ranch Felix Haddad Une course, une mission, un impact !Participez à la première édition de Trail Dog Masters et venez courir... En savoir plus Ranch Felix Haddad organi",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "sportsense-34879",
+      "source": "sportsense",
+      "title": "Ultra Boreas 2026",
+      "url": "https://sportsense.tn/evenement/ultra-boreas-2026/",
+      "date": "2026-12-26",
+      "date_confidence": "listing",
+      "kind": "trail",
+      "distances_km": [
+        20,
+        80
+      ],
+      "goal": "ultra",
+      "price_from_tnd": 45.0,
+      "image": "https://sportsense.tn/wp-content/uploads/2026/10/825351380_122199878222934186_5881780589895389155_n-2.jpg",
+      "summary": "ULTRA BOREAS — Le trail au point le plus au nord de l’Afrique Ultra Boreas est un événement de trail running organisé à Cap Angela, dans la région de Bizerte, au nord de la Tunisie. Inspiré par Borée, le vent du Nord dans la mythologie grecque, l’événement invite les coureurs à v",
+      "needs_review": false,
+      "sources": [
+        "sportsense",
+        "myevents"
+      ],
+      "place": "Cap Angela Bizerte",
+      "urls": {
+        "sportsense": "https://sportsense.tn/evenement/ultra-boreas-2026/",
+        "myevents": "https://www.facebook.com/profile.php?id=61578025581545"
+      },
+      "upcoming": true
+    },
+    {
+      "id": "myevents-524",
+      "source": "myevents",
+      "title": "Tabarka Trail el Machina 3.0",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=524",
+      "date": "2027-01-03",
+      "date_confidence": "listing",
+      "place": "Tabarka Jendouba",
+      "kind": "trail",
+      "distances_km": [
+        5,
+        11,
+        24,
+        32
+      ],
+      "goal": "trail",
+      "price_from_tnd": 20.0,
+      "image": "https://myevents.tn/espace_client/uploads/b62e48d844/Gemini_Generated_Image_ai2b7oai2b7oai2b.jpg",
+      "summary": "TABARKA TRAIL EL MACHINA 3 – ÉDITION SPÉCIALERendez-vous le 3 janvier 2027 à Tabarka pour la 3ème édition du Tabarka Trail El Machina, une aventure sportive au cœur de paysages naturels exceptionnels, entre forêts, montagnes et mer.Cette nou... En savoir plus TABARKA TRAIL EL MAC",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "sportsense-43930",
+      "source": "sportsense",
+      "title": "NATURE & CHALLENGE AJIK 7.0",
+      "url": "https://sportsense.tn/evenement/nature-challenge-ajik-7-0/",
+      "date": "2027-01-10",
+      "date_confidence": "listing",
+      "kind": "trail",
+      "distances_km": [
+        1,
+        5,
+        10,
+        15,
+        30
+      ],
+      "goal": "trail",
+      "price_from_tnd": 10.0,
+      "image": "https://sportsense.tn/wp-content/uploads/2026/11/IMG-20261126-WA0004.jpg",
+      "summary": "L’Association Jeunes Initiateurs de Khelidia (AJIK) organise la septième édition de Nature & Challenge – UthinaQuest, un événement sportif, touristique et culturel qui associe sport, nature, histoire et aventure. Cette initiative vise à promouvoir la pratique sportive, valoriser ",
+      "needs_review": false,
+      "sources": [
+        "sportsense",
+        "myevents"
+      ],
+      "place": "Khelidia Ben Arous",
+      "urls": {
+        "sportsense": "https://sportsense.tn/evenement/nature-challenge-ajik-7-0/",
+        "myevents": "https://www.facebook.com/AJIK2020"
+      },
+      "upcoming": true
+    },
+    {
+      "id": "myevents-493",
+      "source": "myevents",
+      "title": "Hippo Diarrhytus Run by Natilait - 2ème Édition",
+      "url": "https://myevents.tn/event_detail.php?page=info&id=493",
+      "date": "2027-01-17",
+      "date_confidence": "listing",
+      "place": "Devant le Gouvernorat de Bizerte Bizerte",
+      "kind": "road",
+      "distances_km": [
+        7,
+        21
+      ],
+      "goal": "21k",
+      "price_from_tnd": 15.0,
+      "image": "https://myevents.tn/espace_client/uploads/dcbf40d765/Ouverture-des-inscriptions-01.jpg",
+      "summary": "Prêt pour un défi épique ?Rejoins-nous pour le semi-marathon Hippo Diarrhytus Run organisé par Natialit à Bizerte, le 17 janvier 2027 !Plus qu’une simple course, c’est un moment de partage, de dynamisme et de découverte, porté par l’éne... En savoir plus Prêt pour un défi épique ",
+      "needs_review": false,
+      "external_link": false,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-469",
+      "source": "myevents",
+      "title": "Ultra Trail Gazelles Sahara 7.0",
+      "url": "https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.ultratrailgazelles.com%2Fboutique%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAYnJpZBExRmxtbGptSEN5ZXBZMHhJWnNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR4gL1KexxBADEsFF0ARv9MeSC97hz7DRJltj7WvPP2NzLqR_M67iYoKT_dNiQ_aem_GrKpPiKqNnq3fnCtzST7Ww&h=AT3xMKYvK1G2W6XX_oGt4tvrM6d5r2xhpL1nvAdWa5nwrG0O25jbG965j4CGRdncUH7u3Y7j5CQz9bzx3pB-ZaEiGPUYFihMoB6da4J6s77OhzkEZghv2T1Ncdlpe--93evNN6jfIDZKF6Wb&__tn__=q&c[0]=AT1BmzXs1txDG-mOQgNFAS7yZoqkDvjtySHSI7Z0EIH1fCrnmRwYuIx2XVhzKxDRcclbji8um2GayWMefvFWfxobjrLT00Rm6DLpgsqIc4W9dTlPipDLaBzWOYe0IZFqRql3Wun2Yb32gjftKnwooUYrURBzLTLkXhQ",
+      "date": "2027-01-23",
+      "date_confidence": "listing",
+      "place": "Hezoua Tozeur",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/d97ebb93d7/617022921_1232892515613874_7077654968186649106_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-545",
+      "source": "myevents",
+      "title": "Semi-Marathon AFH2 - 2.0",
+      "url": "https://www.facebook.com/profile.php?id=61583888758596",
+      "date": "2027-01-24",
+      "date_confidence": "listing",
+      "place": "Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/3ae8c463fd/Capture-d-ecran-2026-11-25-110257.png",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-507",
+      "source": "myevents",
+      "title": "Semi Marathon Boujaafer Kantaoui Sousse",
+      "url": "https://www.facebook.com/events/1286765926885838/?acontext=%7B%22event_action_history%22%3A[%7B%22mechanism%22%3A%22attachment%22%2C%22surface%22%3A%22newsfeed%22%7D]%2C%22ref_notif_type%22%3Anull%7D",
+      "date": "2027-01-31",
+      "date_confidence": "listing",
+      "place": "boujaafer kantaoui sousse Sousse",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/882ede86bb/672673455_1737489030994023_8248098029065067793_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-528",
+      "source": "myevents",
+      "title": "Rabia Alim 2.0",
+      "url": "https://www.facebook.com/profile.php?id=61580664034700",
+      "date": "2027-03-21",
+      "date_confidence": "listing",
+      "place": "Alim Gafsa",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/38c4019944/661343200_122137220979022134_1180687728324988873_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-527",
+      "source": "myevents",
+      "title": "Veneria Trail 3.0",
+      "url": "https://www.facebook.com/veneriatrail/",
+      "date": "2027-03-21",
+      "date_confidence": "listing",
+      "place": "Medjez El Bab Béja",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/5167e8d8e9/655619125_122194529048530446_1069325469052137254_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-529",
+      "source": "myevents",
+      "title": "Phoenix Running Challenge 5.0",
+      "url": "https://www.facebook.com/phoenix.running.challenge/photos",
+      "date": "2027-03-27",
+      "date_confidence": "listing",
+      "place": "Mahres Sfax",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/44ca41cba1/468525082_540059655587850_9111107461577318783_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-512",
+      "source": "myevents",
+      "title": "Les Foulées du Mégara 14e",
+      "url": "https://www.facebook.com/LesFouleesDuMegara",
+      "date": "2027-03-28",
+      "date_confidence": "listing",
+      "place": "La Marsa Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/027676eaaf/756042890_1762813625064422_5357539280487151928_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-532",
+      "source": "myevents",
+      "title": "GAÂFOUR TRAIL CHALLENGE 5.0",
+      "url": "https://www.facebook.com/TRA.Tunsian.Running.Adventures",
+      "date": "2027-04-04",
+      "date_confidence": "listing",
+      "place": "GAÂFOUR Siliana",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/888b2de7cd/845294591_2004575533589179_7214914739943651814_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-499",
+      "source": "myevents",
+      "title": "Laroussia Trail Festival 3nd Edition",
+      "url": "https://www.facebook.com/CYM13dec2020?locale=be_BY",
+      "date": "2027-04-09",
+      "date_confidence": "listing",
+      "place": "Manouba",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/13eac5ce33/672789830_1391749726304721_8544911378878932302_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-530",
+      "source": "myevents",
+      "title": "TRAIL BNI MTIR 6.0",
+      "url": "https://www.facebook.com/profile.php?id=100083070381875",
+      "date": "2027-04-18",
+      "date_confidence": "listing",
+      "place": "BNI MTIR Jendouba",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/1d5b7f1475/690668627_976825781763092_3827824758773504067_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-542",
+      "source": "myevents",
+      "title": "Semi marathon Vaga RUN By Kromberg & Schubert 4.0",
+      "url": "https://www.facebook.com/vagarun",
+      "date": "2027-04-25",
+      "date_confidence": "listing",
+      "place": "Béja",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/8bf2287c2b/914499261_122320977104202342_7534454731431920731_n-(1).jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-502",
+      "source": "myevents",
+      "title": "Les Foulées de Mekna",
+      "url": "https://www.facebook.com/lesfouleesdemekna",
+      "date": "2027-05-02",
+      "date_confidence": "listing",
+      "place": "Moknine Monastir",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/2bec68bc46/Gemini_Generated_Image_6cwtrk6cwtrk6cwt.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-544",
+      "source": "myevents",
+      "title": "Semi-marathon de Bizerte 3.0",
+      "url": "https://www.facebook.com/profile.php?id=61575595014919",
+      "date": "2027-05-09",
+      "date_confidence": "listing",
+      "place": "Bizerte",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/381fdd11cf/906771343_1138077208767048_7510698799074081125_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-509",
+      "source": "myevents",
+      "title": "RVSPINA RACE 4.0",
+      "url": "https://www.facebook.com/TRA.Tunsian.Running.Adventures",
+      "date": "2027-05-30",
+      "date_confidence": "listing",
+      "place": "",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/f95f9c8a16/721759023_4816387108588173_2334055871776952753_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-531",
+      "source": "myevents",
+      "title": "Run of Heroes 6.0",
+      "url": "https://www.facebook.com/AssociationTunisienneDesGreffesDeLaMoelleOsseuse",
+      "date": "2027-06-06",
+      "date_confidence": "listing",
+      "place": "La Marsa Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/beec8e2f2c/487226398_1312135140633688_2226155127649918181_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-526",
+      "source": "myevents",
+      "title": "LES FOULÉES DE L'ATUMAL 2.0",
+      "url": "https://www.facebook.com/Atumalassociation",
+      "date": "2027-09-05",
+      "date_confidence": "listing",
+      "place": "Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/6f956de11f/affiche-ATUMA-RUN_Plan-de-travail-1.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-533",
+      "source": "myevents",
+      "title": "MAHDIA Run 3.0 By Vitalait",
+      "url": "https://www.facebook.com/TRA.Tunsian.Running.Adventures",
+      "date": "2027-09-26",
+      "date_confidence": "listing",
+      "place": "Mahdia",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/ee1601a16e/842678441_1622454516207491_3708274827050341602_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-549",
+      "source": "myevents",
+      "title": "Ultra Mirage El Djerid 11e",
+      "url": "https://www.ultramirage.com/?fbclid=IwY2xjawVzlghleHRuA2FlbQIxMABwZG9mBWJyaWQRMUZVQVRTeUprWVFwYllvVDlzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfiLDcjaSLbAWjzk8vojkHbVsROQKlkJzFPRIj7IA7UUpdN3G0C5h8PmVE52k_aem_IenupabPh7KoLnZDQisurg",
+      "date": "2027-10-02",
+      "date_confidence": "listing",
+      "place": "El Djerid Tozeur",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/ebe85431ec/Capture-d-ecran-2026-11-25-112154.png",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-534",
+      "source": "myevents",
+      "title": "Run in Carthage 11ᵉ",
+      "url": "https://www.runincarthage.com/?fbclid=IwY2xjawVCrXhleHRuA2FlbQIxMABwZG9mBWJyaWQRMVRZWE1pc0M1RVN2dTBqMWpzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEerKo5x6JsrP168XDCSeIOhub38OwqZwdvjinVvnKbHJVezxR4OFeUXMjfgMo_aem_7ESHrRryJdo8JkNEdXQk7w",
+      "date": "2027-10-03",
+      "date_confidence": "listing",
+      "place": "Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/cf4bae664c/dgsgs.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-547",
+      "source": "myevents",
+      "title": "Kyranis Run – 4ᵉ Édition",
+      "url": "https://www.facebook.com/profile.php?id=61560093765301",
+      "date": "2027-10-09",
+      "date_confidence": "listing",
+      "place": "Kerkennah Sfax",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/ac7f189b6d/Capture-d-ecran-2026-11-25-111344.png",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-548",
+      "source": "myevents",
+      "title": "Semi Marathon Oasis de Gabès 7.0",
+      "url": "https://www.facebook.com/semimarathonoasisdegabes",
+      "date": "2027-10-10",
+      "date_confidence": "listing",
+      "place": "Gabès",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/f63a81262b/855454897_2558148801359760_7368020344177869749_n-(1).jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-546",
+      "source": "myevents",
+      "title": "Semi-Marathon Nourane « courir contre le cancer »",
+      "url": "https://www.facebook.com/association.nourane",
+      "date": "2027-10-10",
+      "date_confidence": "listing",
+      "place": "Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/f1c0206e11/863247600_1048697774850400_175639049364400966_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    },
+    {
+      "id": "myevents-550",
+      "source": "myevents",
+      "title": "Earth Run by COFICAB 3e",
+      "url": "https://www.facebook.com/p/Earth-Run-61575071874000/?locale=fr_FR",
+      "date": "2027-11-14",
+      "date_confidence": "listing",
+      "place": "Tunis",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/87269c77e8/924565385_122198148284835729_569494719828865663_n.jpg",
+      "summary": "",
+      "needs_review": true,
+      "external_link": true,
+      "sources": [
+        "myevents"
+      ],
+      "upcoming": true
+    }
+  ]
+}
