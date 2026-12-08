@@ -129,7 +129,7 @@ function scenarios(L) {
       await cap(page, t('24 termes expliqués simplement', '24 terms explained simply'), 1200);
       await cap(page, t('Cherche un mot', 'Search for a word'), 900);
       await type(page, page.locator('#gl-q'), t('seuil', 'threshold'), 1100);
-      await tap(page, page.locator('.rowcard').first(), 900);
+      await tap(page, page.locator('.trow').first(), 900);
       await cap(page, t('Définition, pourquoi c’est important, comment le mesurer', 'Definition, why it matters, how to measure it'), 1800);
       await scroll(page, 360, 1400); await scroll(page, 360, 1400);
       await top(page);
@@ -150,7 +150,7 @@ function scenarios(L) {
       await tap(page, tab(page, 'preparer'), 700);
       await tap(page, page.locator('.seg a', { hasText: t('Équipement', 'Gear') }), 800);
       await cap(page, t('Équipement : chaussures, météo, tenue', 'Gear: shoes, weather, kit'), 1300);
-      await tap(page, page.locator('.rowcard').first(), 900);
+      await tap(page, page.locator('a[href*="equipement--chaussures"]'), 900);
       for (let i = 0; i < 4; i++) {
         await cap(page, t('Question ' + (i + 1) + ' sur 4', 'Question ' + (i + 1) + ' of 4'), 600);
         await tap(page, page.locator('.opt').nth(i === 0 ? 0 : 1), 800);
@@ -165,7 +165,7 @@ function scenarios(L) {
       await intro(page);
       await tap(page, tab(page, 'preparer'), 700);
       await tap(page, page.locator('.seg a', { hasText: t('Équipement', 'Gear') }), 800);
-      await tap(page, page.locator('.rowcard').nth(1), 1000);
+      await tap(page, page.locator('a[href*="equipement--meteo"]'), 1000);
       await cap(page, t('Règle la température', 'Set the temperature'), 900);
       const slide = async (from, to) => { const step = from < to ? 1 : -1; for (let v = from; v !== to + step; v += step) { await page.evaluate((x) => { const r = document.querySelector('#wx-r'); r.value = x; r.dispatchEvent(new Event('input', { bubbles: true })); }, v); await wait(70); } };
       await slide(18, 4); await wait(900);
