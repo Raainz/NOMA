@@ -757,7 +757,7 @@
             ovs[id] = { distances_km: val.distances_km, hidden: val.hidden }; exportJson();
             st.textContent = 'Enregistrement…';
             if (!live) { st.textContent = 'Ajouté à overrides.json ci-dessous.'; return; }
-            api(val).then(function (x) { st.textContent = x.status === 200 ? 'Enregistré. En ligne dans environ une minute.' : (x.body.error || 'Échec'); }).catch(function () { st.textContent = 'Serveur injoignable.'; });
+            api(val).then(function (x) { st.textContent = x.status === 200 ? 'Enregistré. En ligne dans environ une minute.' : ((x.body.error || 'Échec') + (x.body.missing && x.body.missing.length ? ' Variable(s) absente(s) : ' + x.body.missing.join(', ') + '.' : '')); }).catch(function () { st.textContent = 'Serveur injoignable.'; });
           } });
           out.appendChild(h('div', { class: 'adm__row' }, [
             h('div', { class: 'adm__t' }, [h('strong', { text: r.title }), h('small', { text: r.date + ' · ' + (r.sources || [r.source]).map(function (k) { return SRC_NAME[k] || k; }).join(', ') + (r.edited ? ' · corrigée' : '') })]),
