@@ -47,7 +47,9 @@ describe('safety refusals', () => {
     expect(code({ weeklyKm: -3 })).toBe('invalid');
     expect(code({ vmaKmh: 40 })).toBe('invalid');
     expect(code({ recentTime: { distanceKm: 5, seconds: 60 } })).toBe('invalid');
-    expect(code({ goal: '42k' as never })).toBe('invalid');
+    expect(code({ goal: '100k' as never })).toBe('invalid');
+    expect(code({ goal: 'trail', level: 'adv', goalKm: 80 })).toBe('invalid');
+    expect(code({ goal: 'ultra', level: 'adv', goalKm: 20 })).toBe('invalid');
   });
   it('needs at least about a month, even for a beginner aiming at 10 km', () => {
     expect(code({ level: 'new', weeklyKm: 4, raceDate: day(2026, 6, 28) })).toBe('too_soon');
@@ -201,5 +203,62 @@ describe('plan metadata and export', () => {
       expect(validateDraft(r, NOW)).toBeNull();
     }
     expect(toPlannedRuns(p, { from: day(2030, 1, 1) })).toHaveLength(0);
+  });
+});
+
+describe('marathon, trail and ultra', () => {
+  const adv = { level: 'adv' as const, weeklyKm: 45, daysPerWeek: 5 };
+  it('refuses a marathon, a trail and an ultra for a beginner', () => {
+    expect(code({ goal: '42k', level: 'new' })).toBe('too_hard');
+    expect(code({ goal: 'trail', level: 'new' })).toBe('too_hard');
+    expect(code({ goal: 'ultra', level: 'new' })).toBe('too_hard');
+  });
+  it('refuses an ultra for a regular runner, and weekly volumes that are too low', () => {
+    expect(code({ goal: 'ultra', level: 'reg', weeklyKm: 50 })).toBe('too_hard');
+    expect(code({ goal: '42k', level: 'reg', weeklyKm: 10 })).toBe('too_hard');
+    expect(code({ goal: 'ultra', level: 'adv', weeklyKm: 30 })).toBe('too_hard');
+  });
+  it('needs enough weeks', () => {
+    expect(code({ goal: '42k', level: 'reg', weeklyKm: 30, raceDate: day(2026, 7, 26) })).toBe('too_soon');
+    expect(code({ goal: '42k', level: 'reg', weeklyKm: 30, raceDate: day(2026, 9, 27) })).toBe('ok');
+  });
+  it('builds a marathon plan with a two-week taper, a capped long run and race pace work', () => {
+    const p = plan({ goal: '42k', ...adv });
+    const kinds = p.weeks.map((w) => w.kind);
+    expect(kinds.slice(-3)).toEqual(['taper', 'taper', 'race']);
+    const long = Math.max(...p.weeks.flatMap((w) => w.sessions.filter((s) => s.type === 'long').map((s) => s.minutes ?? 0)));
+    expect(long).toBeLessThanOrEqual(215);
+    expect(p.weeks.flatMap((w) => w.sessions).some((s) => s.type === 'race-pace')).toBe(true);
+    expect(p.goalKm).toBeCloseTo(42.195, 2);
+    const race = p.weeks[p.weeks.length - 1].sessions.slice(-1)[0];
+    expect(race.title).toMatch(/marathon/);
+  });
+  it('never grows more than 10 % between build weeks for the new goals', () => {
+    for (const goal of ['42k', 'trail', 'ultra'] as const) {
+      const p = plan({ goal, ...adv, weeklyKm: 50 });
+      const build = p.weeks.filter((w) => w.kind === 'build');
+      for (let i = 1; i < build.length; i++) expect(build[i].targetKm).toBeLessThanOrEqual(build[i - 1].targetKm * 1.1 + 0.2);
+    }
+  });
+  it('plans trail with hill sessions, no pace per km and the requested distance', () => {
+    const p = plan({ goal: 'trail', goalKm: 25, level: 'reg', weeklyKm: 25, daysPerWeek: 4 });
+    expect(p.goalKm).toBe(25);
+    expect(p.weeks.flatMap((w) => w.sessions).some((s) => s.type === 'hills')).toBe(true);
+    expect(p.weeks.every((w) => w.sessions.every((s) => s.paceRange === null))).toBe(true);
+    expect(p.warnings.some((w) => /dénivelé/.test(w))).toBe(true);
+    expect(p.weeks[p.weeks.length - 1].sessions.slice(-1)[0].title).toMatch(/trail 25 km/);
+  });
+  it('plans an ultra for an experienced runner with a long run cap and fuelling advice', () => {
+    const p = plan({ goal: 'ultra', goalKm: 80, level: 'adv', weeklyKm: 55, daysPerWeek: 5 });
+    expect(p.weeks.length).toBeGreaterThanOrEqual(14);
+    const long = Math.max(...p.weeks.flatMap((w) => w.sessions.filter((s) => s.type === 'long').map((s) => s.minutes ?? 0)));
+    expect(long).toBeLessThanOrEqual(275);
+    expect(p.weeks.flatMap((w) => w.sessions).some((s) => s.note && /ravitaillement/.test(s.note))).toBe(true);
+    expect(p.peakKm).toBeLessThanOrEqual(121);
+  });
+  it('warns when the volume is unknown and generates English texts', () => {
+    const p = plan({ goal: '42k', level: 'adv', weeklyKm: null, daysPerWeek: 4, lang: 'en' });
+    expect(p.warnings.some((w) => /Current volume unknown/.test(w))).toBe(true);
+    expect(p.weeks[0].sessions[0].title).not.toMatch(/Footing|Sortie/);
   });
 });

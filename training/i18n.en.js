@@ -189,6 +189,11 @@ window.NOMA_UI_EN = {
   'Détails': 'Details', 'Exporter mon plan': 'Export my plan',
   'Pour vous': 'For you', 'Trois types de chaussures pour vous': 'Three types of shoe for you', 'Notre choix pour vous': 'Our pick for you', 'Autre option': 'Another option',
   'Détails techniques': 'Technical details', 'Utile si vous voulez comparer des modèles. Pas indispensable pour choisir.': 'Useful if you want to compare models. Not essential to choose.',
+  'Un marathon': 'A marathon', 'Un trail': 'A trail race', 'Un ultra': 'An ultra', 'marathon': 'marathon', 'trail {0} km': 'trail {0} km', 'ultra {0} km': 'ultra {0} km',
+  'Un ultra demande déjà une solide expérience : plusieurs mois de course régulière.': 'An ultra already demands solid experience: several months of regular running.',
+  'Pour cet objectif, il faut déjà courir régulièrement.': 'For this goal, you must already run regularly.',
+  'Distance de votre trail (km, entre 10 et 45)': 'Distance of your trail race (km, between 10 and 45)', 'Distance de votre ultra (km, entre 46 et 200)': 'Distance of your ultra (km, between 46 and 200)',
+  'Entrez une distance entre {0} et {1} km, ou laissez vide.': 'Enter a distance between {0} and {1} km, or leave empty.',
   'Mentions légales': 'Legal notice',
   'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
   '© WikiRun by NOMA': '© WikiRun by NOMA'
