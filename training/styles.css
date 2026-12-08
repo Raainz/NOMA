@@ -674,3 +674,5 @@ body.modal-open { overflow: hidden; }
 .hs__sugg { gap: 6px; margin-top: 8px; }
 .hs__sugg .chip { padding: 5px 11px; font-size: 13px; line-height: 18px; }
 .row-actions--top { margin-top: 12px; margin-bottom: 4px; }
+.hero__cta .btn--primary { background: var(--lime); color: var(--carbon); border-color: var(--lime); }
+.hero__cta .btn--primary:hover { background: #cbff6a; border-color: #cbff6a; }
