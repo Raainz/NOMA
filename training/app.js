@@ -291,7 +291,8 @@
         homeSearch(),
         h('div', { class: 'hero__cta' }, [
           h('a', { class: 'btn btn--primary btn--small', href: route(['entrainer', 'plan']), text: 'Faire mon plan' }),
-          h('a', { class: 'btn btn--ghost btn--small', href: route(['preparer', 'equipement', 'chaussures']), text: 'Choisir mes chaussures' })
+          h('a', { class: 'btn btn--ghost btn--small', href: route(['preparer', 'equipement', 'chaussures']), text: 'Choisir mes chaussures' }),
+          h('a', { class: 'btn btn--ghost btn--small', href: route(['entrainer', 'courses']), text: 'Voir les courses' })
         ])
       ])
     ]));
