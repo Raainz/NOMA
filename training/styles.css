@@ -664,3 +664,13 @@ body.modal-open { overflow: hidden; }
 .adm__row .row-actions { margin-top: 0; align-items: center; }
 .adm__row .fld { max-width: 320px; }
 .adm__exp { box-sizing: border-box; }
+
+/* Accueil : « Tout explorer » en bouton, suggestions plus compactes */
+.more > summary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: var(--r-button); border: 1.5px solid var(--carbon); background: var(--surface); color: var(--carbon); font: 600 15px/1 var(--f-head); transition: background 160ms, color 160ms; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary:hover, .more[open] > summary { background: var(--carbon); color: var(--sand); }
+.more > summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+.more > .doors { margin-top: 14px; }
+.hs__sugg { gap: 6px; margin-top: 8px; }
+.hs__sugg .chip { padding: 5px 11px; font-size: 13px; line-height: 18px; }
+.row-actions--top { margin-top: 12px; margin-bottom: 4px; }

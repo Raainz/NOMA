@@ -912,6 +912,7 @@
       box.textContent = '';
       var goalLbl = plan.goal === 'trail' ? F('trail {0} km', plan.goalKm) : plan.goal === 'ultra' ? F('ultra {0} km', plan.goalKm) : T({ '5k': '5 km', '10k': '10 km', '21k': 'semi-marathon', '42k': 'marathon' }[plan.goal]);
       box.appendChild(h('h2', { class: 'planner__t', text: F('Votre plan {0}', goalLbl) }));
+      box.appendChild(h('div', { class: 'row-actions row-actions--top noprint' }, [h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon plan', onclick: function () { draft = Object.assign({ daysPerWeek: 3 }, mem.planInput); step(1); } })]));
       var stats = [['Durée', F('{0} semaines', plan.weeks.length)], ['Sorties', F('{0} par semaine', plan.daysPerWeek)], ['Pic hebdo', '≈ ' + Math.round(plan.peakKm) + ' km']];
       if (plan.vmaKmh) stats.push(['VMA estimée', String(plan.vmaKmh).replace('.', COMMA) + ' km/h']);
       box.appendChild(h('dl', { class: 'stats stats--auto' }, stats.map(function (x) { return h('div', {}, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]); })));
@@ -986,7 +987,6 @@
       ]);
       var expBox = h('details', { class: 'fold noprint' }, [h('summary', { text: 'Exporter mon plan' }), h('div', { class: 'fold__b' }, [exp])]);
       box.appendChild(expBox);
-      box.appendChild(h('div', { class: 'row-actions noprint' }, [h('button', { type: 'button', class: 'btn btn--small', text: 'Refaire mon plan', onclick: function () { draft = Object.assign({ daysPerWeek: 3 }, mem.planInput); step(1); } })]));
       box.appendChild(msg);
       box.appendChild(indicativeBanner());
       box.appendChild(h('p', { class: 'legal', text: plan.disclaimer }));
