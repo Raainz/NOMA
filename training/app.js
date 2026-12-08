@@ -555,7 +555,7 @@
   }
 
   /* ======================= S'ENTRAÎNER ======================= */
-  var TRAIN_SUBS = [['plan', 'Mon plan'], ['seances', 'Séances'], ['plans', 'Plans types']];
+  var TRAIN_SUBS = [['plan', 'Mon plan'], ['seances', 'Séances'], ['plans', 'Plans types'], ['courses', 'Courses']];
   var sLevel = 'all';
   var RPE = [
     { n: 1, l: 'Très très facile', talk: 'Vous pourriez chanter.', z: 'Zone 1', s: ['recovery'] },
@@ -582,8 +582,57 @@
     root.appendChild(subnav(TRAIN_SUBS, sub, ['entrainer']));
     if (sub === 'plan') root.appendChild(viewPlanner());
     else if (sub === 'seances') root.appendChild(viewSessions());
+    else if (sub === 'courses') root.appendChild(viewRaces());
     else if (sub === 'plans') root.appendChild(h('div', { class: 'stack' }, PLANS.map(function (pl) { return card(['entrainer', 'plans', pl.id], IC.plan, pl.title, F('Objectif : {0}', pl.goal), F('{0} semaines · {1}', pl.weeks, pl.perWeek), mem.seen['plan:' + pl.id]); })));
     else root.appendChild(viewPlanner());
+    return root;
+  }
+
+  /* ======================= Calendrier des courses ======================= */
+  var raceF = { kind: 'all', dist: 'all' };
+  var RKIND = [['all', 'Toutes'], ['road', 'Route'], ['trail', 'Trail']];
+  var RDIST = [['all', 'Toutes distances'], ['short', '12 km et moins'], ['half', '13 à 29 km'], ['long', '30 km et plus']];
+  function raceOk(r) {
+    var km = r.distances_km.length ? Math.max.apply(null, r.distances_km) : 0;
+    if (raceF.kind !== 'all' && r.kind !== raceF.kind) return false;
+    if (raceF.dist === 'all') return true;
+    if (!km) return false;
+    return raceF.dist === 'short' ? km <= 12 : raceF.dist === 'half' ? km > 12 && km < 30 : km >= 30;
+  }
+  function viewRaces() {
+    var root = h('div', { class: 'stack' });
+    var list = h('div', { class: 'stack', 'aria-live': 'polite' });
+    var races = null;
+    function filters(rows, key) {
+      return h('div', { class: 'rcf', role: 'group' }, rows.map(function (o) {
+        return h('button', { type: 'button', class: 'rcf__b' + (raceF[key] === o[0] ? ' is-on' : ''), 'aria-pressed': String(raceF[key] === o[0]), text: o[1], onclick: function () { raceF[key] = o[0]; paint(); } });
+      }));
+    }
+    var bars = h('div', { class: 'stack' });
+    function paint() {
+      bars.textContent = ''; bars.appendChild(filters(RKIND, 'kind')); bars.appendChild(filters(RDIST, 'dist'));
+      list.textContent = '';
+      if (!races) { list.appendChild(h('p', { class: 'muted', text: 'Chargement du calendrier…' })); return; }
+      var rows = races.filter(function (r) { return r.upcoming && r.date && raceOk(r); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      if (!rows.length) list.appendChild(h('p', { class: 'muted', text: 'Aucune course ne correspond. Essayez d’élargir les filtres.' }));
+      rows.forEach(function (r) {
+        var d = new Date(r.date + 'T12:00:00');
+        list.appendChild(h('a', { class: 'race', href: r.url, target: '_blank', rel: 'noopener' }, [
+          h('div', { class: 'race__d' }, [h('strong', { text: String(d.getDate()) }), h('span', { text: d.toLocaleDateString(LOC, { month: 'short' }) }), h('small', { text: String(d.getFullYear()) })]),
+          h('div', { class: 'race__b' }, [
+            h('h3', { text: r.title }),
+            h('p', { class: 'race__p', text: [r.kind === 'trail' ? T('Trail') : r.kind === 'road' ? T('Route') : '', r.place].filter(Boolean).join(' · ') }),
+            h('p', { class: 'race__k', text: (r.distances_km.length ? r.distances_km.map(function (k) { return k + ' km'; }).join(' · ') : T('Distances à confirmer')) + (r.price_from_tnd ? ' · ' + F('dès {0} DT', r.price_from_tnd) : '') })
+          ])
+        ]));
+      });
+    }
+    root.appendChild(h('p', { class: 'muted', text: 'Courses à venir en Tunisie, mises à jour chaque semaine. Vérifiez date et conditions auprès de l’organisateur.' }));
+    root.appendChild(bars); root.appendChild(list);
+    root.appendChild(h('a', { class: 'btn btn--primary', href: route(['entrainer', 'plan']), text: 'Générer un plan pour une course' }));
+    paint();
+    fetch('data/races.json').then(function (r) { return r.json(); }).then(function (d) { races = d.races; paint(); })
+      .catch(function () { list.textContent = ''; list.appendChild(h('p', { class: 'muted', text: 'Calendrier indisponible pour le moment.' })); });
     return root;
   }
 

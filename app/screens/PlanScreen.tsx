@@ -106,6 +106,7 @@ export const PlanScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
         <ScreenTitle title="Plan" subtitle="Vos sorties à venir" />
 
         <Button label="Planifier une sortie" size="large" onPress={() => edit()} style={{ marginTop: 20 }} />
+        <Button label="Courses à venir" size="medium" variant="secondary" onPress={() => navigation.navigate('Races')} style={{ marginTop: 10 }} />
 
         {error ? (
           <SystemState

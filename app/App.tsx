@@ -29,6 +29,7 @@ import { SegmentsScreen, SegmentDetailScreen } from './screens/SegmentsScreen';
 import { ActivitiesHubScreen } from './screens/ActivitiesHubScreen';
 import { ExplorerScreen } from './screens/ExplorerScreen';
 import { PlanScreen } from './screens/PlanScreen';
+import { RacesScreen } from './screens/RacesScreen';
 import { PlanEditScreen } from './screens/PlanEditScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { OnboardingScreen } from './screens/OnboardingScreen';
@@ -108,6 +109,7 @@ const ActivitiesStackNavigator = () => (
 const PlanStackNavigator = () => (
   <Stack.Navigator screenOptions={stackScreenOptions}>
     <Stack.Screen name="PlanList" component={PlanScreen} />
+    <Stack.Screen name="Races" component={RacesScreen} options={headerOptions('Courses')} />
     <Stack.Screen name="PlanEdit" component={PlanEditScreen as React.ComponentType<any>} options={headerOptions('Sortie')} />
   </Stack.Navigator>
 );

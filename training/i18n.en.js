@@ -197,6 +197,10 @@ window.NOMA_UI_EN = {
   'Pourquoi': 'Why', 'Comment': 'How', 'Choisir une rubrique': 'Choose a section', 'Lancer la routine': 'Start the routine', 'Échauffement guidé': 'Guided warm-up', 'Circuit guidé': 'Guided circuit',
   '{0} exercices · environ {1} min': '{0} exercises · about {1} min', 'Exercice {0} sur {1}': 'Exercise {0} of {1}', 'Routine terminée.': 'Routine finished.', 'Bien joué. Hydratez-vous et passez à la suite.': 'Well done. Drink some water and move on.',
   'Recommencer': 'Start again', 'Pause': 'Pause', 'Reprendre': 'Resume', 'Passer': 'Skip', 'Arrêter': 'Stop',
+  'Courses': 'Races', 'Route': 'Road', 'Trail': 'Trail', 'Toutes distances': 'Any distance', '12 km et moins': '12 km or less', '13 à 29 km': '13 to 29 km', '30 km et plus': '30 km and more',
+  'Chargement du calendrier…': 'Loading the calendar…', 'Aucune course ne correspond. Essayez d’élargir les filtres.': 'No race matches. Try widening the filters.', 'Calendrier indisponible pour le moment.': 'Calendar unavailable right now.',
+  'Courses à venir en Tunisie, mises à jour chaque semaine. Vérifiez date et conditions auprès de l’organisateur.': 'Upcoming races in Tunisia, updated weekly. Check the date and conditions with the organiser.',
+  'Générer un plan pour une course': 'Build a plan for a race', 'Distances à confirmer': 'Distances to be confirmed', 'dès {0} DT': 'from {0} TND',
   'Mentions légales': 'Legal notice',
   'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
   '© WikiRun by NOMA': '© WikiRun by NOMA'

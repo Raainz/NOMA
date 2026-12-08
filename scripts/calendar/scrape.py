@@ -220,7 +220,7 @@ def merge(races):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "training" / "data" / "races.json"))
+    ap.add_argument("--out", action="append", help="chemin de sortie (répétable)")
     ap.add_argument("--fixture")
     args = ap.parse_args()
     races, report = [], {}
@@ -242,8 +242,10 @@ def main():
     for r in uniq:
         r["upcoming"] = bool(r["date"] and r["date"] >= today)
     out = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "sources": report, "races": uniq}
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # même fichier pour le site (training/) et pour l'app (app/)
+    for dest in args.out or [str(ROOT / "training" / "data" / "races.json"), str(ROOT / "app" / "data" / "races.json")]:
+        Path(dest).parent.mkdir(parents=True, exist_ok=True)
+        Path(dest).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report), f"{len(uniq)} courses,", sum(r["needs_review"] for r in uniq), "à relire")
 
 
