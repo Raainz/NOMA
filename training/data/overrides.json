@@ -2,5 +2,13 @@
   "myevents-508": {
     "distances_km": [],
     "hidden": false
+  },
+  "myevents-544": {
+    "distances_km": [
+      1,
+      7,
+      21
+    ],
+    "hidden": false
   }
 }
