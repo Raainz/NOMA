@@ -46,8 +46,15 @@ const MIN_WEEKS = {
     trail: { new: null, reg: 10, adv: 8 },
     ultra: { new: null, reg: null, adv: 14 },
 };
-/** Finisher plan: shortest accepted preparation (weeks) when the full minimum is not met. Only for experienced runners on the half marathon. */
-const FINISH_WEEKS = { '21k': { adv: 4 } };
+/** Finisher plan: shortest accepted preparation (weeks) when the full minimum is not met. Only for experienced runners; never for beginners. */
+const FINISH_WEEKS = {
+    '5k': { reg: 3, adv: 3 },
+    '10k': { adv: 3 },
+    '21k': { adv: 4 },
+    '42k': { adv: 8 },
+    trail: { adv: 6 },
+    ultra: { adv: 12 },
+};
 /** Below this many weeks the plan is generated but flagged as a short preparation. */
 const COMFORT_WEEKS = {
     '5k': { new: 8, reg: 6, adv: 4 },
@@ -391,7 +398,7 @@ function generatePlan(input, now = Date.now()) {
         }
         const qualityType = (() => {
             if (finisher)
-                return kind === 'build' && buildIdx > 0 ? 'fartlek' : 'easy';
+                return kind === 'build' && buildIdx > 0 ? (trailLike ? 'hills' : 'fartlek') : 'easy';
             if (kind === 'recovery')
                 return 'easy';
             if (kind === 'taper' || kind === 'race')

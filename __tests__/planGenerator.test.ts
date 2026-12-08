@@ -301,3 +301,34 @@ describe('finisher plan and refusal messaging', () => {
   });
 });
 
+describe('finisher plan for every distance', () => {
+  // The plan starts on Monday 8 June 2026: a race on the Sunday of week n gives exactly n weeks.
+  const raceIn = (n: number) => day(2026, 6, 14 + 7 * (n - 1));
+  const cases: Array<[string, Partial<PlanInput>, number, number]> = [
+    ['5k', { goal: '5k', level: 'reg', weeklyKm: 12 }, 4, 3],
+    ['10k', { goal: '10k', level: 'adv', weeklyKm: 30 }, 4, 3],
+    ['21k', { goal: '21k', level: 'adv', weeklyKm: 30 }, 6, 4],
+    ['42k', { goal: '42k', level: 'adv', weeklyKm: 40 }, 10, 8],
+    ['trail', { goal: 'trail', goalKm: 30, level: 'adv', weeklyKm: 35 }, 8, 6],
+    ['ultra', { goal: 'ultra', goalKm: 80, level: 'adv', weeklyKm: 60, daysPerWeek: 5 }, 14, 12],
+  ];
+  it.each(cases)('%s: refused below the finisher floor, offered between floor and minimum, normal at the minimum', (_n, input, minWeeks, floor) => {
+    const below = generatePlan({ ...base, ...input, raceDate: raceIn(floor - 1), finisher: true }, NOW);
+    expect(below.ok).toBe(false);
+    expect(below.ok === false && below.finisherOk).toBe(false);
+    const between = generatePlan({ ...base, ...input, raceDate: raceIn(floor) }, NOW);
+    expect(between.ok === false && between.finisherOk).toBe(true);
+    const fin = plan({ ...input, raceDate: raceIn(floor), finisher: true });
+    expect(fin.finisher).toBe(true);
+    expect(fin.weeks.slice(0, -1).flatMap((w) => w.sessions.map((s) => s.type))).not.toContain('race-pace');
+    expect(plan({ ...input, raceDate: raceIn(minWeeks), finisher: true }).finisher).toBe(false);
+  });
+  it('never offers a finisher plan to beginners or to regular runners on the long distances', () => {
+    expect(generatePlan({ ...base, goal: '5k', level: 'new', raceDate: raceIn(3), finisher: true }, NOW).ok).toBe(false);
+    for (const goal of ['10k', '21k', '42k', 'trail'] as const) {
+      const r = generatePlan({ ...base, goal, level: 'reg', weeklyKm: 40, raceDate: raceIn(3), finisher: true }, NOW);
+      expect(r.ok === false && r.finisherOk).toBe(false);
+    }
+  });
+});
+
