@@ -31,5 +31,6 @@
     }
   ],
   "installCommand": "echo 'rien à installer'",
-  "buildCommand": "echo 'site statique'"
+  "buildCommand": "echo 'site statique'",
+  "outputDirectory": "."
 }
