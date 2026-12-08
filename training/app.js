@@ -698,7 +698,7 @@
     }
     root.appendChild(h('p', { class: 'muted', text: 'Courses à venir en Tunisie, mises à jour chaque semaine. Touchez une course pour voir sa fiche.' }));
     root.appendChild(bars); root.appendChild(list);
-    root.appendChild(h('a', { class: 'btn btn--primary', href: route(['entrainer', 'plan']), text: 'Générer un plan pour une course' }));
+    root.appendChild(h('a', { class: 'btn btn--primary btn--auto', href: route(['entrainer', 'plan']), text: 'Générer un plan pour une course' }));
     paint();
     loadRaces().then(function (d) { races = d; paint(); })
       .catch(function () { list.textContent = ''; list.appendChild(h('p', { class: 'muted', text: 'Calendrier indisponible pour le moment.' })); });
@@ -849,7 +849,20 @@
         var tomorrow = new Date(Date.now() + 86400000), iso = tomorrow.getFullYear() + '-' + pad(tomorrow.getMonth() + 1) + '-' + pad(tomorrow.getDate());
         var dt = h('input', { type: 'date', min: iso, id: 'pl-date', value: draft.raceDate ? (function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); })(new Date(draft.raceDate)) : '' });
         var e4 = err();
-        wiz.appendChild(field('Date de la course', dt)); wiz.appendChild(e4);
+        var rsel = h('select', { id: 'pl-race' }, [h('option', { value: '', text: T('Choisir dans les courses à venir') })]);
+        loadRaces().then(function (all) {
+          var up = all.filter(function (r) { return r.upcoming && r.date && !r.hidden; }).sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+          if (!up.length) { rsel.parentNode && rsel.parentNode.remove(); return; }
+          up.forEach(function (r) {
+            var o = h('option', { value: r.date, text: r.title + ' · ' + new Date(r.date + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short', year: 'numeric' }) });
+            if (dt.value === r.date) o.selected = true;
+            rsel.appendChild(o);
+          });
+        }).catch(function () { rsel.parentNode && rsel.parentNode.remove(); });
+        rsel.addEventListener('change', function () { if (rsel.value) { dt.value = rsel.value; e4.textContent = ''; } });
+        dt.addEventListener('input', function () { if (rsel.value && rsel.value !== dt.value) rsel.value = ''; });
+        wiz.appendChild(field('Une course du calendrier', rsel, 'La date est reprise automatiquement.'));
+        wiz.appendChild(field('Ou saisissez la date de la course', dt)); wiz.appendChild(e4);
         wiz.appendChild(h('div', { class: 'row-actions' }, [back(3),
           h('button', { type: 'button', class: 'btn btn--primary', text: 'Continuer', onclick: function () {
             var ts = dt.value ? new Date(dt.value + 'T00:00:00').getTime() : null;

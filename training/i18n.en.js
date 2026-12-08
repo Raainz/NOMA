@@ -180,7 +180,7 @@ window.NOMA_UI_EN = {
   'Quelle chaussure pour moi ?': 'Which shoe for me?', 'Quatre questions, un type de chaussure.': 'Four questions, one type of shoe.',
   'Que mettre selon la météo ?': 'What to wear in this weather?', 'Réglez la température, on compose votre tenue.': 'Set the temperature, we build your outfit.',
   'Régler mon effort': 'Set my effort', 'Le bon effort pour chaque sortie.': 'The right effort for every run.',
-  'Faire mon plan': 'Make my plan', 'Comprendre un mot': 'Understand a word', 'Choisir mes chaussures': 'Choose my shoes', 'Tout explorer': 'Explore everything', 'Voir les courses': 'See the races',
+  'Faire mon plan': 'Make my plan', 'Comprendre un mot': 'Understand a word', 'Choisir mes chaussures': 'Choose my shoes', 'Tout explorer': 'Explore everything', 'Voir les courses': 'See the races', 'Choisir dans les courses à venir': 'Pick from upcoming races', 'Une course du calendrier': 'A race from the calendar', 'La date est reprise automatiquement.': 'The date is filled in automatically.', 'Ou saisissez la date de la course': 'Or enter the race date',
   'Reprendre mon parcours guidé': 'Resume my guided path', 'Créer mon parcours guidé': 'Create my guided path',
   'Les essentiels': 'The essentials', 'Tapez un mot, ou choisissez un thème.': 'Type a word, or pick a theme.',
   'Touchez une séance pour voir le détail.': 'Tap a session to see the details.', 'Facile': 'Easy', 'Soutenu': 'Steady', 'Intense': 'Hard', 'Course': 'Race',
