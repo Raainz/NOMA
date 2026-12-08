@@ -201,6 +201,7 @@ window.NOMA_UI_EN = {
   'Chargement du calendrier…': 'Loading the calendar…', 'Aucune course ne correspond. Essayez d’élargir les filtres.': 'No race matches. Try widening the filters.', 'Calendrier indisponible pour le moment.': 'Calendar unavailable right now.',
   'Courses à venir en Tunisie, mises à jour chaque semaine. Vérifiez date et conditions auprès de l’organisateur.': 'Upcoming races in Tunisia, updated weekly. Check the date and conditions with the organiser.',
   'Générer un plan pour une course': 'Build a plan for a race', 'Distances à confirmer': 'Distances to be confirmed', 'dès {0} DT': 'from {0} TND',
+  'Me préparer pour :': 'Get ready for:', 'Générer un plan pour {0}, {1} km': 'Build a plan for {0}, {1} km', 'Plan pour : {0} · {1}': 'Plan for: {0} · {1}',
   'Mentions légales': 'Legal notice',
   'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
   '© WikiRun by NOMA': '© WikiRun by NOMA'

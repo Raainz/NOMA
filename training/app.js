@@ -599,6 +599,16 @@
     if (!km) return false;
     return raceF.dist === 'short' ? km <= 12 : raceF.dist === 'half' ? km > 12 && km < 30 : km >= 30;
   }
+  /* Distance d'une course → objectif du générateur (null si non couvert). */
+  function raceGoal(kind, km) {
+    if (km >= 46) return { goal: 'ultra', goalKm: km <= 200 ? km : null };
+    if (kind === 'trail' && km >= 10) return { goal: 'trail', goalKm: km };
+    if (km >= 40) return { goal: '42k', goalKm: null };
+    if (km >= 16 && km < 30) return { goal: '21k', goalKm: null };
+    if (km >= 8 && km < 16) return { goal: '10k', goalKm: null };
+    if (km >= 4 && km < 8) return { goal: '5k', goalKm: null };
+    return null;
+  }
   function viewRaces() {
     var root = h('div', { class: 'stack' });
     var list = h('div', { class: 'stack', 'aria-live': 'polite' });
@@ -617,12 +627,19 @@
       if (!rows.length) list.appendChild(h('p', { class: 'muted', text: 'Aucune course ne correspond. Essayez d’élargir les filtres.' }));
       rows.forEach(function (r) {
         var d = new Date(r.date + 'T12:00:00');
-        list.appendChild(h('a', { class: 'race', href: r.url, target: '_blank', rel: 'noopener' }, [
+        var prep = r.distances_km.map(function (km) { return [km, raceGoal(r.kind, km)]; }).filter(function (x) { return x[1]; });
+        list.appendChild(h('article', { class: 'race' }, [
           h('div', { class: 'race__d' }, [h('strong', { text: String(d.getDate()) }), h('span', { text: d.toLocaleDateString(LOC, { month: 'short' }) }), h('small', { text: String(d.getFullYear()) })]),
           h('div', { class: 'race__b' }, [
-            h('h3', { text: r.title }),
+            h('h3', {}, [h('a', { href: r.url, target: '_blank', rel: 'noopener', text: r.title })]),
             h('p', { class: 'race__p', text: [r.kind === 'trail' ? T('Trail') : r.kind === 'road' ? T('Route') : '', r.place].filter(Boolean).join(' · ') }),
-            h('p', { class: 'race__k', text: (r.distances_km.length ? r.distances_km.map(function (k) { return k + ' km'; }).join(' · ') : T('Distances à confirmer')) + (r.price_from_tnd ? ' · ' + F('dès {0} DT', r.price_from_tnd) : '') })
+            h('p', { class: 'race__k', text: (r.distances_km.length ? r.distances_km.map(function (k) { return k + ' km'; }).join(' · ') : T('Distances à confirmer')) + (r.price_from_tnd ? ' · ' + F('dès {0} DT', r.price_from_tnd) : '') }),
+            prep.length ? h('div', { class: 'race__go' }, [h('span', { text: 'Me préparer pour :' })].concat(prep.map(function (x) {
+              return h('button', { type: 'button', class: 'race__btn', text: x[0] + ' km', 'aria-label': F('Générer un plan pour {0}, {1} km', r.title, x[0]), onclick: function () {
+                pendingRace = { goal: x[1].goal, goalKm: x[1].goalKm, ts: new Date(r.date + 'T00:00:00').getTime(), title: r.title };
+                location.hash = route(['entrainer', 'plan']).replace(/^#/, '');
+              } });
+            }))) : null
           ])
         ]));
       });
@@ -649,12 +666,15 @@
     return h('div', { class: 'indic', role: 'note' }, [h('strong', { text: 'Plan indicatif' }), h('span', { text: text || 'Généré à partir de vos réponses. Il ne remplace ni un avis médical ni un coach.' })]);
   }
 
+  var pendingRace = null;
   function viewPlanner() {
     see('planner');
     var box = h('div', { class: 'planner' });
     if (!GEN) { box.appendChild(h('p', { class: 'err', text: 'Le générateur de plan n’a pas pu se charger. Rechargez la page.' })); return box; }
     var pre = mem.path || {};
     var draft = Object.assign({ daysPerWeek: 3, goal: { '5k': '5k', '10k': '10k', '21k': '21k' }[pre.goal] || null, level: pre.level || null }, mem.planInput || {});
+    var rt = pendingRace; pendingRace = null;
+    if (rt) draft = { daysPerWeek: draft.daysPerWeek, goal: rt.goal, goalKm: rt.goalKm, raceDate: rt.ts, level: null };
     var wiz = h('div', { class: 'wiz' });
 
     function shell(n, title, help) {
@@ -663,7 +683,9 @@
       wiz.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + (n / 6 * 100 - 8) + '%' })]));
       wiz.appendChild(h('h2', { class: 'wiz__q', text: title }));
       if (help) wiz.appendChild(h('p', { class: 'lead', text: help }));
-      box.appendChild(indicativeBanner()); box.appendChild(wiz);
+      box.appendChild(indicativeBanner());
+      if (rt) box.appendChild(h('p', { class: 'rtnote', text: F('Plan pour : {0} · {1}', rt.title, new Date(rt.ts).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' })) }));
+      box.appendChild(wiz);
     }
     function back(n) { return h('button', { type: 'button', class: 'btn btn--small', text: 'Retour', onclick: function () { step(n); } }); }
     function field(label, el, hint) { return h('label', { class: 'fld' }, [label, el, hint ? h('small', { text: hint }) : null]); }
@@ -849,7 +871,7 @@
       box.appendChild(h('p', { class: 'legal', text: plan.disclaimer }));
     }
 
-    if (mem.planInput) result(); else step(draft.goal ? (draft.level ? 3 : 2) : 1);
+    if (rt) step(2); else if (mem.planInput) result(); else step(draft.goal ? (draft.level ? 3 : 2) : 1);
     return box;
   }
 

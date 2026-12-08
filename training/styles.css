@@ -623,3 +623,10 @@ button.pager__a--next { text-align: right; }
 .race__b h3 { font-size: 17px; line-height: 22px; margin: 0; }
 .race__p { font-size: 13px; color: var(--text-2, #666D68); margin: 2px 0 0; }
 .race__k { font: 600 14px/20px var(--f-body); margin: 6px 0 0; }
+
+.race__b h3 a { color: inherit; text-decoration: none; } .race__b h3 a:hover { text-decoration: underline; }
+.race { align-items: flex-start; } .race__b { min-width: 0; }
+.race__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.race__go span { font-size: 13px; color: var(--text-2, #666D68); }
+.race__btn { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--coral); color: var(--carbon); font: 700 14px/1 var(--f-body); cursor: pointer; }
+.rtnote { margin: 10px 0 0; padding: 10px 14px; border-left: 4px solid var(--coral); background: #fff; border-radius: 0 12px 12px 0; font: 600 14px/20px var(--f-body); }
