@@ -1,4 +1,4 @@
-import { filterRaces, matchesDistance, Race } from '../app/plan/races';
+import { distanceLabel, filterRaces, matchesDistance, Race } from '../app/plan/races';
 
 const mk = (o: Partial<Race>): Race => ({ id: 'x', title: 't', url: 'u', date: '2027-01-01', kind: 'road', distances_km: [], goal: null, upcoming: true, needs_review: false, ...o });
 
@@ -13,5 +13,8 @@ describe('races', () => {
   it('excludes unknown distances from distance filters only', () => {
     expect(matchesDistance(mk({}), 'short')).toBe(false);
     expect(matchesDistance(mk({}), 'all')).toBe(true);
+  });
+  it('tags 2 km and below as kids', () => {
+    expect(distanceLabel(mk({ distances_km: [1, 7, 21] }))).toBe('1 km (enfants) · 7 km · 21 km');
   });
 });

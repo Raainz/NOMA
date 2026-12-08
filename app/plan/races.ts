@@ -16,6 +16,9 @@ export interface Race {
   needs_review: boolean;
 }
 
+/** 2 km et moins : course enfants (étiquette automatique). */
+export const KIDS_MAX_KM = 2;
+
 export type RaceKind = 'all' | 'road' | 'trail';
 export type RaceDistance = 'all' | 'short' | 'half' | 'long';
 
@@ -38,4 +41,4 @@ export const filterRaces = (races: Race[], kind: RaceKind, distance: RaceDistanc
     .sort((a, b) => (a.date as string).localeCompare(b.date as string));
 
 export const distanceLabel = (r: Race): string =>
-  r.distances_km.length ? r.distances_km.map((d) => `${d} km`).join(' · ') : 'Distances à confirmer';
+  r.distances_km.length ? r.distances_km.map((d) => `${d} km${d <= KIDS_MAX_KM ? ' (enfants)' : ''}`).join(' · ') : 'Distances à confirmer';

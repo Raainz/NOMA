@@ -628,7 +628,8 @@
     return racesP;
   }
   function raceLabel(r) { return r.kind === 'trail' ? T('Trail') : r.kind === 'road' ? T('Route') : ''; }
-  function raceDists(r) { return r.distances_km.length ? r.distances_km.map(function (k) { return String(k).replace('.', COMMA) + ' km'; }).join(' · ') : T('Distances à confirmer'); }
+  var KIDS_MAX = 2; /* 2 km et moins : course enfants (étiquette automatique) */
+  function raceDists(r) { return r.distances_km.length ? r.distances_km.map(function (k) { return String(k).replace('.', COMMA) + ' km' + (k <= KIDS_MAX ? ' (' + T('enfants') + ')' : ''); }).join(' · ') : T('Distances à confirmer'); }
 
   /* Fiche d'une course : fenêtre avec photo, infos et lien vers la source. */
   function openRace(r, opener) {
@@ -761,7 +762,7 @@
           } });
           out.appendChild(h('div', { class: 'adm__row' }, [
             h('div', { class: 'adm__t' }, [h('strong', { text: r.title }), h('small', { text: r.date + ' · ' + (r.sources || [r.source]).map(function (k) { return SRC_NAME[k] || k; }).join(', ') + (r.edited ? ' · corrigée' : '') })]),
-            h('label', { class: 'fld' }, ['Distances (km)', inp]),
+            h('label', { class: 'fld' }, ['Distances (km)', inp, h('small', { text: '2 km et moins : étiquetée « enfants » automatiquement.' })]),
             h('label', { class: 'adm__chk' }, [hid, 'Masquer cette course']),
             h('div', { class: 'row-actions' }, [save, st])
           ]));
