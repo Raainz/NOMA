@@ -619,11 +619,11 @@
     racesP = Promise.all([j('data/races.json'), j('data/overrides.json')]).then(function (x) {
       if (!x[0]) throw new Error('races');
       var ov = x[1] || {};
-      return x[0].races.map(function (r) {
+      return (racesCache = x[0].races.map(function (r) {
         var id = (r.ids || [r.id]).filter(function (i) { return ov[i]; })[0], o = id ? ov[id] : null;
         if (o) { r = Object.assign({}, r, { edited: true }); if (o.distances_km) r.distances_km = o.distances_km; r.hidden = !!o.hidden; }
         return r;
-      });
+      }));
     });
     return racesP;
   }
@@ -651,7 +651,7 @@
       r.summary ? h('p', { class: 'rd__s', text: r.summary + (r.summary.length >= 279 ? '…' : '') }) : null,
       prep.length ? h('div', { class: 'race__go' }, [h('span', { text: 'Me préparer pour :' })].concat(prep.map(function (x) {
         return h('button', { type: 'button', class: 'race__btn', text: String(x[0]).replace('.', COMMA) + ' km', 'aria-label': F('Générer un plan pour {0}, {1} km', r.title, x[0]), onclick: function () {
-          pendingRace = { goal: x[1].goal, goalKm: x[1].goalKm, ts: new Date(r.date + 'T00:00:00').getTime(), title: r.title };
+          pendingRace = { goal: x[1].goal, goalKm: x[1].goalKm, ts: new Date(r.date + 'T00:00:00').getTime(), title: r.title, id: r.id };
           close(); location.hash = route(['entrainer', 'plan']).replace(/^#/, '');
         } });
       }))) : null,
@@ -789,7 +789,7 @@
     return h('div', { class: 'indic', role: 'note' }, [h('strong', { text: 'Plan indicatif' }), h('span', { text: text || 'Généré à partir de vos réponses. Il ne remplace ni un avis médical ni un coach.' })]);
   }
 
-  var pendingRace = null;
+  var pendingRace = null, racesCache = [];
   function viewPlanner() {
     see('planner');
     var box = h('div', { class: 'planner' });
@@ -797,7 +797,7 @@
     var pre = mem.path || {};
     var draft = Object.assign({ daysPerWeek: 3, goal: { '5k': '5k', '10k': '10k', '21k': '21k' }[pre.goal] || null, level: pre.level || null }, mem.planInput || {});
     var rt = pendingRace; pendingRace = null;
-    if (rt) draft = { daysPerWeek: draft.daysPerWeek, goal: rt.goal, goalKm: rt.goalKm, raceDate: rt.ts, level: null, raceFixed: true, raceTitle: rt.title };
+    if (rt) draft = { daysPerWeek: draft.daysPerWeek, goal: rt.goal, goalKm: rt.goalKm, raceDate: rt.ts, level: null, raceFixed: true, raceTitle: rt.title, raceId: rt.id };
     var wiz = h('div', { class: 'wiz' });
 
     function shell(n, title, help) {
@@ -822,8 +822,9 @@
         var zone = h('div', { class: 'stack1' }), upc = [];
         var pickGoal = function (goal, goalKm, race) {
           draft.goal = goal; draft.goalKm = goalKm == null ? undefined : goalKm;
-          if (race) { draft.raceFixed = true; draft.raceDate = new Date(race.date + 'T00:00:00').getTime(); draft.raceTitle = race.title; }
-          else draft.raceFixed = false;
+          draft.finisher = false;
+          if (race) { draft.raceFixed = true; draft.raceDate = new Date(race.date + 'T00:00:00').getTime(); draft.raceTitle = race.title; draft.raceId = race.id; }
+          else { draft.raceFixed = false; draft.raceId = null; }
           step(2);
         };
         function draw() {
@@ -890,7 +891,7 @@
             var ts = dt.value ? new Date(dt.value + 'T00:00:00').getTime() : null;
             if (!ts) { setErr(e4, 'Choisissez une date, ou passez cette étape.', [dt]); return; }
             if (ts < Date.now()) { setErr(e4, 'La date doit être dans le futur.', [dt]); return; }
-            draft.raceDate = ts; step(5);
+            draft.raceDate = ts; draft.finisher = false; step(5);
           } }),
           h('button', { type: 'button', class: 'btn btn--small', text: 'Pas de date précise', onclick: function () { draft.raceDate = null; step(5); } })]));
       } else if (n === 5) {
@@ -926,18 +927,53 @@
     }
 
     function generate() {
-      var input = { goal: draft.goal, goalKm: (draft.goal === 'trail' || draft.goal === 'ultra') && draft.goalKm != null ? draft.goalKm : null, level: draft.level, weeklyKm: draft.weeklyKm == null ? null : draft.weeklyKm, daysPerWeek: draft.daysPerWeek, raceDate: draft.raceDate || null, recentTime: draft.recentTime || null, vmaKmh: draft.vmaKmh == null ? null : draft.vmaKmh, age: draft.age == null ? null : draft.age, painNow: !!draft.painNow, startDate: Date.now() };
+      var input = { goal: draft.goal, goalKm: (draft.goal === 'trail' || draft.goal === 'ultra') && draft.goalKm != null ? draft.goalKm : null, level: draft.level, weeklyKm: draft.weeklyKm == null ? null : draft.weeklyKm, daysPerWeek: draft.daysPerWeek, raceDate: draft.raceDate || null, recentTime: draft.recentTime || null, vmaKmh: draft.vmaKmh == null ? null : draft.vmaKmh, age: draft.age == null ? null : draft.age, painNow: !!draft.painNow, finisher: !!draft.finisher, startDate: Date.now() };
       var r = GEN.generatePlan(Object.assign({}, input, { lang: LANG }));
       if (!r.ok) { track('plan_refused', r.code); return refusal(r); }
       mem.planInput = input; save(); track('plan_generated', input.goal + ':' + input.level + ':' + r.plan.weeks.length);
       result();
     }
 
+    var GKM = { '5k': 5, '10k': 10, '21k': 21.1, '42k': 42.2 };
+    var SHORTER = { '42k': '21k', '21k': '10k', '10k': '5k' };
+    var GNAME = { '5k': 'un 5 km', '10k': 'un 10 km', '21k': 'un semi-marathon' };
+    function retry(patch) { Object.assign(draft, { finisher: false }, patch); generate(); }
     function refusal(r) {
       box.textContent = '';
-      var acts = [h('button', { type: 'button', class: 'btn btn--primary', text: 'Modifier mes réponses', onclick: function () { step(REFUSAL_STEP[r.code] || 1); } })];
+      var soon = r.code === 'too_soon';
+      var alt = h('div', { class: 'alt' });
+      if (soon) {
+        if (r.finisherOk) alt.appendChild(h('div', { class: 'alt__c alt__c--main' }, [
+          h('strong', { text: 'Option : un plan de finition' }),
+          h('p', { text: 'Pour un coureur à l’aise : arriver au départ en forme et finir la course, sans chercher de chrono. Pas de séance à l’allure de course.' }),
+          h('button', { type: 'button', class: 'btn btn--primary btn--auto', text: 'Générer un plan de finition', onclick: function () { retry({ finisher: true }); } })
+        ]));
+        /* même course, distance plus courte, sinon objectif plus court à la même date */
+        var shorter = [];
+        var race = draft.raceId ? racesCache.filter(function (x) { return x.id === draft.raceId; })[0] : null;
+        if (race) race.distances_km.forEach(function (km) { var g = raceGoal(race.kind, km); if (g && g.goal !== draft.goal && g.goal in GKM && GKM[g.goal] < (GKM[draft.goal] || 999)) shorter.push({ label: F('Courir le {0} km de cette course', String(km).replace('.', COMMA)), patch: { goal: g.goal, goalKm: g.goalKm } }); });
+        else if (SHORTER[draft.goal]) shorter.push({ label: F('Viser {0} à la même date', T(GNAME[SHORTER[draft.goal]])), patch: { goal: SHORTER[draft.goal], goalKm: null } });
+        if (shorter.length) alt.appendChild(h('div', { class: 'alt__c' }, [h('strong', { text: 'Une distance plus courte, à la même date' })].concat(shorter.map(function (o) { return h('button', { type: 'button', class: 'btn btn--small', text: o.label, onclick: function () { retry(o.patch); } }); }))));
+        /* courses qui laissent assez de temps */
+        var more = h('div', { class: 'alt__c' }, [h('strong', { text: 'Courses qui laissent assez de temps' })]);
+        loadRaces().then(function (all) {
+          racesCache = all;
+          var minTs = Date.now() + ((r.minWeeks || 6) + 1) * 7 * 86400000;
+          var ok = all.filter(function (x) {
+            if (!x.upcoming || !x.date || x.hidden || new Date(x.date + 'T00:00:00').getTime() < minTs) return false;
+            return x.distances_km.some(function (km) { var g = raceGoal(x.kind, km); return g && g.goal === draft.goal; });
+          }).sort(function (p, q) { return p.date < q.date ? -1 : 1; }).slice(0, 4);
+          if (!ok.length) return;
+          ok.forEach(function (x) {
+            var km = x.distances_km.filter(function (k) { var g = raceGoal(x.kind, k); return g && g.goal === draft.goal; })[0], g = raceGoal(x.kind, km);
+            more.appendChild(h('button', { type: 'button', class: 'btn btn--small', text: x.title + ' · ' + new Date(x.date + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short', year: 'numeric' }), onclick: function () { retry({ raceFixed: true, raceDate: new Date(x.date + 'T00:00:00').getTime(), raceTitle: x.title, raceId: x.id, goalKm: g.goalKm }); } }));
+          });
+          alt.appendChild(more);
+        });
+      }
+      var acts = [h('button', { type: soon ? 'button' : 'button', class: 'btn ' + (soon ? 'btn--small' : 'btn--primary'), text: soon ? 'Changer la date ou mes réponses' : 'Modifier mes réponses', onclick: function () { step(REFUSAL_STEP[r.code] || 1); } })];
       if (r.code === 'too_hard') acts.push(h('a', { class: 'btn btn--small', href: route(['entrainer', 'plans', 'p5']), text: 'Voir le plan 5 km' }));
-      box.appendChild(h('div', { class: 'wiz' }, [h('p', { class: 'eyebrow', text: 'Plan non généré' }), h('h2', { class: 'wiz__q', text: 'On préfère être prudents' }), h('p', { class: 'def', text: r.message }), h('div', { class: 'row-actions' }, acts)]));
+      box.appendChild(h('div', { class: 'wiz' }, [h('p', { class: 'eyebrow', text: soon ? 'Attention' : 'Plan non généré' }), h('h2', { class: 'wiz__q', text: soon ? 'Ce délai est trop court pour y aller sans risque' : 'On préfère être prudents' }), h('p', { class: 'def', text: r.message }), alt, h('div', { class: 'row-actions' }, acts)]));
     }
 
     function result() {

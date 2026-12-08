@@ -262,3 +262,42 @@ describe('marathon, trail and ultra', () => {
     expect(p.weeks[0].sessions[0].title).not.toMatch(/Footing|Sortie/);
   });
 });
+
+describe('finisher plan and refusal messaging', () => {
+  const half = { goal: '21k' as const, level: 'adv' as const, weeklyKm: 30, daysPerWeek: 4 };
+  const fiveWeeks = day(2026, 7, 12);
+  it('refuses a short half marathon with a warning tone and offers the finisher option to experienced runners', () => {
+    const r = generatePlan({ ...base, ...half, raceDate: fiveWeeks }, NOW);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.code).toBe('too_soon');
+      expect(r.minWeeks).toBe(6);
+      expect(r.weeks).toBe(5);
+      expect(r.finisherOk).toBe(true);
+      expect(r.message).toMatch(/^Attention/);
+      expect(r.message).toMatch(/pas un jugement/);
+    }
+  });
+  it('generates a finisher plan without race-pace work when accepted', () => {
+    const p = plan({ ...half, raceDate: fiveWeeks, finisher: true });
+    expect(p.finisher).toBe(true);
+    expect(p.weeks).toHaveLength(5);
+    expect(p.warnings.some((w) => /Plan de finition/.test(w))).toBe(true);
+    const types = p.weeks.slice(0, -1).flatMap((w) => w.sessions.map((s) => s.type));
+    expect(types).not.toContain('race-pace');
+    expect(types).not.toContain('long-intervals');
+  });
+  it('does not offer the finisher plan below 4 weeks or to other levels, even if requested', () => {
+    const three = generatePlan({ ...base, ...half, raceDate: day(2026, 6, 28), finisher: true }, NOW);
+    expect(three.ok === false && three.finisherOk).toBe(false);
+    const reg = generatePlan({ ...base, goal: '21k', level: 'reg', weeklyKm: 30, raceDate: day(2026, 7, 26), finisher: true }, NOW);
+    expect(reg.ok).toBe(false);
+    expect(reg.ok === false && reg.finisherOk).toBe(false);
+  });
+  it('flags normal plans as not finisher and refuses in English too', () => {
+    expect(plan().finisher).toBe(false);
+    const r = generatePlan({ ...base, ...half, raceDate: fiveWeeks, lang: 'en' }, NOW);
+    expect(r.ok === false && r.message).toMatch(/^Warning/);
+  });
+});
+

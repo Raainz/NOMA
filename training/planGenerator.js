@@ -46,6 +46,8 @@ const MIN_WEEKS = {
     trail: { new: null, reg: 10, adv: 8 },
     ultra: { new: null, reg: null, adv: 14 },
 };
+/** Finisher plan: shortest accepted preparation (weeks) when the full minimum is not met. Only for experienced runners on the half marathon. */
+const FINISH_WEEKS = { '21k': { adv: 4 } };
 /** Below this many weeks the plan is generated but flagged as a short preparation. */
 const COMFORT_WEEKS = {
     '5k': { new: 8, reg: 6, adv: 4 },
@@ -156,7 +158,7 @@ const weeksBetween = (a, b) => Math.round((b - a) / (7 * DAY_MS));
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const round05 = (v) => Math.round(v * 2) / 2;
 const round5 = (v) => Math.round(v / 5) * 5;
-const fail = (code, message) => ({ ok: false, code, message });
+const fail = (code, message, extra = {}) => ({ ok: false, code, message, ...extra });
 /** VMA (km/h) estimated from a recent effort, via the usual fraction of VMA sustainable over that distance. */
 function estimateVma(distanceKm, seconds) {
     if (!(distanceKm > 0) || !(seconds > 0))
@@ -238,7 +240,7 @@ function describe(type, minutes, goal, km) {
 }
 /* ---------- main ---------- */
 function generatePlan(input, now = Date.now()) {
-    var _a, _b, _c, _d;
+    var _a, _b, _c, _d, _e;
     LANG = input && input.lang === 'en' ? 'en' : 'fr';
     const invalid = validate(input);
     if (invalid)
@@ -279,10 +281,22 @@ function generatePlan(input, now = Date.now()) {
     else {
         n = DEFAULT_WEEKS[goal][level];
     }
+    const finisherMin = (_d = FINISH_WEEKS[goal]) === null || _d === void 0 ? void 0 : _d[level];
+    const finisherOk = finisherMin !== undefined && n >= finisherMin;
+    let finisher = false;
     if (n < minWeeks) {
-        return fail('too_soon', tr(`Il faut au moins ${minWeeks} semaines pour préparer ${goal === '21k' ? 'un semi-marathon' : goalLabel(goal, gk)} de façon prudente depuis ce niveau. Choisissez une date plus éloignée ou un objectif plus court.`, `You need at least ${minWeeks} weeks to prepare for ${goal === '21k' ? 'a half marathon' : goalLabel(goal, gk)} cautiously from this level. Choose a later date or a shorter goal.`));
+        if (finisherOk && input.finisher) {
+            finisher = true;
+        }
+        else {
+            const what = goal === '21k' ? tr('un semi-marathon', 'a half marathon') : goalLabel(goal, gk);
+            return fail('too_soon', tr(`Attention : en ${n} semaine${n > 1 ? 's' : ''}, préparer ${what} depuis votre niveau expose à la blessure. Le corps a besoin d’environ ${minWeeks} semaines pour s’adapter à cette distance, et forcer le calendrier est la première cause de blessure. Ce n’est pas un jugement sur vous : c’est de la prudence pour que vous soyez au départ, en forme.`, `Warning: with ${n} week${n > 1 ? 's' : ''} to go, preparing for ${what} from your level exposes you to injury. The body needs about ${minWeeks} weeks to adapt to this distance, and forcing the calendar is the first cause of injury. This is not a judgement on you: it is caution so that you reach the start line healthy.`), { minWeeks, weeks: n, finisherOk });
+        }
     }
-    if (n < COMFORT_WEEKS[goal][level]) {
+    if (finisher) {
+        warnings.push(tr(`Plan de finition (${n} semaines) : l’objectif est d’arriver au départ en bonne santé et de finir, pas de réaliser un chrono. Aucune séance à l’allure de course, marchez quand il le faut, et au moindre signal de douleur ralentissez ou renoncez.`, `Finisher plan (${n} weeks): the goal is to reach the start line healthy and finish, not to chase a time. No race-pace work, walk when you need to, and at the first sign of pain slow down or step back.`));
+    }
+    if (!finisher && n < COMFORT_WEEKS[goal][level]) {
         warnings.push(tr(`Préparation courte (${n} semaines) : le plan reste prudent, mais visez plutôt ${COMFORT_WEEKS[goal][level]} semaines si vous le pouvez. Si une douleur apparaît, ralentissez ou reportez l’objectif.`, `Short preparation (${n} weeks): the plan stays cautious, but aim for ${COMFORT_WEEKS[goal][level]} weeks if you can. If a pain appears, slow down or postpone the goal.`));
     }
     let shifted = false;
@@ -322,7 +336,7 @@ function generatePlan(input, now = Date.now()) {
     /* volume */
     const minMinutes = level === 'new' ? 15 : 20;
     const minVolume = (daysPerWeek * minMinutes) / easyPace;
-    const baseline = Math.max((_d = input.weeklyKm) !== null && _d !== void 0 ? _d : DEFAULT_WEEKLY_KM[level], minVolume);
+    const baseline = Math.max((_e = input.weeklyKm) !== null && _e !== void 0 ? _e : DEFAULT_WEEKLY_KM[level], minVolume);
     const scale = goal === 'trail' ? gk / 30 : goal === 'ultra' ? gk / 50 : 1;
     const peakTarget = Math.min(goal === 'ultra' ? 120 : 150, PEAK_KM[goal][level] * scale);
     const peak = Math.max(peakTarget, baseline);
@@ -376,6 +390,8 @@ function generatePlan(input, now = Date.now()) {
             km = km.map((v, k) => (k === li ? v : v + (excess * slots[k].w) / others));
         }
         const qualityType = (() => {
+            if (finisher)
+                return kind === 'build' && buildIdx > 0 ? 'fartlek' : 'easy';
             if (kind === 'recovery')
                 return 'easy';
             if (kind === 'taper' || kind === 'race')
@@ -454,7 +470,7 @@ function generatePlan(input, now = Date.now()) {
         plan: {
             version: exports.PLAN_VERSION, indicative: true, disclaimer: LANG === 'en' ? exports.PLAN_DISCLAIMER_EN : exports.PLAN_DISCLAIMER, goal, goalKm: gk, level, daysPerWeek,
             startsAt: weeks[0].startsAt, raceDate: raceDay, paceSource, vmaKmh: vma ? Math.round(vma * 10) / 10 : null,
-            weeks, peakKm: Math.max(...weeks.map((w) => w.targetKm)), warnings,
+            weeks, peakKm: Math.max(...weeks.map((w) => w.targetKm)), warnings, finisher,
         },
     };
 }

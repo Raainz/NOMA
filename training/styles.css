@@ -690,3 +690,9 @@ body.modal-open { overflow: hidden; }
 .rc > .btn--auto { align-self: flex-start; }
 .stack1 { margin-top: 14px; display: grid; gap: 10px; }
 .wiz__sub { margin: 0; font-weight: 600; }
+
+/* Refus : alternatives proposées */
+.alt { display: grid; gap: 12px; margin-top: 16px; }
+.alt__c { display: grid; gap: 8px; justify-items: start; padding: 14px 16px; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+.alt__c strong { font: 700 15px/20px var(--f-head); } .alt__c p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 20px; }
+.alt__c--main { border-color: var(--coral); border-width: 1.5px; }

@@ -59,6 +59,8 @@ export interface PlanInput {
   age?: number | null;
   /** Language of the generated texts (default French). */
   lang?: 'fr' | 'en';
+  /** Accept a finisher plan (finish healthy, no pace work) when the time is short but still workable. */
+  finisher?: boolean;
 }
 
 export interface PlanSession {
@@ -106,12 +108,14 @@ export interface GeneratedPlan {
   weeks: PlanWeek[];
   peakKm: number;
   warnings: string[];
+  /** True for a finisher plan: goal is to reach the start line healthy, no race-pace work. */
+  finisher: boolean;
 }
 
 export type RefusalCode = 'invalid' | 'pain' | 'minor' | 'too_soon' | 'too_hard' | 'past_date';
 export type PlanResult =
   | { ok: true; plan: GeneratedPlan }
-  | { ok: false; code: RefusalCode; message: string };
+  | { ok: false; code: RefusalCode; message: string; minWeeks?: number; weeks?: number; finisherOk?: boolean };
 
 const DAY_MS = 86_400_000;
 const GROWTH = 1.08;
@@ -136,6 +140,8 @@ const MIN_WEEKS: Record<PlanGoal, Record<PlanLevel, number | null>> = {
   trail: { new: null, reg: 10, adv: 8 },
   ultra: { new: null, reg: null, adv: 14 },
 };
+/** Finisher plan: shortest accepted preparation (weeks) when the full minimum is not met. Only for experienced runners on the half marathon. */
+const FINISH_WEEKS: Partial<Record<PlanGoal, Partial<Record<PlanLevel, number>>>> = { '21k': { adv: 4 } };
 /** Below this many weeks the plan is generated but flagged as a short preparation. */
 const COMFORT_WEEKS: Record<PlanGoal, Record<PlanLevel, number>> = {
   '5k': { new: 8, reg: 6, adv: 4 },
@@ -251,7 +257,7 @@ const weeksBetween = (a: number, b: number): number => Math.round((b - a) / (7 *
 const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 const round05 = (v: number): number => Math.round(v * 2) / 2;
 const round5 = (v: number): number => Math.round(v / 5) * 5;
-const fail = (code: RefusalCode, message: string): PlanResult => ({ ok: false, code, message });
+const fail = (code: RefusalCode, message: string, extra: { minWeeks?: number; weeks?: number; finisherOk?: boolean } = {}): PlanResult => ({ ok: false, code, message, ...extra });
 
 /** VMA (km/h) estimated from a recent effort, via the usual fraction of VMA sustainable over that distance. */
 export function estimateVma(distanceKm: number, seconds: number): number | null {
@@ -365,10 +371,28 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
   } else {
     n = DEFAULT_WEEKS[goal][level];
   }
+  const finisherMin = FINISH_WEEKS[goal]?.[level];
+  const finisherOk = finisherMin !== undefined && n >= finisherMin;
+  let finisher = false;
   if (n < minWeeks) {
-    return fail('too_soon', tr(`Il faut au moins ${minWeeks} semaines pour préparer ${goal === '21k' ? 'un semi-marathon' : goalLabel(goal, gk)} de façon prudente depuis ce niveau. Choisissez une date plus éloignée ou un objectif plus court.`, `You need at least ${minWeeks} weeks to prepare for ${goal === '21k' ? 'a half marathon' : goalLabel(goal, gk)} cautiously from this level. Choose a later date or a shorter goal.`));
+    if (finisherOk && input.finisher) {
+      finisher = true;
+    } else {
+      const what = goal === '21k' ? tr('un semi-marathon', 'a half marathon') : goalLabel(goal, gk);
+      return fail(
+        'too_soon',
+        tr(
+          `Attention : en ${n} semaine${n > 1 ? 's' : ''}, préparer ${what} depuis votre niveau expose à la blessure. Le corps a besoin d’environ ${minWeeks} semaines pour s’adapter à cette distance, et forcer le calendrier est la première cause de blessure. Ce n’est pas un jugement sur vous : c’est de la prudence pour que vous soyez au départ, en forme.`,
+          `Warning: with ${n} week${n > 1 ? 's' : ''} to go, preparing for ${what} from your level exposes you to injury. The body needs about ${minWeeks} weeks to adapt to this distance, and forcing the calendar is the first cause of injury. This is not a judgement on you: it is caution so that you reach the start line healthy.`,
+        ),
+        { minWeeks, weeks: n, finisherOk },
+      );
+    }
   }
-  if (n < COMFORT_WEEKS[goal][level]) {
+  if (finisher) {
+    warnings.push(tr(`Plan de finition (${n} semaines) : l’objectif est d’arriver au départ en bonne santé et de finir, pas de réaliser un chrono. Aucune séance à l’allure de course, marchez quand il le faut, et au moindre signal de douleur ralentissez ou renoncez.`, `Finisher plan (${n} weeks): the goal is to reach the start line healthy and finish, not to chase a time. No race-pace work, walk when you need to, and at the first sign of pain slow down or step back.`));
+  }
+  if (!finisher && n < COMFORT_WEEKS[goal][level]) {
     warnings.push(tr(`Préparation courte (${n} semaines) : le plan reste prudent, mais visez plutôt ${COMFORT_WEEKS[goal][level]} semaines si vous le pouvez. Si une douleur apparaît, ralentissez ou reportez l’objectif.`, `Short preparation (${n} weeks): the plan stays cautious, but aim for ${COMFORT_WEEKS[goal][level]} weeks if you can. If a pain appears, slow down or postpone the goal.`));
   }
   let shifted = false;
@@ -448,6 +472,7 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
     }
 
     const qualityType = ((): SessionType => {
+      if (finisher) return kind === 'build' && buildIdx > 0 ? 'fartlek' : 'easy';
       if (kind === 'recovery') return 'easy';
       if (kind === 'taper' || kind === 'race') return level === 'new' || trailLike ? 'easy' : 'race-pace';
       if (level === 'new') return buildIdx >= 2 ? 'fartlek' : 'easy';
@@ -519,7 +544,7 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
     plan: {
       version: PLAN_VERSION, indicative: true, disclaimer: LANG === 'en' ? PLAN_DISCLAIMER_EN : PLAN_DISCLAIMER, goal, goalKm: gk, level, daysPerWeek,
       startsAt: weeks[0].startsAt, raceDate: raceDay, paceSource, vmaKmh: vma ? Math.round(vma * 10) / 10 : null,
-      weeks, peakKm: Math.max(...weeks.map((w) => w.targetKm)), warnings,
+      weeks, peakKm: Math.max(...weeks.map((w) => w.targetKm)), warnings, finisher,
     },
   };
 }
