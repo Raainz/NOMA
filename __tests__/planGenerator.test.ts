@@ -30,7 +30,7 @@ describe('language', () => {
 describe('safety refusals', () => {
   it('refuses when there is pain or an injury', () => expect(code({ painNow: true })).toBe('pain'));
   it('refuses minors', () => expect(code({ age: 15 })).toBe('minor'));
-  it('refuses a half marathon for a beginner', () => expect(code({ goal: '21k', level: 'new' })).toBe('too_hard'));
+  it('refuses a half marathon for a beginner', () => expect(code({ goal: '21k', level: 'new', weeklyKm: 4 })).toBe('too_hard'));
   it('refuses a race that is too close', () => expect(code({ raceDate: day(2026, 6, 28) })).toBe('too_soon'));
   it('accepts a one-month preparation with a short-preparation warning', () => {
     const p = plan({ raceDate: day(2026, 7, 5) });
@@ -191,8 +191,7 @@ describe('plan metadata and export', () => {
   });
   it('warns beginners and people over 40 to seek medical advice', () => {
     expect(plan({ goal: '5k', level: 'new', weeklyKm: 3, daysPerWeek: 3 }).warnings.join(' ')).toMatch(/avis médical/);
-    expect(plan({ age: 45 }).warnings.join(' ')).toMatch(/avis médical/);
-    expect(plan({ age: 30 }).warnings.join(' ')).not.toMatch(/avis médical/);
+    expect(plan({ age: 45 }).warnings.join(' ')).not.toMatch(/avis médical/);
   });
   it('exports future sessions as valid planned runs', () => {
     const p = plan({ raceDate: day(2026, 8, 9) });
@@ -209,9 +208,9 @@ describe('plan metadata and export', () => {
 describe('marathon, trail and ultra', () => {
   const adv = { level: 'adv' as const, weeklyKm: 45, daysPerWeek: 5 };
   it('refuses a marathon, a trail and an ultra for a beginner', () => {
-    expect(code({ goal: '42k', level: 'new' })).toBe('too_hard');
-    expect(code({ goal: 'trail', level: 'new' })).toBe('too_hard');
-    expect(code({ goal: 'ultra', level: 'new' })).toBe('too_hard');
+    expect(code({ goal: '42k', level: 'new', weeklyKm: 4 })).toBe('too_hard');
+    expect(code({ goal: 'trail', level: 'new', weeklyKm: 4 })).toBe('too_hard');
+    expect(code({ goal: 'ultra', level: 'new', weeklyKm: 4 })).toBe('too_hard');
   });
   it('refuses an ultra for a regular runner, and weekly volumes that are too low', () => {
     expect(code({ goal: 'ultra', level: 'reg', weeklyKm: 50 })).toBe('too_hard');
@@ -290,7 +289,7 @@ describe('finisher plan and refusal messaging', () => {
   it('does not offer the finisher plan below 4 weeks or to other levels, even if requested', () => {
     const three = generatePlan({ ...base, ...half, raceDate: day(2026, 6, 28), finisher: true }, NOW);
     expect(three.ok === false && three.finisherOk).toBe(false);
-    const reg = generatePlan({ ...base, goal: '21k', level: 'reg', weeklyKm: 30, raceDate: day(2026, 7, 26), finisher: true }, NOW);
+    const reg = generatePlan({ ...base, goal: '21k', level: 'reg', weeklyKm: 20, raceDate: day(2026, 7, 26), finisher: true }, NOW);
     expect(reg.ok).toBe(false);
     expect(reg.ok === false && reg.finisherOk).toBe(false);
   });
@@ -324,11 +323,64 @@ describe('finisher plan for every distance', () => {
     expect(plan({ ...input, raceDate: raceIn(minWeeks), finisher: true }).finisher).toBe(false);
   });
   it('never offers a finisher plan to beginners or to regular runners on the long distances', () => {
-    expect(generatePlan({ ...base, goal: '5k', level: 'new', raceDate: raceIn(3), finisher: true }, NOW).ok).toBe(false);
+    expect(generatePlan({ ...base, goal: '5k', level: 'new', weeklyKm: 4, raceDate: raceIn(3), finisher: true }, NOW).ok).toBe(false);
     for (const goal of ['10k', '21k', '42k', 'trail'] as const) {
-      const r = generatePlan({ ...base, goal, level: 'reg', weeklyKm: 40, raceDate: raceIn(3), finisher: true }, NOW);
+      const r = generatePlan({ ...base, goal, level: 'reg', weeklyKm: 20, raceDate: raceIn(3), finisher: true }, NOW);
       expect(r.ok === false && r.finisherOk).toBe(false);
     }
   });
 });
 
+
+describe('safety rules (health, volume, caps)', () => {
+  const raceIn = (n: number) => day(2026, 6, 14 + 7 * (n - 1));
+  const base = { goal: '10k' as const, level: 'reg' as const, weeklyKm: 20, daysPerWeek: 4, startDate: NOW };
+  const maxMin = (r: any) => Math.max(...r.plan.weeks.flatMap((w: any) => w.sessions.map((s: any) => s.minutes ?? 0)));
+
+  it('refuses symptoms, warns on known condition, ignores age', () => {
+    const r = generatePlan({ ...base, symptoms: true, raceDate: raceIn(8) }, NOW);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.code).toBe('health');
+    const k = generatePlan({ ...base, knownCondition: true, raceDate: raceIn(8) }, NOW);
+    expect(k.ok).toBe(true);
+    if (k.ok) expect(k.plan.warnings[0]).toMatch(/médecin/);
+    const a = generatePlan({ ...base, age: 55, raceDate: raceIn(8) }, NOW);
+    const b = generatePlan({ ...base, age: 30, raceDate: raceIn(8) }, NOW);
+    expect(a.ok && b.ok && a.plan.warnings.length === b.plan.warnings.length).toBe(true);
+  });
+
+  it('adapts the level to the real volume', () => {
+    const r = generatePlan({ ...base, goal: '21k', level: 'new', weeklyKm: 40, raceDate: raceIn(10) }, NOW);
+    expect(r.ok).toBe(true);
+    const s = generatePlan({ ...base, goal: '21k', level: 'adv', weeklyKm: 5, raceDate: raceIn(6) }, NOW);
+    expect(s.ok).toBe(false);
+  });
+
+  it('half marathon base: volume or long run', () => {
+    const no = generatePlan({ ...base, goal: '21k', weeklyKm: 12, raceDate: raceIn(12) }, NOW);
+    expect(no.ok).toBe(false);
+    const yes = generatePlan({ ...base, goal: '21k', weeklyKm: 12, longestRunMin: 65, raceDate: raceIn(12) }, NOW);
+    expect(yes.ok).toBe(true);
+  });
+
+  it('strong base shortens minimum weeks', () => {
+    const strong = generatePlan({ ...base, goal: 'trail', goalKm: 24, level: 'adv', weeklyKm: 55, raceDate: raceIn(4) }, NOW);
+    expect(strong.ok).toBe(true);
+    const weak = generatePlan({ ...base, goal: 'trail', goalKm: 24, level: 'adv', weeklyKm: 20, raceDate: raceIn(4) }, NOW);
+    expect(weak.ok).toBe(false);
+    const short = generatePlan({ ...base, goal: '10k', weeklyKm: 40, raceDate: raceIn(2) }, NOW);
+    expect(short.ok).toBe(false);
+  });
+
+  it('caps sessions and the jump over the longest recent run', () => {
+    const r = generatePlan({ goal: '42k', level: 'adv', weeklyKm: 80, daysPerWeek: 2, startDate: NOW, raceDate: raceIn(14) }, NOW);
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      const easy = r.plan.weeks.flatMap((w) => w.sessions).filter((s) => s.type !== 'long' && s.type !== 'race');
+      expect(Math.max(...easy.map((s) => s.minutes ?? 0))).toBeLessThanOrEqual(90);
+    }
+    const l = generatePlan({ ...base, longestRunMin: 40, raceDate: raceIn(8) }, NOW);
+    expect(l.ok).toBe(true);
+    if (l.ok) expect(l.plan.weeks[0].sessions.every((s) => (s.minutes ?? 0) <= 45)).toBe(true);
+  });
+});

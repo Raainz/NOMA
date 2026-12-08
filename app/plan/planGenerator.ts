@@ -57,6 +57,12 @@ export interface PlanInput {
   /** Pain or injury right now: no plan is generated. */
   painNow?: boolean;
   age?: number | null;
+  /** Longest run of the last 30 days, in minutes (optional). No session will exceed it by more than about 10 %. */
+  longestRunMin?: number | null;
+  /** Unusual symptoms when running (chest pain, breathlessness, dizziness): no plan is generated. */
+  symptoms?: boolean;
+  /** Known cardiac, metabolic, renal or pulmonary condition: plan generated with a strong medical-advice warning. */
+  knownCondition?: boolean;
   /** Language of the generated texts (default French). */
   lang?: 'fr' | 'en';
   /** Accept a finisher plan (finish healthy, no pace work) when the time is short but still workable. */
@@ -112,7 +118,7 @@ export interface GeneratedPlan {
   finisher: boolean;
 }
 
-export type RefusalCode = 'invalid' | 'pain' | 'minor' | 'too_soon' | 'too_hard' | 'past_date';
+export type RefusalCode = 'invalid' | 'pain' | 'minor' | 'too_soon' | 'too_hard' | 'past_date' | 'health';
 export type PlanResult =
   | { ok: true; plan: GeneratedPlan }
   | { ok: false; code: RefusalCode; message: string; minWeeks?: number; weeks?: number; finisherOk?: boolean };
@@ -345,12 +351,29 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
   if (input.painNow) {
     return fail('pain', tr('Vous signalez une douleur ou une blessure : nous ne générons pas de plan dans ce cas. Faites-vous examiner, puis revenez quand vous êtes prêt.', 'You report a pain or an injury: we do not generate a plan in that case. Get checked, then come back when you are ready.'));
   }
+  if (input.symptoms) {
+    return fail('health', tr('Vous signalez des symptômes inhabituels à l’effort. Avant de démarrer un plan, demandez l’avis d’un médecin : c’est la première étape, et le plan vous attendra.', 'You report unusual symptoms during exercise. Before starting a plan, get a doctor’s advice: it is the first step, and the plan will be waiting for you.'));
+  }
   if (input.age != null && input.age < 18) {
     return fail('minor', tr('Ce plan est conçu pour les adultes. Pour un jeune coureur, parlez-en à un éducateur sportif ou à un médecin.', 'This plan is designed for adults. For a young runner, talk to a sports coach or a doctor.'));
   }
-  const { goal, level, daysPerWeek } = input;
+  const { goal, daysPerWeek } = input;
+  /* effective level: the declared level is adjusted to the real weekly volume */
+  let level: PlanLevel = input.level;
+  let levelAdjusted = false;
+  if (input.weeklyKm != null) {
+    const order: PlanLevel[] = ['new', 'reg', 'adv'];
+    const wk = input.weeklyKm;
+    let eff: PlanLevel = level;
+    if (eff === 'adv' && wk < 10) eff = 'reg';
+    const byVolume: PlanLevel = wk >= 30 ? 'adv' : wk >= 15 ? 'reg' : 'new';
+    /* an ultra needs real experience: volume alone never upgrades to the advanced level */
+    if (order.indexOf(byVolume) > order.indexOf(eff) && !(input.goal === 'ultra' && byVolume === 'adv')) eff = byVolume;
+    if (eff !== level) { level = eff; levelAdjusted = true; }
+  }
   const gk = goal === 'trail' ? input.goalKm ?? 30 : goal === 'ultra' ? input.goalKm ?? 50 : GOAL_KM[goal];
-  const minWeeks = MIN_WEEKS[goal][level];
+  let minWeeks = MIN_WEEKS[goal][level];
+  let strongBase = false;
   if (minWeeks === null) {
     if (goal === 'ultra') {
       return fail('too_hard', tr('Un ultra demande une solide expérience : plusieurs mois de course régulière et idéalement un marathon ou un long trail déjà terminé. Commencez par un trail ou un marathon, l’ultra viendra ensuite.', 'An ultra needs solid experience: several months of regular running and ideally a marathon or a long trail already finished. Start with a trail or a marathon, the ultra will come after.'));
@@ -360,13 +383,32 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
     }
     return fail('too_hard', tr('Un semi-marathon est un objectif trop éloigné pour un début. Commencez par le plan 5 km, puis 10 km : le semi viendra ensuite.', 'A half marathon is too far a goal for a start. Begin with the 5 km plan, then 10 km: the half will come after.'));
   }
+  if (minWeeks !== null && goal !== 'ultra' && level !== 'new' && input.weeklyKm != null) {
+    const mult = goal === 'trail' ? 1.5 : 2;
+    if (input.weeklyKm >= mult * gk) {
+      const strongMin = goal === '42k' || (goal === 'trail' && gk > 25) ? 6 : 4;
+      if (strongMin < minWeeks) { minWeeks = strongMin; strongBase = true; }
+    }
+  }
   const minBase = MIN_BASE_KM[goal];
   if (minBase !== undefined && input.weeklyKm != null && input.weeklyKm < minBase) {
     return fail('too_hard', tr(`Pour préparer ${goalLabel(goal, gk)} en sécurité, il faut déjà courir au moins ${minBase} km par semaine. Construisez d’abord cette base (plan 10 km ou semi-marathon), puis revenez.`, `To prepare ${goalLabel(goal, gk)} safely, you should already run at least ${minBase} km per week. Build that base first (10 km or half-marathon plan), then come back.`));
   }
 
+  if (goal === '21k') {
+    const longOk = input.longestRunMin != null && input.longestRunMin >= 60;
+    const volKnown = input.weeklyKm != null;
+    const volOk = volKnown && (input.weeklyKm as number) >= 15;
+    if (!volOk && !longOk && (volKnown || input.longestRunMin != null)) {
+      return fail('too_hard', tr('Pour préparer un semi-marathon en sécurité, il faut d’abord avoir une base de course régulière. Construisez-la avec le plan 10 km, puis revenez : le semi sera bien plus agréable.', 'To prepare a half marathon safely, you first need a regular running base. Build it with the 10 km plan, then come back: the half will be much more enjoyable.'));
+    }
+  }
+
   const start = input.startDate ?? now;
   const warnings: string[] = [];
+  if (levelAdjusted) {
+    warnings.push(tr('Votre plan a été adapté à votre volume réel de course, qui sert de référence plutôt que le niveau indiqué.', 'Your plan was adapted to your actual running volume, which is used as the reference rather than the level you indicated.'));
+  }
   let week0 = startOfWeek(start);
   let n: number;
   let raceDay: number | null = null;
@@ -395,6 +437,9 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
         { minWeeks, weeks: n, finisherOk },
       );
     }
+  }
+  if (strongBase && n < (MIN_WEEKS[goal][level] as number)) {
+    warnings.push(tr('Nous avons tenu compte de votre volume actuel pour raccourcir la préparation. Restez attentif à vos sensations et ralentissez au moindre signal de fatigue anormale.', 'We took your current volume into account to shorten the preparation. Stay attentive to how you feel and slow down at any sign of unusual fatigue.'));
   }
   if (finisher) {
     warnings.push(tr(`Plan de finition (${n} semaines) : l’objectif est d’arriver au départ en bonne santé et de finir, pas de réaliser un chrono. Aucune séance à l’allure de course, marchez quand il le faut, et au moindre signal de douleur ralentissez ou renoncez.`, `Finisher plan (${n} weeks): the goal is to reach the start line healthy and finish, not to chase a time. No race-pace work, walk when you need to, and at the first sign of pain slow down or step back.`));
@@ -451,6 +496,11 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
   let base = baseline;
   let buildIdx = 0;
   let reachedPeak = baseline;
+  const sessionCapMin = trailLike ? 120 : 90;
+  const longRunKnown = input.longestRunMin != null && input.longestRunMin >= 20 ? input.longestRunMin : null;
+  let longestSoFar = longRunKnown ?? 0;
+  let volumeLimited = false;
+  let longRunLimited = false;
 
   for (let i = 0; i < n; i++) {
     const kind = kinds[i];
@@ -492,7 +542,13 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
       const type: SessionType = s.role === 'long' ? 'long' : s.role === 'quality' ? qualityType : 'easy';
       const pace = avgPace(type);
       let minutes = round5(km[k] * pace);
+      if (type !== 'long' && minutes > sessionCapMin) { minutes = sessionCapMin; volumeLimited = true; }
+      if (longRunKnown !== null) {
+        const allowed = Math.max(round5(longestSoFar * 1.1), minMinutes);
+        if (minutes > allowed) { minutes = allowed; longRunLimited = true; }
+      }
       minutes = Math.max(minutes, minMinutes);
+      if (longRunKnown !== null) longestSoFar = Math.max(longestSoFar, minutes);
       const dist = round05(minutes / pace);
       const note =
         level === 'new' && i < 3 && (type === 'easy' || type === 'long')
@@ -536,13 +592,19 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
   if (reachedPeak < PEAK_KM[goal][level] * 0.85 && nBuild > 1) {
     warnings.push(tr('Avec le temps disponible et une progression prudente (environ 8 % de volume par semaine), votre volume final restera modeste. C’est suffisant pour terminer l’objectif, sans viser un chrono.', 'With the time available and cautious progression (about 8% more volume per week), your final volume will stay modest. That is enough to finish the goal, without aiming for a time.'));
   }
+  if (volumeLimited) warnings.push(tr('Avec ce nombre de sorties par semaine, certaines séances deviendraient trop longues : le volume a été limité. Ajoutez une sortie par semaine si vous le pouvez pour progresser davantage.', 'With this number of runs per week, some sessions would become too long: the volume was limited. Add one more run per week if you can to progress further.'));
+  if (longRunLimited) warnings.push(tr('La durée des séances augmente progressivement à partir de votre plus longue sortie récente, par prudence.', 'Session length increases gradually from your longest recent run, as a precaution.'));
+  if (goal === '21k' && input.weeklyKm == null && input.longestRunMin == null) warnings.push(tr('Volume actuel inconnu : pour un semi-marathon, une base de course régulière est nécessaire. Si vous courez peu en ce moment, commencez par le plan 10 km.', 'Current volume unknown: a half marathon requires a regular running base. If you run little at the moment, start with the 10 km plan.'));
   if (MIN_BASE_KM[goal] !== undefined && input.weeklyKm == null) warnings.push(tr(`Volume actuel inconnu : pour ${goalLabel(goal, gk)}, une base d’au moins ${MIN_BASE_KM[goal]} km par semaine est nécessaire. Si vous courez moins, commencez par un objectif plus court.`, `Current volume unknown: for ${goalLabel(goal, gk)}, a base of at least ${MIN_BASE_KM[goal]} km per week is needed. If you run less, start with a shorter goal.`));
   if ((goal === '42k' || goal === 'ultra') && daysPerWeek < 4) warnings.push(tr('Pour un marathon ou un ultra, 4 sorties par semaine au minimum sont recommandées.', 'For a marathon or an ultra, at least 4 runs per week are recommended.'));
   if (goal === 'trail' && daysPerWeek < 3) warnings.push(tr('Pour un trail, 3 sorties par semaine au minimum sont recommandées.', 'For a trail race, at least 3 runs per week are recommended.'));
   if (goal === '42k' || goal === 'ultra') warnings.push(tr('Un marathon ou un ultra est une épreuve exigeante : faites vérifier votre santé (selon l’âge, un bilan cardiaque) et essayez vos chaussures et votre ravitaillement à l’entraînement, jamais le jour J.', 'A marathon or an ultra is a demanding event: have your health checked (depending on age, a heart check-up) and try your shoes and fuelling in training, never on race day.'));
   if (isTrail(goal)) warnings.push(tr('Le plan ne gère pas le dénivelé kilomètre par kilomètre : ajoutez du dénivelé progressivement, et prévoyez l’équipement obligatoire de votre course (eau, vêtement chaud, lampe selon l’épreuve).', 'The plan does not handle elevation kilometre by kilometre: add elevation gradually, and plan the mandatory gear of your race (water, warm layer, headlamp depending on the event).'));
   if (goal === '21k' && daysPerWeek < 3) warnings.push(tr('Pour un semi-marathon, 3 sorties par semaine au minimum sont recommandées.', 'For a half marathon, at least 3 runs per week are recommended.'));
-  if (level === 'new' || (input.age != null && input.age >= 40)) {
+  if (input.knownCondition) {
+    warnings.unshift(tr('Vous indiquez une condition médicale connue : consultez votre médecin avant toute séance intense, et validez ce plan avec lui.', 'You report a known medical condition: see your doctor before any intense session, and have this plan validated by them.'));
+  }
+  if (level === 'new') {
     warnings.push(tr('Avant de démarrer ou de reprendre une activité régulière, un avis médical est conseillé, surtout après une longue pause ou si vous avez un doute sur votre santé.', 'Before starting or resuming regular activity, medical advice is recommended, especially after a long break or if you have any doubt about your health.'));
   }
 

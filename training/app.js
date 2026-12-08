@@ -783,7 +783,7 @@
   var paceTxt = function (r) { return fmtPace(r[0]) + ' – ' + fmtPace(r[1]) + ' /km'; };
   var LEVELS = [['new', 'Je démarre', 'Je ne cours pas encore, ou moins de 30 minutes d’affilée.'], ['reg', 'Je cours déjà', 'Je cours 5 km ou 30 minutes sans m’arrêter.'], ['adv', 'Je suis à l’aise', 'Je cours régulièrement 10 km ou plus.']];
   var GOAL_OPTS = [['5k', 'Mon 5 km'], ['10k', 'Mon 10 km'], ['21k', 'Un semi-marathon'], ['42k', 'Un marathon'], ['trail', 'Un trail'], ['ultra', 'Un ultra']];
-  var REFUSAL_STEP = { invalid: 5, pain: 6, minor: 6, too_soon: 4, too_hard: 1, past_date: 4 };
+  var REFUSAL_STEP = { invalid: 5, pain: 6, minor: 6, too_soon: 4, too_hard: 1, past_date: 4, health: 6 };
 
   function indicativeBanner(text) {
     return h('div', { class: 'indic', role: 'note' }, [h('strong', { text: 'Plan indicatif' }), h('span', { text: text || 'Généré à partir de vos réponses. Il ne remplace ni un avis médical ni un coach.' })]);
@@ -872,12 +872,17 @@
           wiz.appendChild(field(draft.goal === 'trail' ? 'Distance de votre trail (km, entre 10 et 45)' : 'Distance de votre ultra (km, entre 46 et 200)', gkm));
         }
         wiz.appendChild(field('Kilomètres courus par semaine (laissez vide si vous ne savez pas)', km));
+        var lr = h('input', { type: 'text', inputmode: 'numeric', placeholder: 'ex. 45', value: draft.longestRunMin != null ? String(draft.longestRunMin) : '', id: 'pl-lr' });
+        wiz.appendChild(field('Votre plus longue sortie des 30 derniers jours, en minutes (facultatif)', lr));
         wiz.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fld__l', text: 'Sorties par semaine' }), days]));
         wiz.appendChild(e);
         wiz.appendChild(h('div', { class: 'row-actions' }, [back(2), h('button', { type: 'button', class: 'btn btn--primary', text: 'Continuer', onclick: function () {
           var v = km.value.trim() === '' ? null : parseNum(km.value);
           if (v !== null && !(v >= 0 && v <= 150)) { setErr(e, 'Entrez un volume entre 0 et 150 km, ou laissez vide.', [km]); return; }
           if (gkm) { var g = gkm.value.trim() === '' ? null : parseNum(gkm.value); var lo = draft.goal === 'trail' ? 10 : 46, hi = draft.goal === 'trail' ? 45 : 200; if (g !== null && !(g >= lo && g <= hi)) { setErr(e, F('Entrez une distance entre {0} et {1} km, ou laissez vide.', lo, hi), [gkm]); return; } draft.goalKm = g; }
+          var lrv = lr.value.trim() === '' ? null : parseNum(lr.value);
+          if (lrv !== null && !(lrv >= 5 && lrv <= 600)) { setErr(e, 'Entrez une durée en minutes (par exemple 45), ou laissez vide.', [lr]); return; }
+          draft.longestRunMin = lrv;
           draft.weeklyKm = v; step(4);
         } })]));
       } else if (n === 4) {
@@ -915,19 +920,23 @@
         shell(6, 'Votre santé d’abord', 'Deux dernières informations pour que le plan reste prudent.');
         var pain = h('input', { type: 'checkbox', id: 'pl-pain' }), age = h('input', { type: 'text', inputmode: 'numeric', placeholder: 'ex. 35', id: 'pl-age', value: draft.age != null ? String(draft.age) : '' });
         var e6 = err();
+        var sym = h('input', { type: 'checkbox', id: 'pl-sym' }), cond = h('input', { type: 'checkbox', id: 'pl-cond' });
+        sym.checked = !!draft.symptoms; cond.checked = !!draft.knownCondition;
         wiz.appendChild(h('label', { class: 'chk chk--block' }, [pain, 'J’ai une douleur ou une blessure en ce moment']));
+        wiz.appendChild(h('label', { class: 'chk chk--block' }, [sym, 'J’ai déjà ressenti à l’effort une douleur à la poitrine, un essoufflement inhabituel ou un malaise']));
+        wiz.appendChild(h('label', { class: 'chk chk--block' }, [cond, 'J’ai une maladie cardiaque, métabolique (diabète…), rénale ou pulmonaire connue']));
         wiz.appendChild(field('Votre âge (facultatif)', age));
         wiz.appendChild(e6);
         wiz.appendChild(h('div', { class: 'row-actions' }, [back(5), h('button', { type: 'button', class: 'btn btn--primary', text: 'Générer mon plan', onclick: function () {
           var a = age.value.trim() === '' ? null : parseInt(age.value, 10);
           if (a !== null && !(a >= 5 && a <= 100)) { setErr(e6, 'Entrez un âge valide, ou laissez vide.', [age]); return; }
-          draft.age = a; draft.painNow = pain.checked; generate();
+          draft.age = a; draft.painNow = pain.checked; draft.symptoms = sym.checked; draft.knownCondition = cond.checked; generate();
         } })]));
       }
     }
 
     function generate() {
-      var input = { goal: draft.goal, goalKm: (draft.goal === 'trail' || draft.goal === 'ultra') && draft.goalKm != null ? draft.goalKm : null, level: draft.level, weeklyKm: draft.weeklyKm == null ? null : draft.weeklyKm, daysPerWeek: draft.daysPerWeek, raceDate: draft.raceDate || null, recentTime: draft.recentTime || null, vmaKmh: draft.vmaKmh == null ? null : draft.vmaKmh, age: draft.age == null ? null : draft.age, painNow: !!draft.painNow, finisher: !!draft.finisher, startDate: Date.now() };
+      var input = { goal: draft.goal, goalKm: (draft.goal === 'trail' || draft.goal === 'ultra') && draft.goalKm != null ? draft.goalKm : null, level: draft.level, weeklyKm: draft.weeklyKm == null ? null : draft.weeklyKm, daysPerWeek: draft.daysPerWeek, raceDate: draft.raceDate || null, recentTime: draft.recentTime || null, vmaKmh: draft.vmaKmh == null ? null : draft.vmaKmh, age: draft.age == null ? null : draft.age, painNow: !!draft.painNow, symptoms: !!draft.symptoms, knownCondition: !!draft.knownCondition, longestRunMin: draft.longestRunMin == null ? null : draft.longestRunMin, finisher: !!draft.finisher, startDate: Date.now() };
       var r = GEN.generatePlan(Object.assign({}, input, { lang: LANG }));
       if (!r.ok) { track('plan_refused', r.code); return refusal(r); }
       mem.planInput = input; save(); track('plan_generated', input.goal + ':' + input.level + ':' + r.plan.weeks.length);
