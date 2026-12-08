@@ -2,9 +2,2138 @@
   "generated": "2026-12-08",
   "sources": {
     "sportsense": 4,
-    "myevents": 80
+    "myevents": 80,
+    "finisher": 244
   },
   "races": [
+    {
+      "id": "finisher-1032",
+      "source": "finisher",
+      "title": "Tabarka Trail El Machina",
+      "url": "https://finisher.tn/events/1032",
+      "date": "2025-01-04",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/Affiche-Tabarka-Trail-El-Machina_version-web.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1032"
+      },
+      "ids": [
+        "finisher-1032"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1031",
+      "source": "finisher",
+      "title": "Ultra Trail Gazelles Sahara 5.0",
+      "url": "https://finisher.tn/events/1031",
+      "date": "2025-01-18",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/______version-web.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1031"
+      },
+      "ids": [
+        "finisher-1031"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1030",
+      "source": "finisher",
+      "title": "VENERIA TRAIL",
+      "url": "https://finisher.tn/events/1030",
+      "date": "2025-01-26",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/IMG-20241204-WA0008.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1030"
+      },
+      "ids": [
+        "finisher-1030"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1029",
+      "source": "finisher",
+      "title": "Marathon Ulysse Djerba",
+      "url": "https://finisher.tn/events/1029",
+      "date": "2025-02-23",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/mayevent-dejrbaweb.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1029"
+      },
+      "ids": [
+        "finisher-1029"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1028",
+      "source": "finisher",
+      "title": "Zaghouan Urban Trail by Night",
+      "url": "https://finisher.tn/events/1028",
+      "date": "2025-03-15",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/affiche2_v-web.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1028"
+      },
+      "ids": [
+        "finisher-1028"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1027",
+      "source": "finisher",
+      "title": "Ooredoo Night Run by Xiaomi",
+      "url": "https://finisher.tn/events/1027",
+      "date": "2025-03-22",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/ooredoo-run.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1027"
+      },
+      "ids": [
+        "finisher-1027"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1026",
+      "source": "finisher",
+      "title": "Semi-Marathon Khelidia",
+      "url": "https://finisher.tn/events/1026",
+      "date": "2025-04-06",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/480921071_1013207650854783_8676440542837209233_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1026"
+      },
+      "ids": [
+        "finisher-1026"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1025",
+      "source": "finisher",
+      "title": "Endurance Bazina Trail",
+      "url": "https://finisher.tn/events/1025",
+      "date": "2025-04-12",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/483840235_660556903165098_1406501999640625569_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1025"
+      },
+      "ids": [
+        "finisher-1025"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1024",
+      "source": "finisher",
+      "title": "GT GÃAFOUR TRAIL CHALLENGE 3.0",
+      "url": "https://finisher.tn/events/1024",
+      "date": "2025-04-13",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/WhatsApp-Image-2025-02-10-at-21.59.27.jpeg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1024"
+      },
+      "ids": [
+        "finisher-1024"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1023",
+      "source": "finisher",
+      "title": "Trail Ain Drahem BÃ©ni Mtir",
+      "url": "https://finisher.tn/events/1023",
+      "date": "2025-04-20",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/468502949_562083019904039_7405525054216790786_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1023"
+      },
+      "ids": [
+        "finisher-1023"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1022",
+      "source": "finisher",
+      "title": "Semi-Marathon VAGA RUN 2025",
+      "url": "https://finisher.tn/events/1022",
+      "date": "2025-04-27",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/AFFICHE-VERSION-WEB.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1022"
+      },
+      "ids": [
+        "finisher-1022"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1021",
+      "source": "finisher",
+      "title": "Trail cascade Blelma",
+      "url": "https://finisher.tn/events/1021",
+      "date": "2025-05-01",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/Fichier-1-100.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1021"
+      },
+      "ids": [
+        "finisher-1021"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1020",
+      "source": "finisher",
+      "title": "Shitana Trail",
+      "url": "https://finisher.tn/events/1020",
+      "date": "2025-05-02",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/465181323_1016919783565427_6189217123127027244_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1020"
+      },
+      "ids": [
+        "finisher-1020"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1018",
+      "source": "finisher",
+      "title": "Course mÃ©moriale Sarra Berrazegua",
+      "url": "https://finisher.tn/events/1018",
+      "date": "2025-05-04",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/470170433_10234969036626454_5406093908861574619_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1018"
+      },
+      "ids": [
+        "finisher-1018"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1019",
+      "source": "finisher",
+      "title": "Leptis Race Marathon",
+      "url": "https://finisher.tn/events/1019",
+      "date": "2025-05-04",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/438095862_3713252118993489_9111166782678925907_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1019"
+      },
+      "ids": [
+        "finisher-1019"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1017",
+      "source": "finisher",
+      "title": "BAZINA TRAIL",
+      "url": "https://finisher.tn/events/1017",
+      "date": "2025-05-11",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/490018313_683152604238861_6699616918105366447_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1017"
+      },
+      "ids": [
+        "finisher-1017"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1016",
+      "source": "finisher",
+      "title": "Les FoulÃ©es de Mekna",
+      "url": "https://finisher.tn/events/1016",
+      "date": "2025-05-11",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/e0cf3f3e-9989-493d-812a-d15446a9b310.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1016"
+      },
+      "ids": [
+        "finisher-1016"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1015",
+      "source": "finisher",
+      "title": "Trail Sidi Medien zagouane",
+      "url": "https://finisher.tn/events/1015",
+      "date": "2025-05-18",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/468020854_886164226957903_5322918909958022627_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1015"
+      },
+      "ids": [
+        "finisher-1015"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1014",
+      "source": "finisher",
+      "title": "One Run Tunisia",
+      "url": "https://finisher.tn/events/1014",
+      "date": "2025-05-24",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/494197754_1261176206009804_6493102069817249742_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1014"
+      },
+      "ids": [
+        "finisher-1014"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1013",
+      "source": "finisher",
+      "title": "MAHDIA RUN BY VITALAIT",
+      "url": "https://finisher.tn/events/1013",
+      "date": "2025-05-25",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/WhatsApp-Image-2025-04-25-at-11.28.48-AM.jpeg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1013"
+      },
+      "ids": [
+        "finisher-1013"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1012",
+      "source": "finisher",
+      "title": "Numidos Challenge Oudhna",
+      "url": "https://finisher.tn/events/1012",
+      "date": "2025-06-01",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/470535560_1144458441020517_7102383656701703960_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1012"
+      },
+      "ids": [
+        "finisher-1012"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1011",
+      "source": "finisher",
+      "title": "Run of Heroes 4.0",
+      "url": "https://finisher.tn/events/1011",
+      "date": "2025-06-01",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/run-of-heroes-vertical-(980-x-258-px)-(1).png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1011"
+      },
+      "ids": [
+        "finisher-1011"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1009",
+      "source": "finisher",
+      "title": "Korbos Trail",
+      "url": "https://finisher.tn/events/1009",
+      "date": "2025-06-15",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/448718232_8117156241650103_7195419489238529502_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1009"
+      },
+      "ids": [
+        "finisher-1009"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1010",
+      "source": "finisher",
+      "title": "SEMI-MARATHON DE BIZERTE",
+      "url": "https://finisher.tn/events/1010",
+      "date": "2025-06-15",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/489752899_1273803821150909_5125796996752642723_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1010"
+      },
+      "ids": [
+        "finisher-1010"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1008",
+      "source": "finisher",
+      "title": "OLYMPIC NIGHT RUN FEST - 1.0",
+      "url": "https://finisher.tn/events/1008",
+      "date": "2025-07-05",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/OLYMPIC-RYN-FEST.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1008"
+      },
+      "ids": [
+        "finisher-1008"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1007",
+      "source": "finisher",
+      "title": "sortie conviviale By Bergachi Meubles",
+      "url": "https://finisher.tn/events/1007",
+      "date": "2025-07-27",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/515250883_1370779941202181_8487194627774997413_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1007"
+      },
+      "ids": [
+        "finisher-1007"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1006",
+      "source": "finisher",
+      "title": "Titanium Tunisia Open 1.0",
+      "url": "https://finisher.tn/events/1006",
+      "date": "2025-09-05",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/536269754_122153873780754946_6800392291916278696_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1006"
+      },
+      "ids": [
+        "finisher-1006"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1005",
+      "source": "finisher",
+      "title": "Cap Trail Sunset",
+      "url": "https://finisher.tn/events/1005",
+      "date": "2025-09-06",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/252310822_1998495593642712_6898581329917809544_n-1024x683.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1005"
+      },
+      "ids": [
+        "finisher-1005"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1004",
+      "source": "finisher",
+      "title": "Les foulÃ©es de lâÃ©quilibre",
+      "url": "https://finisher.tn/events/1004",
+      "date": "2025-09-14",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/536277497_10161908437948861_3484756061799732137_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1004"
+      },
+      "ids": [
+        "finisher-1004"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1003",
+      "source": "finisher",
+      "title": "UGFS RUN 4.0",
+      "url": "https://finisher.tn/events/1003",
+      "date": "2025-09-21",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/RUN-1920x580-Textes.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1003"
+      },
+      "ids": [
+        "finisher-1003"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1002",
+      "source": "finisher",
+      "title": "Ultra Mirage El Djerid",
+      "url": "https://finisher.tn/events/1002",
+      "date": "2025-09-27",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/463786822_916611827166341_2889163202551104906_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1002"
+      },
+      "ids": [
+        "finisher-1002"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1001",
+      "source": "finisher",
+      "title": "Run In Carthage",
+      "url": "https://finisher.tn/events/1001",
+      "date": "2025-10-05",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/unnamed-file.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1001"
+      },
+      "ids": [
+        "finisher-1001"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1000",
+      "source": "finisher",
+      "title": "KYRANIS RUN â Kerkennah 2025",
+      "url": "https://finisher.tn/events/1000",
+      "date": "2025-10-11",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/510405016_122176564160336458_8407724546447998925_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1000"
+      },
+      "ids": [
+        "finisher-1000"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-999",
+      "source": "finisher",
+      "title": "LES FOULÃES DE LA VIE 4.0",
+      "url": "https://finisher.tn/events/999",
+      "date": "2025-10-12",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/banner-04.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/999"
+      },
+      "ids": [
+        "finisher-999"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-998",
+      "source": "finisher",
+      "title": "RVSPINA RACE 4.0",
+      "url": "https://finisher.tn/events/998",
+      "date": "2025-10-12",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/resvpina-rapporter-04.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/998"
+      },
+      "ids": [
+        "finisher-998"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1152",
+      "source": "finisher",
+      "title": "Course Populaire de Béjaïa 7 km 2025",
+      "url": "https://finisher.tn/events/1152",
+      "date": "2025-10-17",
+      "date_confidence": "listing",
+      "place": "Béjaïa, Algérie",
+      "kind": "road",
+      "distances_km": [
+        7
+      ],
+      "goal": "5k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/semiBejaia2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1152"
+      },
+      "ids": [
+        "finisher-1152"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-997",
+      "source": "finisher",
+      "title": "Les JournÃ©es Sport & SantÃ© : De la Physiologie Ã la Pratique 1.0",
+      "url": "https://finisher.tn/events/997",
+      "date": "2025-10-17",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/524628714_762736316148170_549238393445965963_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/997"
+      },
+      "ids": [
+        "finisher-997"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1153",
+      "source": "finisher",
+      "title": "Pink Run Alger 2025 – 3 km",
+      "url": "https://finisher.tn/events/1153",
+      "date": "2025-10-17",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [
+        3
+      ],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/pinkRun2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1153"
+      },
+      "ids": [
+        "finisher-1153"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1151",
+      "source": "finisher",
+      "title": "Semi-Marathon International de Béjaïa 2025 - 19ᵉ Edition",
+      "url": "https://finisher.tn/events/1151",
+      "date": "2025-10-17",
+      "date_confidence": "listing",
+      "place": "Béjaïa, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/semiBejaia2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1151"
+      },
+      "ids": [
+        "finisher-1151"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-994",
+      "source": "finisher",
+      "title": "Challenge Korbos Ultra Trail 3.0",
+      "url": "https://finisher.tn/events/994",
+      "date": "2025-10-19",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/467396611_9107625405936510_4008438594014182067_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/994"
+      },
+      "ids": [
+        "finisher-994"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-996",
+      "source": "finisher",
+      "title": "Les FoulÃ©es vertes",
+      "url": "https://finisher.tn/events/996",
+      "date": "2025-10-19",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/555645203_824952633393112_5749190105683220552_n.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/996"
+      },
+      "ids": [
+        "finisher-996"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-995",
+      "source": "finisher",
+      "title": "Steps for Peace",
+      "url": "https://finisher.tn/events/995",
+      "date": "2025-10-19",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/541629516_122185140266592511_7638451231107146897_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/995"
+      },
+      "ids": [
+        "finisher-995"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-992",
+      "source": "finisher",
+      "title": "DÃ©fis du Chott Tunisie",
+      "url": "https://finisher.tn/events/992",
+      "date": "2025-10-25",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/493746455_1164099945413638_8317572071727712693_n.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/992"
+      },
+      "ids": [
+        "finisher-992"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-993",
+      "source": "finisher",
+      "title": "Ultra Boreas 2025",
+      "url": "https://finisher.tn/events/993",
+      "date": "2025-10-25",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/affiche-finale-ultra.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/993"
+      },
+      "ids": [
+        "finisher-993"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-990",
+      "source": "finisher",
+      "title": "Casablanca Marathon 16 Ã©me Edition",
+      "url": "https://finisher.tn/events/990",
+      "date": "2025-10-26",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/541615493_1126365049641688_2281092013919117993_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/990"
+      },
+      "ids": [
+        "finisher-990"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-989",
+      "source": "finisher",
+      "title": "LâAventure du Grand Erg 2.0",
+      "url": "https://finisher.tn/events/989",
+      "date": "2025-10-26",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/zryetuut-04.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/989"
+      },
+      "ids": [
+        "finisher-989"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-988",
+      "source": "finisher",
+      "title": "North65 Ras Angela",
+      "url": "https://finisher.tn/events/988",
+      "date": "2025-10-26",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/471203659_906270881613904_6330474124236017866_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/988"
+      },
+      "ids": [
+        "finisher-988"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-987",
+      "source": "finisher",
+      "title": "Semi-Marathon Nourane Â«Â courir contre le cancerÂ Â»",
+      "url": "https://finisher.tn/events/987",
+      "date": "2025-10-26",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/IMG_3236.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/987"
+      },
+      "ids": [
+        "finisher-987"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-986",
+      "source": "finisher",
+      "title": "8Ã¨me Ã©dition Zammour Trekking",
+      "url": "https://finisher.tn/events/986",
+      "date": "2025-10-30",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/542996160_1337168801748456_8176962656355955222_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/986"
+      },
+      "ids": [
+        "finisher-986"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-985",
+      "source": "finisher",
+      "title": "Tour de Cherea 6.0",
+      "url": "https://finisher.tn/events/985",
+      "date": "2025-10-31",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/AFFICHE-web-modifie.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/985"
+      },
+      "ids": [
+        "finisher-985"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-984",
+      "source": "finisher",
+      "title": "Les Foulées de Wided Ghanouch",
+      "url": "https://finisher.tn/events/984",
+      "date": "2025-11-02",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/EVENT-RAPPORTE-04.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/984"
+      },
+      "ids": [
+        "finisher-984"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-983",
+      "source": "finisher",
+      "title": "Maratex Ksar Hellal 8.0",
+      "url": "https://finisher.tn/events/983",
+      "date": "2025-11-02",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/maratex.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/983"
+      },
+      "ids": [
+        "finisher-983"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-982",
+      "source": "finisher",
+      "title": "RUN FOR BRAVE HEARTS 2.0",
+      "url": "https://finisher.tn/events/982",
+      "date": "2025-11-02",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/97f8799e-cfcf-4ced-b5f6-4b2871cd91e5.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/982"
+      },
+      "ids": [
+        "finisher-982"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-981",
+      "source": "finisher",
+      "title": "RIMEL CHALLENGE 4.0",
+      "url": "https://finisher.tn/events/981",
+      "date": "2025-11-09",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/affiche-Event-My-event-1920-580-Rvb-v4.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/981"
+      },
+      "ids": [
+        "finisher-981"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1155",
+      "source": "finisher",
+      "title": "10 km d’Alger 2025",
+      "url": "https://finisher.tn/events/1155",
+      "date": "2025-11-14",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [
+        10
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/algerSemi2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1155"
+      },
+      "ids": [
+        "finisher-1155"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1154",
+      "source": "finisher",
+      "title": "Semi-marathon international d’Alger 2025",
+      "url": "https://finisher.tn/events/1154",
+      "date": "2025-11-14",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/algerSemi2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1154"
+      },
+      "ids": [
+        "finisher-1154"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-980",
+      "source": "finisher",
+      "title": "Earth Run Sidi Hassine",
+      "url": "https://finisher.tn/events/980",
+      "date": "2025-11-16",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/494693291_122111495642835729_4361442321508469908_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/980"
+      },
+      "ids": [
+        "finisher-980"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-979",
+      "source": "finisher",
+      "title": "Hamilcar RACE",
+      "url": "https://finisher.tn/events/979",
+      "date": "2025-11-16",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/474763095_598442963111974_4830775446914837725_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/979"
+      },
+      "ids": [
+        "finisher-979"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-978",
+      "source": "finisher",
+      "title": "15th Open African Masters Athletics Championships TUNISIA 2025",
+      "url": "https://finisher.tn/events/978",
+      "date": "2025-11-20",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/545594525_1076559261313261_6400060192103955537_n025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/978"
+      },
+      "ids": [
+        "finisher-978"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1156",
+      "source": "finisher",
+      "title": "5ᵉ édition Trail Chréa - Course des Champions",
+      "url": "https://finisher.tn/events/1156",
+      "date": "2025-11-22",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/chreaTrail.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1156"
+      },
+      "ids": [
+        "finisher-1156"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1157",
+      "source": "finisher",
+      "title": "5ᵉ édition Trail Chréa - Course en Binôme",
+      "url": "https://finisher.tn/events/1157",
+      "date": "2025-11-22",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/chreaTrail.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1157"
+      },
+      "ids": [
+        "finisher-1157"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1158",
+      "source": "finisher",
+      "title": "5ᵉ édition Trail Chréa - Marche 5 km",
+      "url": "https://finisher.tn/events/1158",
+      "date": "2025-11-22",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [
+        5
+      ],
+      "goal": "5k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/chreaTrail.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1158"
+      },
+      "ids": [
+        "finisher-1158"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-977",
+      "source": "finisher",
+      "title": "Marche pour la bonne cause",
+      "url": "https://finisher.tn/events/977",
+      "date": "2025-11-23",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/583147610_882323897855131_8344293874546496286_n-(1).jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/977"
+      },
+      "ids": [
+        "finisher-977"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-976",
+      "source": "finisher",
+      "title": "Marathon COMAR de Tunis Carthage 38Ã¨me Ã©dition",
+      "url": "https://finisher.tn/events/976",
+      "date": "2025-11-30",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/1920x580-(1).jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/976"
+      },
+      "ids": [
+        "finisher-976"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1161",
+      "source": "finisher",
+      "title": "Algeria Marathon 2025 – 50 km",
+      "url": "https://finisher.tn/events/1161",
+      "date": "2025-12-02",
+      "date_confidence": "listing",
+      "place": "Timimoun, Algérie",
+      "kind": "road",
+      "distances_km": [
+        50
+      ],
+      "goal": "ultra",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/treg2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1161"
+      },
+      "ids": [
+        "finisher-1161"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1160",
+      "source": "finisher",
+      "title": "Algeria Trail 2025 – 106 km",
+      "url": "https://finisher.tn/events/1160",
+      "date": "2025-12-02",
+      "date_confidence": "listing",
+      "place": "Timimoun, Algérie",
+      "kind": "road",
+      "distances_km": [
+        106
+      ],
+      "goal": "ultra",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/treg2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1160"
+      },
+      "ids": [
+        "finisher-1160"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1159",
+      "source": "finisher",
+      "title": "Ultra Algeria Trail 2025 – 182 km",
+      "url": "https://finisher.tn/events/1159",
+      "date": "2025-12-02",
+      "date_confidence": "listing",
+      "place": "Timimoun, Algérie",
+      "kind": "road",
+      "distances_km": [
+        182
+      ],
+      "goal": "ultra",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/treg2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1159"
+      },
+      "ids": [
+        "finisher-1159"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1163",
+      "source": "finisher",
+      "title": "A.ASMA RESP 2025 – 2ᵉ Édition",
+      "url": "https://finisher.tn/events/1163",
+      "date": "2025-12-05",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/asmaResp2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1163"
+      },
+      "ids": [
+        "finisher-1163"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1162",
+      "source": "finisher",
+      "title": "Backyard Ultra Algeria 2025",
+      "url": "https://finisher.tn/events/1162",
+      "date": "2025-12-05",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/backyardUltra2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1162"
+      },
+      "ids": [
+        "finisher-1162"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-975",
+      "source": "finisher",
+      "title": "ATOP RUN 2.0",
+      "url": "https://finisher.tn/events/975",
+      "date": "2025-12-07",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/531817311_122263722422203477_6383489787016543365_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/975"
+      },
+      "ids": [
+        "finisher-975"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1164",
+      "source": "finisher",
+      "title": "Course Commémorative 5 km Tizi Ouzou 2025",
+      "url": "https://finisher.tn/events/1164",
+      "date": "2025-12-11",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [
+        5
+      ],
+      "goal": "5k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/tizi-5k-2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1164"
+      },
+      "ids": [
+        "finisher-1164"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1165",
+      "source": "finisher",
+      "title": "Course Commémorative Colonel Akli Mokrane 2025",
+      "url": "https://finisher.tn/events/1165",
+      "date": "2025-12-12",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/semi-bouzegeuene-2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1165"
+      },
+      "ids": [
+        "finisher-1165"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-974",
+      "source": "finisher",
+      "title": "Palestine 540 – With Captain Mohamed Baratli",
+      "url": "https://finisher.tn/events/974",
+      "date": "2025-12-12",
+      "date_confidence": "listing",
+      "place": "Tozeur,tunisie",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/Affiche-mohamed-baratli-Site-web.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/974"
+      },
+      "ids": [
+        "finisher-974"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1166",
+      "source": "finisher",
+      "title": "21ème Edition du National Populaire Tipasa 14 km 2025",
+      "url": "https://finisher.tn/events/1166",
+      "date": "2025-12-13",
+      "date_confidence": "listing",
+      "place": "Tipaza, Algérie",
+      "kind": "road",
+      "distances_km": [
+        14
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/tipaza-14k-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1166"
+      },
+      "ids": [
+        "finisher-1166"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1167",
+      "source": "finisher",
+      "title": "Semi-Marathon d’Ouled Djellal 2025",
+      "url": "https://finisher.tn/events/1167",
+      "date": "2025-12-13",
+      "date_confidence": "listing",
+      "place": "Ouled Djellal, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/ouledDjalalSemi2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1167"
+      },
+      "ids": [
+        "finisher-1167"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-973",
+      "source": "finisher",
+      "title": "Trail Dog Master",
+      "url": "https://finisher.tn/events/973",
+      "date": "2025-12-14",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/AFFICHE-web-TRAIL-DOG-MASTERS.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/973"
+      },
+      "ids": [
+        "finisher-973"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-972",
+      "source": "finisher",
+      "title": "Run d'olivier in chrahil 4.0",
+      "url": "https://finisher.tn/events/972",
+      "date": "2025-12-21",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/1c01c769-b63d-4b10-91ce-98e33b8dd848.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/972"
+      },
+      "ids": [
+        "finisher-972"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1169",
+      "source": "finisher",
+      "title": "Kastal Trail Chréa 2025 – 15 km",
+      "url": "https://finisher.tn/events/1169",
+      "date": "2025-12-27",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [
+        15
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/kastal-trail-chrea-2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1169"
+      },
+      "ids": [
+        "finisher-1169"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1170",
+      "source": "finisher",
+      "title": "Kastal Trail Chréa 2025 – 6 km",
+      "url": "https://finisher.tn/events/1170",
+      "date": "2025-12-27",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [
+        6
+      ],
+      "goal": "5k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/kastal-trail-chrea-2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1170"
+      },
+      "ids": [
+        "finisher-1170"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1168",
+      "source": "finisher",
+      "title": "Semi-Marathon du Littoral – Tigzirt 2025",
+      "url": "https://finisher.tn/events/1168",
+      "date": "2025-12-27",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/tigzirt-12k-2025.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1168"
+      },
+      "ids": [
+        "finisher-1168"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1171",
+      "source": "finisher",
+      "title": "Championnat de la Wilaya d'Alger – Cross Country Jeunes",
+      "url": "https://finisher.tn/events/1171",
+      "date": "2026-01-03",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/bouchaoui-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1171"
+      },
+      "ids": [
+        "finisher-1171"
+      ],
+      "upcoming": false
+    },
     {
       "id": "myevents-449",
       "source": "myevents",
@@ -22,7 +2151,68 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=449",
+        "finisher": "https://finisher.tn/events/971"
+      },
+      "ids": [
+        "myevents-449",
+        "finisher-971"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1173",
+      "source": "finisher",
+      "title": "10K Darguina 2026",
+      "url": "https://finisher.tn/events/1173",
+      "date": "2026-01-10",
+      "date_confidence": "listing",
+      "place": "Béjaïa, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/darguina-10km-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1173"
+      },
+      "ids": [
+        "finisher-1173"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1172",
+      "source": "finisher",
+      "title": "Assirem Course – Tazmalt 2026",
+      "url": "https://finisher.tn/events/1172",
+      "date": "2026-01-10",
+      "date_confidence": "listing",
+      "place": "Béjaïa, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/tazmalt_12km_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1172"
+      },
+      "ids": [
+        "finisher-1172"
       ],
       "upcoming": false
     },
@@ -43,7 +2233,16 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.ultratrailgazelles.com/",
+        "finisher": "https://finisher.tn/events/970"
+      },
+      "ids": [
+        "myevents-410",
+        "finisher-970"
       ],
       "upcoming": false
     },
@@ -64,7 +2263,74 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=452",
+        "finisher": "https://finisher.tn/events/1987"
+      },
+      "ids": [
+        "myevents-452",
+        "finisher-969",
+        "finisher-1987"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1174",
+      "source": "finisher",
+      "title": "Cross Tidiket – Ain Salah 20 km",
+      "url": "https://finisher.tn/events/1174",
+      "date": "2026-01-12",
+      "date_confidence": "listing",
+      "place": "In Salah, Algérie",
+      "kind": "road",
+      "distances_km": [
+        20
+      ],
+      "goal": "21k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/adventure-sahara-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1174"
+      },
+      "ids": [
+        "finisher-1174"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1175",
+      "source": "finisher",
+      "title": "Course du Hoggar – Tamanrasset 15 km",
+      "url": "https://finisher.tn/events/1175",
+      "date": "2026-01-15",
+      "date_confidence": "listing",
+      "place": "Tamanrasset, Algérie",
+      "kind": "road",
+      "distances_km": [
+        15
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/adventure-sahara-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1175"
+      },
+      "ids": [
+        "finisher-1175"
       ],
       "upcoming": false
     },
@@ -85,7 +2351,68 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=446",
+        "finisher": "https://finisher.tn/events/968"
+      },
+      "ids": [
+        "myevents-446",
+        "finisher-968"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1176",
+      "source": "finisher",
+      "title": "40ᵉ Festival National de Cross Country Chahid Chelda Boulnouar",
+      "url": "https://finisher.tn/events/1176",
+      "date": "2026-01-24",
+      "date_confidence": "listing",
+      "place": "Tlemcen, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/cross-tlemcen-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1176"
+      },
+      "ids": [
+        "finisher-1176"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1177",
+      "source": "finisher",
+      "title": "Cross Country Omar Ben Hablis – Constantine",
+      "url": "https://finisher.tn/events/1177",
+      "date": "2026-01-31",
+      "date_confidence": "listing",
+      "place": "Constantine, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/cross-constantine-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1177"
+      },
+      "ids": [
+        "finisher-1177"
       ],
       "upcoming": false
     },
@@ -106,7 +2433,70 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=450",
+        "finisher": "https://finisher.tn/events/967"
+      },
+      "ids": [
+        "myevents-450",
+        "finisher-967"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1178",
+      "source": "finisher",
+      "title": "Trail Boumerdes 21 km 2026",
+      "url": "https://finisher.tn/events/1178",
+      "date": "2026-02-06",
+      "date_confidence": "listing",
+      "place": "Boumerdes, Algérie",
+      "kind": "road",
+      "distances_km": [
+        21
+      ],
+      "goal": "21k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/trail-boumerdas-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1178"
+      },
+      "ids": [
+        "finisher-1178"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-966",
+      "source": "finisher",
+      "title": "EPIC QUEST MTB",
+      "url": "https://finisher.tn/events/966",
+      "date": "2026-02-15",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/618772446_1194733079434348_8860287034269659370_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/966"
+      },
+      "ids": [
+        "finisher-966"
       ],
       "upcoming": false
     },
@@ -127,7 +2517,126 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://finisher.tn/course-sur-route/?evenement=91354&fbclid=IwY2xjawPd0KBleHRuA2FlbQIxMABicmlkETE2dENFbHhhUm9EOHI1aUpGc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHttFEMV37FIWUno60zKAEe5etRwyGzOlRuOxVyeEZDWibc4JHIHMhBZ_AIlM_aem_hcbfF4zw10-swzzbMWtAGw",
+        "finisher": "https://finisher.tn/events/965"
+      },
+      "ids": [
+        "myevents-462",
+        "finisher-965"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1180",
+      "source": "finisher",
+      "title": "Sahara Marathon 2026 – 10 km",
+      "url": "https://finisher.tn/events/1180",
+      "date": "2026-02-24",
+      "date_confidence": "listing",
+      "place": "Tindouf, Algérie",
+      "kind": "road",
+      "distances_km": [
+        10
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/saharaMarathon2026.webp",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1180"
+      },
+      "ids": [
+        "finisher-1180"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1181",
+      "source": "finisher",
+      "title": "Sahara Marathon 2026 – 5 km",
+      "url": "https://finisher.tn/events/1181",
+      "date": "2026-02-24",
+      "date_confidence": "listing",
+      "place": "Tindouf, Algérie",
+      "kind": "road",
+      "distances_km": [
+        5
+      ],
+      "goal": "5k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/saharaMarathon2026.webp",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1181"
+      },
+      "ids": [
+        "finisher-1181"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1179",
+      "source": "finisher",
+      "title": "Sahara Marathon 2026 – Marathon 42 km",
+      "url": "https://finisher.tn/events/1179",
+      "date": "2026-02-24",
+      "date_confidence": "listing",
+      "place": "Tindouf, Algérie",
+      "kind": "road",
+      "distances_km": [
+        42
+      ],
+      "goal": "42k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/saharaMarathon2026.webp",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1179"
+      },
+      "ids": [
+        "finisher-1179"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1182",
+      "source": "finisher",
+      "title": "Sahara Marathon 2026 – Semi-Marathon",
+      "url": "https://finisher.tn/events/1182",
+      "date": "2026-02-24",
+      "date_confidence": "listing",
+      "place": "Tindouf, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/saharaMarathon2026.webp",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1182"
+      },
+      "ids": [
+        "finisher-1182"
       ],
       "upcoming": false
     },
@@ -148,7 +2657,18 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://ooredoorun.tn/",
+        "finisher": "https://finisher.tn/events/1967"
+      },
+      "ids": [
+        "myevents-484",
+        "finisher-964",
+        "finisher-1967"
       ],
       "upcoming": false
     },
@@ -169,7 +2689,42 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=479",
+        "finisher": "https://finisher.tn/events/963"
+      },
+      "ids": [
+        "myevents-479",
+        "finisher-963"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1183",
+      "source": "finisher",
+      "title": "Trail Aït Aissi – 1ʳᵉ Édition",
+      "url": "https://finisher.tn/events/1183",
+      "date": "2026-03-27",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/trail-ait-aissi-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1183"
+      },
+      "ids": [
+        "finisher-1183"
       ],
       "upcoming": false
     },
@@ -180,7 +2735,7 @@
       "url": "https://www.facebook.com/phoenix.running.challenge",
       "date": "2026-03-28",
       "date_confidence": "listing",
-      "place": "",
+      "place": "Tunisie",
       "kind": "road",
       "distances_km": [],
       "goal": null,
@@ -190,7 +2745,16 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/phoenix.running.challenge",
+        "finisher": "https://finisher.tn/events/962"
+      },
+      "ids": [
+        "myevents-429",
+        "finisher-962"
       ],
       "upcoming": false
     },
@@ -211,7 +2775,68 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=61580664034700",
+        "finisher": "https://finisher.tn/events/961"
+      },
+      "ids": [
+        "myevents-463",
+        "finisher-961"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1185",
+      "source": "finisher",
+      "title": "Semi-Marathon Didouche Mourad – Aghribs 2026",
+      "url": "https://finisher.tn/events/1185",
+      "date": "2026-04-03",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/semimarathon-didoucheMourad-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1185"
+      },
+      "ids": [
+        "finisher-1185"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1184",
+      "source": "finisher",
+      "title": "❌ Annulé - Défi Marche Longue Distance – Boumerdès 2026",
+      "url": "https://finisher.tn/events/1184",
+      "date": "2026-04-03",
+      "date_confidence": "listing",
+      "place": "Boumerdes, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/bomerdas52k-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1184"
+      },
+      "ids": [
+        "finisher-1184"
       ],
       "upcoming": false
     },
@@ -232,7 +2857,44 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=406",
+        "finisher": "https://finisher.tn/events/1947"
+      },
+      "ids": [
+        "myevents-406",
+        "finisher-960",
+        "finisher-1947"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-959",
+      "source": "finisher",
+      "title": "Semi Marathon KhÃ©lidia 2.0",
+      "url": "https://finisher.tn/events/959",
+      "date": "2026-04-05",
+      "date_confidence": "listing",
+      "place": "Tunisie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/514008765_1106641751511372_3174527939043508088_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/959"
+      },
+      "ids": [
+        "finisher-959"
       ],
       "upcoming": false
     },
@@ -253,7 +2915,16 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/AJIK2020",
+        "finisher": "https://finisher.tn/events/1951"
+      },
+      "ids": [
+        "myevents-367",
+        "finisher-1951"
       ],
       "upcoming": false
     },
@@ -274,7 +2945,72 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=490",
+        "finisher": "https://finisher.tn/events/1943"
+      },
+      "ids": [
+        "myevents-490",
+        "finisher-958",
+        "finisher-1943"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1187",
+      "source": "finisher",
+      "title": "Course de la Ville de Jijel – 10 km (2ᵉ édition)",
+      "url": "https://finisher.tn/events/1187",
+      "date": "2026-04-10",
+      "date_confidence": "listing",
+      "place": "Jijel, Algérie",
+      "kind": "road",
+      "distances_km": [
+        10
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/jijel-10km-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1187"
+      },
+      "ids": [
+        "finisher-1187"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1186",
+      "source": "finisher",
+      "title": "Semi-Marathon de Seddouk – Cheikh Belhaddad",
+      "url": "https://finisher.tn/events/1186",
+      "date": "2026-04-10",
+      "date_confidence": "listing",
+      "place": "Béjaïa, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/semi-marathon-seddouk-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1186"
+      },
+      "ids": [
+        "finisher-1186"
       ],
       "upcoming": false
     },
@@ -295,7 +3031,16 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=456",
+        "finisher": "https://finisher.tn/events/957"
+      },
+      "ids": [
+        "myevents-456",
+        "finisher-957"
       ],
       "upcoming": false
     },
@@ -316,7 +3061,42 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=100066988150540",
+        "finisher": "https://finisher.tn/events/956"
+      },
+      "ids": [
+        "myevents-441",
+        "finisher-956"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1188",
+      "source": "finisher",
+      "title": "Course Nationale sur Route – Khadr Nature Pure (5ᵉ Édition)",
+      "url": "https://finisher.tn/events/1188",
+      "date": "2026-04-17",
+      "date_confidence": "listing",
+      "place": "Bouira, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/khadr-nature-el-akhdaria-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1188"
+      },
+      "ids": [
+        "finisher-1188"
       ],
       "upcoming": false
     },
@@ -337,7 +3117,16 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=489",
+        "finisher": "https://finisher.tn/events/955"
+      },
+      "ids": [
+        "myevents-489",
+        "finisher-955"
       ],
       "upcoming": false
     },
@@ -358,7 +3147,68 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=444",
+        "finisher": "https://finisher.tn/events/954"
+      },
+      "ids": [
+        "myevents-444",
+        "finisher-954"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1189",
+      "source": "finisher",
+      "title": "Semi-Marathon Tamgout – Fréha 2026",
+      "url": "https://finisher.tn/events/1189",
+      "date": "2026-04-24",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/semi-marathon-tamgout-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1189"
+      },
+      "ids": [
+        "finisher-1189"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1190",
+      "source": "finisher",
+      "title": "Trail des Montagnes de Babor",
+      "url": "https://finisher.tn/events/1190",
+      "date": "2026-04-24",
+      "date_confidence": "listing",
+      "place": "Sétif, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/trail_babor_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1190"
+      },
+      "ids": [
+        "finisher-1190"
       ],
       "upcoming": false
     },
@@ -379,7 +3229,98 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=453",
+        "finisher": "https://finisher.tn/events/953"
+      },
+      "ids": [
+        "myevents-453",
+        "finisher-953"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1192",
+      "source": "finisher",
+      "title": "Course des Travailleurs 5 km – Alger 2026",
+      "url": "https://finisher.tn/events/1192",
+      "date": "2026-05-01",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [
+        5
+      ],
+      "goal": "5k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/course_travailleurs_alger_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1192"
+      },
+      "ids": [
+        "finisher-1192"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1194",
+      "source": "finisher",
+      "title": "Course nationale 10 km – Aït Issaad 2026",
+      "url": "https://finisher.tn/events/1194",
+      "date": "2026-05-01",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [
+        10
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/10km_ait_issaad_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1194"
+      },
+      "ids": [
+        "finisher-1194"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1193",
+      "source": "finisher",
+      "title": "Semi-Marathon Iwaquren (6ᵉ édition)",
+      "url": "https://finisher.tn/events/1193",
+      "date": "2026-05-01",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/semi_marathon_iwaquren_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1193"
+      },
+      "ids": [
+        "finisher-1193"
       ],
       "upcoming": false
     },
@@ -400,7 +3341,154 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://docs.google.com/forms/d/e/1FAIpQLSethhBGnVIsiR4Dcf4vBJuGbcFxQVNo42dbB1HbHQZYRNmtKw/viewform",
+        "finisher": "https://finisher.tn/events/1919"
+      },
+      "ids": [
+        "myevents-464",
+        "finisher-925",
+        "finisher-1919"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1191",
+      "source": "finisher",
+      "title": "Trail Chréa 2026 – Extreme Trail Printemps",
+      "url": "https://finisher.tn/events/1191",
+      "date": "2026-05-01",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/chreaTrail.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1191"
+      },
+      "ids": [
+        "finisher-1191"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1195",
+      "source": "finisher",
+      "title": "Trail des Mouflons d’Or – 3ᵉ édition",
+      "url": "https://finisher.tn/events/1195",
+      "date": "2026-05-01",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/trail_mouflons_or_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1195"
+      },
+      "ids": [
+        "finisher-1195"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1198",
+      "source": "finisher",
+      "title": "Course nationale de 10 km de Bir el-Ater 2026",
+      "url": "https://finisher.tn/events/1198",
+      "date": "2026-05-02",
+      "date_confidence": "listing",
+      "place": "Tbessa, Algérie",
+      "kind": "road",
+      "distances_km": [
+        10
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/bir_ater_10k_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1198"
+      },
+      "ids": [
+        "finisher-1198"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1196",
+      "source": "finisher",
+      "title": "Souhane Trail 21 km 2026",
+      "url": "https://finisher.tn/events/1196",
+      "date": "2026-05-02",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [
+        21
+      ],
+      "goal": "21k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/souhane-trail-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1196"
+      },
+      "ids": [
+        "finisher-1196"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1197",
+      "source": "finisher",
+      "title": "Souhane Trail 5 km 2026",
+      "url": "https://finisher.tn/events/1197",
+      "date": "2026-05-02",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [
+        5
+      ],
+      "goal": "5k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/souhane-trail-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1197"
+      },
+      "ids": [
+        "finisher-1197"
       ],
       "upcoming": false
     },
@@ -421,7 +3509,202 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=438",
+        "finisher": "https://finisher.tn/events/1915"
+      },
+      "ids": [
+        "myevents-438",
+        "finisher-926",
+        "finisher-1915"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1200",
+      "source": "finisher",
+      "title": "Course 10 km Calama – Guelma 2026",
+      "url": "https://finisher.tn/events/1200",
+      "date": "2026-05-08",
+      "date_confidence": "listing",
+      "place": "Guelma, Algérie",
+      "kind": "road",
+      "distances_km": [
+        10
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/calama_guelma-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1200"
+      },
+      "ids": [
+        "finisher-1200"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1199",
+      "source": "finisher",
+      "title": "Semi-Marathon Calama – Guelma 2026",
+      "url": "https://finisher.tn/events/1199",
+      "date": "2026-05-08",
+      "date_confidence": "listing",
+      "place": "Guelma, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/calama_guelma-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1199"
+      },
+      "ids": [
+        "finisher-1199"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1203",
+      "source": "finisher",
+      "title": "Trail Les Gorges de Chiffa 2026",
+      "url": "https://finisher.tn/events/1203",
+      "date": "2026-05-08",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/trail-gorges-chiffa-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1203"
+      },
+      "ids": [
+        "finisher-1203"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1202",
+      "source": "finisher",
+      "title": "Ultra-Marathon – Course Horaire d’Alger 12h (3ᵉ édition)",
+      "url": "https://finisher.tn/events/1202",
+      "date": "2026-05-08",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/ultra_marathon_alger_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1202"
+      },
+      "ids": [
+        "finisher-1202"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1201",
+      "source": "finisher",
+      "title": "Ultra-Marathon – Course Horaire d’Alger 6h (3ᵉ édition)",
+      "url": "https://finisher.tn/events/1201",
+      "date": "2026-05-08",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/ultra_marathon_alger_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1201"
+      },
+      "ids": [
+        "finisher-1201"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1078",
+      "source": "finisher",
+      "title": "Somabay Endurance Festival",
+      "url": "https://finisher.tn/events/1078",
+      "date": "2026-05-09",
+      "date_confidence": "listing",
+      "place": "Soma bay",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/finishers/840bbeecd96feea64aea813db2fea9bb_y50kkdfhfppgvnxg.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1078"
+      },
+      "ids": [
+        "finisher-1078"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1205",
+      "source": "finisher",
+      "title": "Marathon International de Rabat",
+      "url": "https://finisher.tn/events/1205",
+      "date": "2026-05-10",
+      "date_confidence": "listing",
+      "place": "Rabat, Stade Olympique",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2F43c64cc0-e5c3-4b0e-ab82-1caf2decce57.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1205"
+      },
+      "ids": [
+        "finisher-1205"
       ],
       "upcoming": false
     },
@@ -442,7 +3725,176 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=61575595014919",
+        "finisher": "https://finisher.tn/events/1911"
+      },
+      "ids": [
+        "myevents-404",
+        "finisher-1059",
+        "finisher-1911"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1755",
+      "source": "finisher",
+      "title": "Tunisian open Masters 2026",
+      "url": "https://finisher.tn/events/1755",
+      "date": "2026-05-12",
+      "date_confidence": "listing",
+      "place": "Hammamet Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/3d572789cdeaa8a8/502207548_630296830031742_6987965385315785483_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1755"
+      },
+      "ids": [
+        "finisher-1755"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1033",
+      "source": "finisher",
+      "title": "Tunisian open Masters 9.0",
+      "url": "https://finisher.tn/events/1033",
+      "date": "2026-05-12",
+      "date_confidence": "listing",
+      "place": "Hammamet Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/502207548_630296830031742_6987965385315785483_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1033"
+      },
+      "ids": [
+        "finisher-1033"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1208",
+      "source": "finisher",
+      "title": "Itzer Trail",
+      "url": "https://finisher.tn/events/1208",
+      "date": "2026-05-15",
+      "date_confidence": "listing",
+      "place": "Itzer, Moyen Atlas, Maroc",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2F8deef3e1-a52f-4492-8e1c-bc6569b58d46.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1208"
+      },
+      "ids": [
+        "finisher-1208"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1207",
+      "source": "finisher",
+      "title": "Tamuda Bay Eco Triathlon",
+      "url": "https://finisher.tn/events/1207",
+      "date": "2026-05-15",
+      "date_confidence": "listing",
+      "place": "Tamuda Bay, Maroc",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2F15fd325e-e1ce-4dfd-bf1e-437639f78a6e.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1207"
+      },
+      "ids": [
+        "finisher-1207"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1206",
+      "source": "finisher",
+      "title": "Wawgant Toubkal Trail",
+      "url": "https://finisher.tn/events/1206",
+      "date": "2026-05-15",
+      "date_confidence": "listing",
+      "place": "Imlil, Parc National du Toubkal",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2Fe2f437e2-a3f2-4f1c-befc-c211244a552b.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1206"
+      },
+      "ids": [
+        "finisher-1206"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1209",
+      "source": "finisher",
+      "title": "10 KM International by WeCasablanca",
+      "url": "https://finisher.tn/events/1209",
+      "date": "2026-05-17",
+      "date_confidence": "listing",
+      "place": "Casablanca, boulevard Al Massira Al Khadra",
+      "kind": "road",
+      "distances_km": [
+        10
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2Fd2cf7d9f-1a28-46fc-9092-c00b55f2c814.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1209"
+      },
+      "ids": [
+        "finisher-1209"
       ],
       "upcoming": false
     },
@@ -463,7 +3915,16 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=498",
+        "finisher": "https://finisher.tn/events/1603"
+      },
+      "ids": [
+        "myevents-498",
+        "finisher-1603"
       ],
       "upcoming": false
     },
@@ -484,7 +3945,72 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/outdoor.e",
+        "finisher": "https://finisher.tn/events/1899"
+      },
+      "ids": [
+        "myevents-465",
+        "finisher-1034",
+        "finisher-1599",
+        "finisher-1899"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1210",
+      "source": "finisher",
+      "title": "Lions Trail M'diq",
+      "url": "https://finisher.tn/events/1210",
+      "date": "2026-05-23",
+      "date_confidence": "listing",
+      "place": "M'diq, Maroc",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2F3e5620b2-9142-4d8f-89f3-7363718310da.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1210"
+      },
+      "ids": [
+        "finisher-1210"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1211",
+      "source": "finisher",
+      "title": "ONE RUN MOROCCO",
+      "url": "https://finisher.tn/events/1211",
+      "date": "2026-05-23",
+      "date_confidence": "listing",
+      "place": "Casablanca, Maroc",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1552674605-db6ffd4facb5%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1211"
+      },
+      "ids": [
+        "finisher-1211"
       ],
       "upcoming": false
     },
@@ -505,7 +4031,282 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://sportsense.tn/evenement/one-run-2026-kelibia/?fbclid=IwY2xjawRF5UFleHRuA2FlbQIxMABicmlkETFXZnNCMFU0TVh2c291ekFFc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHoVPv_Q1FbhEnPal_EgIre9Y3D0KVj0zr-FeVChhBY1P-Pth4dlXfvPPMVAG_aem_8wZsDDjvoN9MBEGay-jV7Q",
+        "finisher": "https://finisher.tn/events/1035"
+      },
+      "ids": [
+        "myevents-496",
+        "finisher-1035"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1204",
+      "source": "finisher",
+      "title": "Semi-Marathon de Zaccar – Djelfa 2026",
+      "url": "https://finisher.tn/events/1204",
+      "date": "2026-05-23",
+      "date_confidence": "listing",
+      "place": "Djelfa, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/semi_zaccar_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1204"
+      },
+      "ids": [
+        "finisher-1204"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1212",
+      "source": "finisher",
+      "title": "Foulées de Casa Anfa",
+      "url": "https://finisher.tn/events/1212",
+      "date": "2026-05-24",
+      "date_confidence": "listing",
+      "place": "Casablanca, Anfa Park",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2Fb633c2f0-2373-431a-8548-25836587b2f1.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1212"
+      },
+      "ids": [
+        "finisher-1212"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1144",
+      "source": "finisher",
+      "title": "Joumine Trail",
+      "url": "https://finisher.tn/events/1144",
+      "date": "2026-05-25",
+      "date_confidence": "listing",
+      "place": "Joumaine",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/thumb_1779175826.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1144"
+      },
+      "ids": [
+        "finisher-1144"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1213",
+      "source": "finisher",
+      "title": "Course 15km de Casablanca",
+      "url": "https://finisher.tn/events/1213",
+      "date": "2026-05-31",
+      "date_confidence": "listing",
+      "place": "الدار البيضاء, شارع أم الربيع، أمام مصحة الضمان الاجتماعي CNSS",
+      "kind": "road",
+      "distances_km": [
+        15
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2Fe3c8e3b4-bd92-4515-a077-fde36237b078.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1213"
+      },
+      "ids": [
+        "finisher-1213"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1214",
+      "source": "finisher",
+      "title": "Semi-Marathon International de Meknès",
+      "url": "https://finisher.tn/events/1214",
+      "date": "2026-05-31",
+      "date_confidence": "listing",
+      "place": "Meknès, Sahrij Souani (Bassin de l'Agdal)",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2F8c585289-430e-4eea-9992-68b3e5d6420d.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1214"
+      },
+      "ids": [
+        "finisher-1214"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1145",
+      "source": "finisher",
+      "title": "Trail Azro N'Thor 42,6 km 2026",
+      "url": "https://finisher.tn/events/1145",
+      "date": "2026-06-05",
+      "date_confidence": "listing",
+      "place": "Tizi Ouzou, Algérie",
+      "kind": "road",
+      "distances_km": [
+        42.6
+      ],
+      "goal": "42k",
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/trail-azro-nthor-2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1145"
+      },
+      "ids": [
+        "finisher-1145"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1215",
+      "source": "finisher",
+      "title": "Trail Des Cèdres",
+      "url": "https://finisher.tn/events/1215",
+      "date": "2026-06-05",
+      "date_confidence": "listing",
+      "place": "Ifrane, Les forêts des cèdres du Moyen Atlas",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2Fd7091ec0-a98c-4e00-ac30-ecd5024768d9.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1215"
+      },
+      "ids": [
+        "finisher-1215"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1318",
+      "source": "finisher",
+      "title": "Africa Triathlon Cup Yasmine Hammamet 2026",
+      "url": "https://finisher.tn/events/1318",
+      "date": "2026-06-06",
+      "date_confidence": "listing",
+      "place": "Hammamet Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/2eca8e8a40/Capture-d-ecran-2026-06-05-091937.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1318"
+      },
+      "ids": [
+        "finisher-1318"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1895",
+      "source": "finisher",
+      "title": "Africa Triathlon Cup Yasmine Hammamet 2027",
+      "url": "https://finisher.tn/events/1895",
+      "date": "2026-06-06",
+      "date_confidence": "listing",
+      "place": "Hammamet Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/2eca8e8a40/Capture-d-ecran-2026-06-05-091937.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1895"
+      },
+      "ids": [
+        "finisher-1895"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1216",
+      "source": "finisher",
+      "title": "15 KM DE BOUSKOURA",
+      "url": "https://finisher.tn/events/1216",
+      "date": "2026-06-07",
+      "date_confidence": "listing",
+      "place": "Bouskoura, forêt de Bouskoura",
+      "kind": "road",
+      "distances_km": [
+        15
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2Fd5457559-1a52-4246-acd3-dd9eea114513.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1216"
+      },
+      "ids": [
+        "finisher-1216"
       ],
       "upcoming": false
     },
@@ -526,7 +4327,18 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://outdoorevents.tn/neferis-mtb-xcm/?fbclid=IwY2xjawPd1dpleHRuA2FlbQIxMABicmlkETE2dENFbHhhUm9EOHI1aUpGc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHuT6-MqlRgsrcwNl8YpHqRfYKpBbFubo7ogIvRd3hDPf7rO-NMOIbMa3nT3b_aem_jfj82_HuVsM1raBTw3_RsA",
+        "finisher": "https://finisher.tn/events/1316"
+      },
+      "ids": [
+        "myevents-466",
+        "finisher-932",
+        "finisher-1316"
       ],
       "upcoming": false
     },
@@ -547,7 +4359,490 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=460",
+        "finisher": "https://finisher.tn/events/1317"
+      },
+      "ids": [
+        "myevents-460",
+        "finisher-1143",
+        "finisher-1317"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1227",
+      "source": "finisher",
+      "title": "Trail 100 Andorra by UTMB® - Trail 80K",
+      "url": "https://finisher.tn/events/1227",
+      "date": "2026-06-12",
+      "date_confidence": "listing",
+      "place": "Ordino, Andorra",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/100K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1227"
+      },
+      "ids": [
+        "finisher-1227"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1217",
+      "source": "finisher",
+      "title": "Trail Chefchaouen Talassemtane",
+      "url": "https://finisher.tn/events/1217",
+      "date": "2026-06-12",
+      "date_confidence": "listing",
+      "place": "Chefchaouen, Parc National de Talassemtane",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2Fd83adb1c-1f3e-42df-be2a-fb78dea445e5.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1217"
+      },
+      "ids": [
+        "finisher-1217"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1226",
+      "source": "finisher",
+      "title": "Trail du Saint-Jacques by UTMB® - Ultra du Saint Jacques - 100M",
+      "url": "https://finisher.tn/events/1226",
+      "date": "2026-06-12",
+      "date_confidence": "listing",
+      "place": "Saugues, France",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/100M?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1226"
+      },
+      "ids": [
+        "finisher-1226"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1218",
+      "source": "finisher",
+      "title": "15 KM de Moulay Abdellah",
+      "url": "https://finisher.tn/events/1218",
+      "date": "2026-06-13",
+      "date_confidence": "listing",
+      "place": "El Jadida, BD Mohamed V - El Jadidia",
+      "kind": "road",
+      "distances_km": [
+        15
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2F0ff133e4-9cec-4189-8512-05ab7b7e3b5e.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1218"
+      },
+      "ids": [
+        "finisher-1218"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1231",
+      "source": "finisher",
+      "title": "Lake Toba by UTMB - Ultimate Expedition",
+      "url": "https://finisher.tn/events/1231",
+      "date": "2026-06-13",
+      "date_confidence": "listing",
+      "place": "Waterfront City Pangururan, Indonesia",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/1dh9H1TWJrxw3ygyUfHepfdg.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1231"
+      },
+      "ids": [
+        "finisher-1231"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1232",
+      "source": "finisher",
+      "title": "Trail 100 Andorra by UTMB® - Trail 50K",
+      "url": "https://finisher.tn/events/1232",
+      "date": "2026-06-13",
+      "date_confidence": "listing",
+      "place": "Ordino, Andorra",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/50K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1232"
+      },
+      "ids": [
+        "finisher-1232"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1228",
+      "source": "finisher",
+      "title": "Trail 100 Andorra by UTMB® - Ultra 105K",
+      "url": "https://finisher.tn/events/1228",
+      "date": "2026-06-13",
+      "date_confidence": "listing",
+      "place": "Ordino, Andorra",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/100M?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1228"
+      },
+      "ids": [
+        "finisher-1228"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1230",
+      "source": "finisher",
+      "title": "Trail du Saint-Jacques by UTMB® - Grand Trail du Saint Jacques - 100K",
+      "url": "https://finisher.tn/events/1230",
+      "date": "2026-06-13",
+      "date_confidence": "listing",
+      "place": "Monistrol d'Allier, France",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/100K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1230"
+      },
+      "ids": [
+        "finisher-1230"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1233",
+      "source": "finisher",
+      "title": "Trail du Saint-Jacques by UTMB® - Les Chibottes - 20K",
+      "url": "https://finisher.tn/events/1233",
+      "date": "2026-06-13",
+      "date_confidence": "listing",
+      "place": "Solignac-sur-Loire, France",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/20K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1233"
+      },
+      "ids": [
+        "finisher-1233"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1239",
+      "source": "finisher",
+      "title": "Trail 100 Andorra by UTMB® - Trail 10Km",
+      "url": "https://finisher.tn/events/1239",
+      "date": "2026-06-14",
+      "date_confidence": "listing",
+      "place": "Ordino, Andorra",
+      "kind": "road",
+      "distances_km": [
+        10
+      ],
+      "goal": "10k",
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/andorra/Races/DSC_05893_1571e8b9f0?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1239"
+      },
+      "ids": [
+        "finisher-1239"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1236",
+      "source": "finisher",
+      "title": "Trail 100 Andorra by UTMB® - Trail 21K",
+      "url": "https://finisher.tn/events/1236",
+      "date": "2026-06-14",
+      "date_confidence": "listing",
+      "place": "Ordino, Andorra",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/20K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1236"
+      },
+      "ids": [
+        "finisher-1236"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1237",
+      "source": "finisher",
+      "title": "Trail du Saint-Jacques by UTMB® - Le 12 du Dolaizon",
+      "url": "https://finisher.tn/events/1237",
+      "date": "2026-06-14",
+      "date_confidence": "listing",
+      "place": "Saint-Christophe-sur-Dolaizon, France",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/saint-jacques/TSJ_24_Maratrail_Passerelle_c_Peignee_Verticale_JB_JOLY_JB_109322_ebd64d7f95?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1237"
+      },
+      "ids": [
+        "finisher-1237"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1235",
+      "source": "finisher",
+      "title": "Trail du Saint-Jacques by UTMB® - Monistrail - 50K",
+      "url": "https://finisher.tn/events/1235",
+      "date": "2026-06-14",
+      "date_confidence": "listing",
+      "place": "Monistrol d'Allier, France",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/50K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1235"
+      },
+      "ids": [
+        "finisher-1235"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1241",
+      "source": "finisher",
+      "title": "Zugspitz Ultra Trail by UTMB - ZUT100",
+      "url": "https://finisher.tn/events/1241",
+      "date": "2026-06-18",
+      "date_confidence": "listing",
+      "place": "Garmisch-Partenkirchen, Germany",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/100M?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1241"
+      },
+      "ids": [
+        "finisher-1241"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1243",
+      "source": "finisher",
+      "title": "Zugspitz Ultra Trail by UTMB - Ehrwald Trail",
+      "url": "https://finisher.tn/events/1243",
+      "date": "2026-06-19",
+      "date_confidence": "listing",
+      "place": "Ehrwald, Germany",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/100K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1243"
+      },
+      "ids": [
+        "finisher-1243"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1244",
+      "source": "finisher",
+      "title": "Zugspitz Ultra Trail by UTMB - Garmisch-Partenkirchen Trail",
+      "url": "https://finisher.tn/events/1244",
+      "date": "2026-06-19",
+      "date_confidence": "listing",
+      "place": "Garmisch-Partenkirchen, Germany",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/20K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1244"
+      },
+      "ids": [
+        "finisher-1244"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1242",
+      "source": "finisher",
+      "title": "Zugspitz Ultra Trail by UTMB - Ultratrail",
+      "url": "https://finisher.tn/events/1242",
+      "date": "2026-06-19",
+      "date_confidence": "listing",
+      "place": "Garmisch-Partenkirchen, Germany",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/100K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1242"
+      },
+      "ids": [
+        "finisher-1242"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1245",
+      "source": "finisher",
+      "title": "Kaga Spa by UTMB - KAGASPA 100K",
+      "url": "https://finisher.tn/events/1245",
+      "date": "2026-06-20",
+      "date_confidence": "listing",
+      "place": "Yukemuri Kenkou Village, Yamanaka Onsen/山中温泉ゆけむり健康村, Japan",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://res.cloudinary.com/utmb-world/image/upload/q_auto/f_auto/c_fill,g_auto/if_w_gt_1920/c_scale,w_1920/if_end/v1/Common/categories/100K?_a=ATADJAA0",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1245"
+      },
+      "ids": [
+        "finisher-1245"
       ],
       "upcoming": false
     },
@@ -570,6 +4865,116 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=100048671597601"
+      },
+      "ids": [
+        "myevents-471"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1038",
+      "source": "finisher",
+      "title": "TRAIL 3R",
+      "url": "https://finisher.tn/events/1038",
+      "date": "2026-06-21",
+      "date_confidence": "listing",
+      "place": "Korbous Nabeul",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/599410668_25831342306471557_1981002911335554785_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1038"
+      },
+      "ids": [
+        "finisher-1038"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1219",
+      "source": "finisher",
+      "title": "Trail Maâmoura",
+      "url": "https://finisher.tn/events/1219",
+      "date": "2026-06-21",
+      "date_confidence": "listing",
+      "place": "Forêt Maâmoura – Salé, Maroc",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://moov.ma/_next/image?url=https%3A%2F%2Fmedia.moov.ma%2Fevent-covers%2Ffc0219ad-c618-4fce-8d4b-65dbd22398f8.webp&amp;w=3840&amp;q=75",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1219"
+      },
+      "ids": [
+        "finisher-1219"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1147",
+      "source": "finisher",
+      "title": "Algiers Urban Trail – 2ᵉ édition",
+      "url": "https://finisher.tn/events/1147",
+      "date": "2026-06-26",
+      "date_confidence": "listing",
+      "place": "Alger, Algérie",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://www.coursealgerie.com/images/algiers_urban_trail_2026.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1147"
+      },
+      "ids": [
+        "finisher-1147"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1142",
+      "source": "finisher",
+      "title": "𝗥𝗜𝗠𝗘𝗟 𝗕𝗬 𝗡𝗜𝗚𝗛𝗧",
+      "url": "https://finisher.tn/events/1142",
+      "date": "2026-06-26",
+      "date_confidence": "listing",
+      "place": "Bizerte , Rimel Beach Menzel Jemil",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/thumb_1778576199.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1142"
+      },
+      "ids": [
+        "finisher-1142"
+      ],
       "upcoming": false
     },
     {
@@ -589,7 +4994,68 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=485",
+        "finisher": "https://finisher.tn/events/1302"
+      },
+      "ids": [
+        "myevents-485",
+        "finisher-1302"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1220",
+      "source": "finisher",
+      "title": "Semi Marathon de Casablanca",
+      "url": "https://finisher.tn/events/1220",
+      "date": "2026-06-28",
+      "date_confidence": "listing",
+      "place": "Casablanca, Rue Sokrate près du Complexe Sportif Mohamed V",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/woVrhTrbdWCBrzqTSoTs1w3S.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1220"
+      },
+      "ids": [
+        "finisher-1220"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1247",
+      "source": "finisher",
+      "title": "LES FOULÉES DE CHAT MERIEM BY NIGHT",
+      "url": "https://finisher.tn/events/1247",
+      "date": "2026-08-15",
+      "date_confidence": "listing",
+      "place": "Chat mariem, sousse,tunisie",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/logos/8NjFb9EZGI1mQJdGO9slh19x.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1247"
+      },
+      "ids": [
+        "finisher-1247"
       ],
       "upcoming": false
     },
@@ -610,7 +5076,120 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=510",
+        "finisher": "https://finisher.tn/events/1249"
+      },
+      "ids": [
+        "myevents-510",
+        "finisher-1249"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1300",
+      "source": "finisher",
+      "title": "2026 Africa Triathlon Cup Monastir",
+      "url": "https://finisher.tn/events/1300",
+      "date": "2026-09-12",
+      "date_confidence": "listing",
+      "place": "Monastir",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/39c092a982/affiche.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1300"
+      },
+      "ids": [
+        "finisher-1300"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1221",
+      "source": "finisher",
+      "title": "ATLAS SWIMRUN",
+      "url": "https://finisher.tn/events/1221",
+      "date": "2026-09-12",
+      "date_confidence": "listing",
+      "place": "Bin El Ouidane",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/OEd7HmBb1mS9WjlLUIxl7Erp.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1221"
+      },
+      "ids": [
+        "finisher-1221"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1299",
+      "source": "finisher",
+      "title": "Africa Triathlon Cup Monastir 2026",
+      "url": "https://finisher.tn/events/1299",
+      "date": "2026-09-12",
+      "date_confidence": "listing",
+      "place": "Monastir",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/f56170fedb/759975836_1589677225860639_1165019230864682240_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1299"
+      },
+      "ids": [
+        "finisher-1299"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1263",
+      "source": "finisher",
+      "title": "Les Foulées De L’équilibre",
+      "url": "https://finisher.tn/events/1263",
+      "date": "2026-09-12",
+      "date_confidence": "listing",
+      "place": "Avenue Habib Bourguiba à Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/G5QJkkRUfPzKWO3qOi8sUhqz.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1263"
+      },
+      "ids": [
+        "finisher-1263"
       ],
       "upcoming": false
     },
@@ -631,7 +5210,44 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://sportsense.tn/evenement/ugfs-5eme-edition/",
+        "finisher": "https://finisher.tn/events/2292"
+      },
+      "ids": [
+        "myevents-511",
+        "finisher-1262",
+        "finisher-2292"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1265",
+      "source": "finisher",
+      "title": "Padel for Hope",
+      "url": "https://finisher.tn/events/1265",
+      "date": "2026-09-25",
+      "date_confidence": "listing",
+      "place": "Arena Premium Padel Ariana",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://myevents.tn/espace_client/uploads/c9657265b6/3c3be3e3-f239-489a-8081-7f7e86ec26eb.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1265"
+      },
+      "ids": [
+        "finisher-1265"
       ],
       "upcoming": false
     },
@@ -652,7 +5268,44 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=439",
+        "finisher": "https://finisher.tn/events/2293"
+      },
+      "ids": [
+        "myevents-439",
+        "finisher-1248",
+        "finisher-2293"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-2291",
+      "source": "finisher",
+      "title": "RUNdez-vous YoPRO x Decathlon",
+      "url": "https://finisher.tn/events/2291",
+      "date": "2026-09-27",
+      "date_confidence": "listing",
+      "place": "Decathlon La Marsa",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/wzSrLcEyGpzv93p8ZZCAqHub.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/2291"
+      },
+      "ids": [
+        "finisher-2291"
       ],
       "upcoming": false
     },
@@ -673,7 +5326,16 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.ultramirage.com/?fbclid=IwY2xjawPgGmxleHRuA2FlbQIxMABicmlkETFGbG1sam1IQ3llcFkweElac3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHrJrGI0-C6XMZsWn8osFxo3kxW5oDb8EbhyIRU2NxfoVWe-6G4xkgjQg46N3_aem_EI_t3ciXpkAfDYvJ_Cny1g",
+        "finisher": "https://finisher.tn/events/1040"
+      },
+      "ids": [
+        "myevents-472",
+        "finisher-1040"
       ],
       "upcoming": false
     },
@@ -694,7 +5356,16 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://sportsense.tn/evenement/run-in-carthage-2026/",
+        "finisher": "https://finisher.tn/events/936"
+      },
+      "ids": [
+        "myevents-473",
+        "finisher-936"
       ],
       "upcoming": false
     },
@@ -715,7 +5386,46 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/semimarathonoasisdegabes",
+        "finisher": "https://finisher.tn/events/2294"
+      },
+      "ids": [
+        "myevents-477",
+        "finisher-1042",
+        "finisher-1261",
+        "finisher-2294"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1222",
+      "source": "finisher",
+      "title": "Morocco Backyard Ultra",
+      "url": "https://finisher.tn/events/1222",
+      "date": "2026-10-06",
+      "date_confidence": "listing",
+      "place": "Forêt de Maamora, Maroc",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/AM3fEkFrphZTOTHpA9OYIk1M.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1222"
+      },
+      "ids": [
+        "finisher-1222"
       ],
       "upcoming": false
     },
@@ -736,7 +5446,18 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.kyranisrun.tn/#races",
+        "finisher": "https://finisher.tn/events/2295"
+      },
+      "ids": [
+        "myevents-448",
+        "finisher-1043",
+        "finisher-2295"
       ],
       "upcoming": false
     },
@@ -759,6 +5480,64 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=61593965503833"
+      },
+      "ids": [
+        "myevents-518"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1266",
+      "source": "finisher",
+      "title": "Semi-Marathon de l’Amitié Tuniso-Allemande",
+      "url": "https://finisher.tn/events/1266",
+      "date": "2026-10-18",
+      "date_confidence": "listing",
+      "place": "Nabeul",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/default-race.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1266"
+      },
+      "ids": [
+        "finisher-1266"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1044",
+      "source": "finisher",
+      "title": "Boreas Ultra Trail",
+      "url": "https://finisher.tn/events/1044",
+      "date": "2026-10-24",
+      "date_confidence": "listing",
+      "place": "Cap Angela Bizerte",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/607956797_122151928544934186_6117767194590365985_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1044"
+      },
+      "ids": [
+        "finisher-1044"
+      ],
       "upcoming": false
     },
     {
@@ -778,7 +5557,46 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher",
+        "finisher",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/groups/394056072155606/user/100054409302813/",
+        "finisher": "https://finisher.tn/events/1280"
+      },
+      "ids": [
+        "myevents-475",
+        "finisher-1045",
+        "finisher-1264",
+        "finisher-1280"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1223",
+      "source": "finisher",
+      "title": "Casablanca Marathon",
+      "url": "https://finisher.tn/events/1223",
+      "date": "2026-10-25",
+      "date_confidence": "listing",
+      "place": "Casablanca, Maroc",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/1hBcDQ5gpA0MPhZTdsd3Kaw0.png",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1223"
+      },
+      "ids": [
+        "finisher-1223"
       ],
       "upcoming": false
     },
@@ -799,7 +5617,16 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://sportsense.tn/evenement/semi-marathon-nourane/",
+        "finisher": "https://finisher.tn/events/1046"
+      },
+      "ids": [
+        "myevents-487",
+        "finisher-1046"
       ],
       "upcoming": false
     },
@@ -822,6 +5649,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/TraiElle2023"
+      },
+      "ids": [
+        "myevents-520"
+      ],
       "upcoming": false
     },
     {
@@ -842,6 +5675,38 @@
       "external_link": true,
       "sources": [
         "myevents"
+      ],
+      "urls": {
+        "myevents": "https://finisher.tn/event/91368?fbclid=IwY2xjawUrUg5leHRuA2FlbQIxMABwZG9mBWJyaWQRMU5oOUxqekVuSE5PMXVKMG1zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeTFmiH5PnQ_wOTuRQU548Vbum-k_RpdcJ89M-H3Hx-c2YtSTf_TccftYWS8I_aem_c1WaXOXxqOwqwcxYOvxSMg"
+      },
+      "ids": [
+        "myevents-521"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-942",
+      "source": "finisher",
+      "title": "Run For Brave Heart 3.0",
+      "url": "https://finisher.tn/events/942",
+      "date": "2026-11-01",
+      "date_confidence": "listing",
+      "place": "Boujaafer Kantaoui Sousse",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/640270654_10231316566473068_4691958747189282592_n.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/942"
+      },
+      "ids": [
+        "finisher-942"
       ],
       "upcoming": false
     },
@@ -864,6 +5729,38 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/steps.for.peace.sfax"
+      },
+      "ids": [
+        "myevents-522"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-2296",
+      "source": "finisher",
+      "title": "Trai'ELLE 4.0",
+      "url": "https://finisher.tn/events/2296",
+      "date": "2026-11-01",
+      "date_confidence": "listing",
+      "place": "Ain drahim",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/mz6ymWGQJU9MWnrO9T3cjQt3.jpeg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/2296"
+      },
+      "ids": [
+        "finisher-2296"
+      ],
       "upcoming": false
     },
     {
@@ -883,7 +5780,16 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://sportsense.tn/evenement/rimel-challenge-by-natilait/",
+        "finisher": "https://finisher.tn/events/1048"
+      },
+      "ids": [
+        "myevents-476",
+        "finisher-1048"
       ],
       "upcoming": false
     },
@@ -904,7 +5810,16 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=481",
+        "finisher": "https://finisher.tn/events/1049"
+      },
+      "ids": [
+        "myevents-481",
+        "finisher-1049"
       ],
       "upcoming": false
     },
@@ -925,7 +5840,42 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://marathondesoasis.com/index.php",
+        "finisher": "https://finisher.tn/events/1050"
+      },
+      "ids": [
+        "myevents-494",
+        "finisher-1050"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1150",
+      "source": "finisher",
+      "title": "Trail Chréa 2026",
+      "url": "https://finisher.tn/events/1150",
+      "date": "2026-11-21",
+      "date_confidence": "listing",
+      "place": "Blida, Algérie",
+      "kind": "trail",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/EQ8zS3cOVE7lEAg7mufKmFik.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1150"
+      },
+      "ids": [
+        "finisher-1150"
       ],
       "upcoming": false
     },
@@ -947,6 +5897,38 @@
       "external_link": true,
       "sources": [
         "myevents"
+      ],
+      "urls": {
+        "myevents": "https://www.sosrun.tn/"
+      },
+      "ids": [
+        "myevents-504"
+      ],
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1288",
+      "source": "finisher",
+      "title": "SOS Run 2026 : Courons ensemble pour la cause des enfants !",
+      "url": "https://finisher.tn/events/1288",
+      "date": "2026-11-22",
+      "date_confidence": "listing",
+      "place": "Sousse",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/3gt3yYblH1ydH4xxky3zzpsz.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1288"
+      },
+      "ids": [
+        "finisher-1288"
       ],
       "upcoming": false
     },
@@ -972,11 +5954,41 @@
         "sportsense",
         "myevents"
       ],
-      "place": "Touza Monastir",
       "urls": {
         "sportsense": "https://sportsense.tn/evenement/touza-trail-challenge-2026/",
         "myevents": "https://sportsense.tn/evenement/touza-trail-challenge-2026/"
       },
+      "ids": [
+        "sportsense-30443",
+        "myevents-519"
+      ],
+      "place": "Touza Monastir",
+      "upcoming": false
+    },
+    {
+      "id": "finisher-1224",
+      "source": "finisher",
+      "title": "Darb Race",
+      "url": "https://finisher.tn/events/1224",
+      "date": "2026-11-29",
+      "date_confidence": "listing",
+      "place": "Oued Merzeg, Dar Bouazza, Casablanca, Morocco",
+      "kind": "road",
+      "distances_km": [],
+      "goal": null,
+      "price_from_tnd": null,
+      "image": "https://finisher.tn/uploads/events/thumbs/oZZs2Y2MxP0BVBoXaqoiCCIf.jpg",
+      "summary": "",
+      "needs_review": false,
+      "sources": [
+        "finisher"
+      ],
+      "urls": {
+        "finisher": "https://finisher.tn/events/1224"
+      },
+      "ids": [
+        "finisher-1224"
+      ],
       "upcoming": false
     },
     {
@@ -996,7 +6008,16 @@
       "needs_review": false,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/comar/event_detail.php?id=417&subpage=info",
+        "finisher": "https://finisher.tn/events/2297"
+      },
+      "ids": [
+        "myevents-523",
+        "finisher-2297"
       ],
       "upcoming": false
     },
@@ -1017,7 +6038,16 @@
       "needs_review": true,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/events/1286765926885838/?acontext=%7B%22event_action_history%22%3A[%7B%22mechanism%22%3A%22attachment%22%2C%22surface%22%3A%22newsfeed%22%7D]%2C%22ref_notif_type%22%3Anull%7D",
+        "finisher": "https://finisher.tn/events/1289"
+      },
+      "ids": [
+        "myevents-508",
+        "finisher-1289"
       ],
       "upcoming": true
     },
@@ -1043,11 +6073,15 @@
         "sportsense",
         "myevents"
       ],
-      "place": "Nabeul",
       "urls": {
         "sportsense": "https://sportsense.tn/evenement/semi-marathon-de-lamitie-tuniso-allemande/",
         "myevents": "https://sportsense.tn/evenement/semi-marathon-de-lamitie-tuniso-allemande/"
       },
+      "ids": [
+        "sportsense-21101",
+        "myevents-517"
+      ],
+      "place": "Nabeul",
       "upcoming": true
     },
     {
@@ -1072,6 +6106,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=537"
+      },
+      "ids": [
+        "myevents-537"
+      ],
       "upcoming": true
     },
     {
@@ -1091,7 +6131,16 @@
       "needs_review": true,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/Endurance.trail.challenge",
+        "finisher": "https://finisher.tn/events/1051"
+      },
+      "ids": [
+        "myevents-470",
+        "finisher-1051"
       ],
       "upcoming": true
     },
@@ -1116,7 +6165,16 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=468",
+        "finisher": "https://finisher.tn/events/1715"
+      },
+      "ids": [
+        "myevents-468",
+        "finisher-1715"
       ],
       "upcoming": true
     },
@@ -1142,6 +6200,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=535"
+      },
+      "ids": [
+        "myevents-535"
+      ],
       "upcoming": true
     },
     {
@@ -1163,13 +6227,20 @@
       "needs_review": false,
       "sources": [
         "sportsense",
-        "myevents"
+        "myevents",
+        "finisher"
       ],
-      "place": "Cap Angela Bizerte",
       "urls": {
         "sportsense": "https://sportsense.tn/evenement/ultra-boreas-2026/",
-        "myevents": "https://www.facebook.com/profile.php?id=61578025581545"
+        "myevents": "https://www.facebook.com/profile.php?id=61578025581545",
+        "finisher": "https://finisher.tn/events/1285"
       },
+      "ids": [
+        "sportsense-34879",
+        "myevents-474",
+        "finisher-1285"
+      ],
+      "place": "Cap Angela Bizerte",
       "upcoming": true
     },
     {
@@ -1196,6 +6267,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=524"
+      },
+      "ids": [
+        "myevents-524"
+      ],
       "upcoming": true
     },
     {
@@ -1220,13 +6297,20 @@
       "needs_review": false,
       "sources": [
         "sportsense",
-        "myevents"
+        "myevents",
+        "finisher"
       ],
-      "place": "Khelidia Ben Arous",
       "urls": {
         "sportsense": "https://sportsense.tn/evenement/nature-challenge-ajik-7-0/",
-        "myevents": "https://www.facebook.com/AJIK2020"
+        "myevents": "https://www.facebook.com/AJIK2020",
+        "finisher": "https://finisher.tn/events/2259"
       },
+      "ids": [
+        "sportsense-43930",
+        "myevents-482",
+        "finisher-2259"
+      ],
+      "place": "Khelidia Ben Arous",
       "upcoming": true
     },
     {
@@ -1249,7 +6333,16 @@
       "needs_review": false,
       "external_link": false,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://myevents.tn/event_detail.php?page=info&id=493",
+        "finisher": "https://finisher.tn/events/2263"
+      },
+      "ids": [
+        "myevents-493",
+        "finisher-2263"
       ],
       "upcoming": true
     },
@@ -1270,7 +6363,16 @@
       "needs_review": true,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.ultratrailgazelles.com%2Fboutique%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAYnJpZBExRmxtbGptSEN5ZXBZMHhJWnNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR4gL1KexxBADEsFF0ARv9MeSC97hz7DRJltj7WvPP2NzLqR_M67iYoKT_dNiQ_aem_GrKpPiKqNnq3fnCtzST7Ww&h=AT3xMKYvK1G2W6XX_oGt4tvrM6d5r2xhpL1nvAdWa5nwrG0O25jbG965j4CGRdncUH7u3Y7j5CQz9bzx3pB-ZaEiGPUYFihMoB6da4J6s77OhzkEZghv2T1Ncdlpe--93evNN6jfIDZKF6Wb&__tn__=q&c[0]=AT1BmzXs1txDG-mOQgNFAS7yZoqkDvjtySHSI7Z0EIH1fCrnmRwYuIx2XVhzKxDRcclbji8um2GayWMefvFWfxobjrLT00Rm6DLpgsqIc4W9dTlPipDLaBzWOYe0IZFqRql3Wun2Yb32gjftKnwooUYrURBzLTLkXhQ",
+        "finisher": "https://finisher.tn/events/2007"
+      },
+      "ids": [
+        "myevents-469",
+        "finisher-2007"
       ],
       "upcoming": true
     },
@@ -1293,6 +6395,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=61583888758596"
+      },
+      "ids": [
+        "myevents-545"
+      ],
       "upcoming": true
     },
     {
@@ -1312,7 +6420,16 @@
       "needs_review": true,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/events/1286765926885838/?acontext=%7B%22event_action_history%22%3A[%7B%22mechanism%22%3A%22attachment%22%2C%22surface%22%3A%22newsfeed%22%7D]%2C%22ref_notif_type%22%3Anull%7D",
+        "finisher": "https://finisher.tn/events/1225"
+      },
+      "ids": [
+        "myevents-507",
+        "finisher-1225"
       ],
       "upcoming": true
     },
@@ -1335,6 +6452,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=61580664034700"
+      },
+      "ids": [
+        "myevents-528"
+      ],
       "upcoming": true
     },
     {
@@ -1355,6 +6478,12 @@
       "external_link": true,
       "sources": [
         "myevents"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/veneriatrail/"
+      },
+      "ids": [
+        "myevents-527"
       ],
       "upcoming": true
     },
@@ -1377,6 +6506,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/phoenix.running.challenge/photos"
+      },
+      "ids": [
+        "myevents-529"
+      ],
       "upcoming": true
     },
     {
@@ -1396,7 +6531,16 @@
       "needs_review": true,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/LesFouleesDuMegara",
+        "finisher": "https://finisher.tn/events/2275"
+      },
+      "ids": [
+        "myevents-512",
+        "finisher-2275"
       ],
       "upcoming": true
     },
@@ -1419,6 +6563,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/TRA.Tunsian.Running.Adventures"
+      },
+      "ids": [
+        "myevents-532"
+      ],
       "upcoming": true
     },
     {
@@ -1438,7 +6588,16 @@
       "needs_review": true,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/CYM13dec2020?locale=be_BY",
+        "finisher": "https://finisher.tn/events/1257"
+      },
+      "ids": [
+        "myevents-499",
+        "finisher-1257"
       ],
       "upcoming": true
     },
@@ -1461,6 +6620,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=100083070381875"
+      },
+      "ids": [
+        "myevents-530"
+      ],
       "upcoming": true
     },
     {
@@ -1482,6 +6647,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/vagarun"
+      },
+      "ids": [
+        "myevents-542"
+      ],
       "upcoming": true
     },
     {
@@ -1501,7 +6672,16 @@
       "needs_review": true,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/lesfouleesdemekna",
+        "finisher": "https://finisher.tn/events/2283"
+      },
+      "ids": [
+        "myevents-502",
+        "finisher-2283"
       ],
       "upcoming": true
     },
@@ -1524,6 +6704,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=61575595014919"
+      },
+      "ids": [
+        "myevents-544"
+      ],
       "upcoming": true
     },
     {
@@ -1533,7 +6719,7 @@
       "url": "https://www.facebook.com/TRA.Tunsian.Running.Adventures",
       "date": "2027-05-30",
       "date_confidence": "listing",
-      "place": "",
+      "place": "Tunisie",
       "kind": "trail",
       "distances_km": [],
       "goal": null,
@@ -1543,7 +6729,16 @@
       "needs_review": true,
       "external_link": true,
       "sources": [
-        "myevents"
+        "myevents",
+        "finisher"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/TRA.Tunsian.Running.Adventures",
+        "finisher": "https://finisher.tn/events/2287"
+      },
+      "ids": [
+        "myevents-509",
+        "finisher-2287"
       ],
       "upcoming": true
     },
@@ -1566,6 +6761,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/AssociationTunisienneDesGreffesDeLaMoelleOsseuse"
+      },
+      "ids": [
+        "myevents-531"
+      ],
       "upcoming": true
     },
     {
@@ -1586,6 +6787,12 @@
       "external_link": true,
       "sources": [
         "myevents"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/Atumalassociation"
+      },
+      "ids": [
+        "myevents-526"
       ],
       "upcoming": true
     },
@@ -1608,6 +6815,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/TRA.Tunsian.Running.Adventures"
+      },
+      "ids": [
+        "myevents-533"
+      ],
       "upcoming": true
     },
     {
@@ -1628,6 +6841,12 @@
       "external_link": true,
       "sources": [
         "myevents"
+      ],
+      "urls": {
+        "myevents": "https://www.ultramirage.com/?fbclid=IwY2xjawVzlghleHRuA2FlbQIxMABwZG9mBWJyaWQRMUZVQVRTeUprWVFwYllvVDlzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfiLDcjaSLbAWjzk8vojkHbVsROQKlkJzFPRIj7IA7UUpdN3G0C5h8PmVE52k_aem_IenupabPh7KoLnZDQisurg"
+      },
+      "ids": [
+        "myevents-549"
       ],
       "upcoming": true
     },
@@ -1650,6 +6869,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.runincarthage.com/?fbclid=IwY2xjawVCrXhleHRuA2FlbQIxMABwZG9mBWJyaWQRMVRZWE1pc0M1RVN2dTBqMWpzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEerKo5x6JsrP168XDCSeIOhub38OwqZwdvjinVvnKbHJVezxR4OFeUXMjfgMo_aem_7ESHrRryJdo8JkNEdXQk7w"
+      },
+      "ids": [
+        "myevents-534"
+      ],
       "upcoming": true
     },
     {
@@ -1670,6 +6895,12 @@
       "external_link": true,
       "sources": [
         "myevents"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/profile.php?id=61560093765301"
+      },
+      "ids": [
+        "myevents-547"
       ],
       "upcoming": true
     },
@@ -1692,6 +6923,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/semimarathonoasisdegabes"
+      },
+      "ids": [
+        "myevents-548"
+      ],
       "upcoming": true
     },
     {
@@ -1713,6 +6950,12 @@
       "sources": [
         "myevents"
       ],
+      "urls": {
+        "myevents": "https://www.facebook.com/association.nourane"
+      },
+      "ids": [
+        "myevents-546"
+      ],
       "upcoming": true
     },
     {
@@ -1733,6 +6976,12 @@
       "external_link": true,
       "sources": [
         "myevents"
+      ],
+      "urls": {
+        "myevents": "https://www.facebook.com/p/Earth-Run-61575071874000/?locale=fr_FR"
+      },
+      "ids": [
+        "myevents-550"
       ],
       "upcoming": true
     }

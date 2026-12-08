@@ -158,7 +158,59 @@ def myevents(src, fixture=None):
             yield race
 
 
-ADAPTERS = {"woocommerce": woocommerce, "myevents": myevents}
+EN_MONTHS = {m: i + 1 for i, m in enumerate("january february march april may june july august september october november december".split())}
+
+
+def finisher(src, fixture=None):
+    """Cartes de la liste publique /events?page=N (HTML rendu côté serveur) : pas de fiche détail à charger."""
+    seen = set()
+    for page in range(1, src.get("max_pages", 25) + 1):
+        path = src["list_path"].format(page=page)
+        if fixture:
+            fp = Path(fixture) / f"{src['id']}-{page}.html"
+            if not fp.exists():
+                break
+            raw = fp.read_text(encoding="utf-8")
+        else:
+            if not allowed(src["base_url"], path.split("?")[0]):
+                raise SystemExit(f"robots.txt interdit {path}")
+            raw = get(src["base_url"] + path)
+            time.sleep(CFG["delay_seconds"])
+        cards = raw.split('<div class="group relative flex flex-col h-full')[1:]
+        if not cards:
+            break
+        for block in cards:
+            m = re.search(r'href="https://finisher\.tn/events/(\d+)"', block)
+            title = re.search(r"<h3[^>]*>\s*<a[^>]*>(.*?)</a>", block, re.S)
+            dm = re.search(r"(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2})", strip_html(block[block.find("fa-calendar-days"):][:400]))
+            if not (m and title and dm) or m.group(1) in seen or dm.group(2).lower() not in EN_MONTHS:
+                continue
+            seen.add(m.group(1))
+            img = re.search(r'<img\s+src="([^"]+)"', block)
+            place = re.search(r"fa-location-dot[^>]*></i>([^<]*)<", block)
+            bm = re.search(r'uppercase tracking-wider bg-\w+-\d+ text-white shadow-md">\s*<i class="[^"]*"></i>\s*([^<]+?)\s*</span>', block)
+            badge = bm.group(1).lower() if bm else ""
+            t = strip_html(title.group(1))
+            dists = find_distances(t)
+            yield {
+                "id": f"{src['id']}-{m.group(1)}",
+                "source": src["id"],
+                "title": t,
+                "url": f"{src['base_url']}/events/{m.group(1)}",
+                "date": date(int(dm.group(3)), EN_MONTHS[dm.group(2).lower()], int(dm.group(1))).isoformat(),
+                "date_confidence": "listing",
+                "place": strip_html(place.group(1)) if place else None,
+                "kind": "trail" if "trail" in badge else ("road" if "course" in badge else "other"),
+                "distances_km": dists,
+                "goal": goal_for(max(dists)) if dists else None,
+                "price_from_tnd": None,
+                "image": img.group(1) if img and "default-event" not in img.group(1) else None,
+                "summary": "",
+                "needs_review": not dists,
+            }
+
+
+ADAPTERS = {"woocommerce": woocommerce, "myevents": myevents, "finisher": finisher}
 
 
 GENERIC = set("semi marathon trail run running course challenge ultra edition eme ere e de du des la le les by par tunisie tunis la et and the".split())
@@ -194,6 +246,8 @@ def merge(races):
     order = []
     for r in races:
         r["sources"] = [r["source"]]
+        r["urls"] = {r["source"]: r["url"]}
+        r["ids"] = [r["id"]]
         cands = [x for x in order if same_event(x, r)]
         today = date.today().isoformat()
         a = next((x for x in cands if x["date"] and x["date"] >= today), cands[0] if cands else None)
@@ -207,7 +261,10 @@ def merge(races):
         for f in ("place", "price_from_tnd", "image"):
             a[f] = a.get(f) or r.get(f)
         a["distances_km"] = sorted(set(a["distances_km"]) | set(r["distances_km"]))
-        a["urls"] = {**a.get("urls", {a["source"]: a["url"]}), r["source"]: r["url"]}
+        a["urls"].update(r["urls"])
+        a["ids"] += r["ids"]
+        if not a.get("summary"):
+            a["summary"] = r.get("summary", "")
         a["sources"] += r["sources"]
         a["needs_review"] = a["needs_review"] and r["needs_review"] if a["distances_km"] else True
     for a in order:
@@ -216,6 +273,25 @@ def merge(races):
         upcoming = not a["date"] or a["date"] >= date.today().isoformat()
         a["needs_review"] = upcoming and (not a["date"] or not a["distances_km"] or a.get("date_confidence") in ("ambiguous", "missing"))
     return order
+
+
+OVERRIDES = ROOT / "training" / "data" / "overrides.json"
+
+
+def apply_overrides(races):
+    """Corrections saisies dans l'espace admin : {id: {distances_km, hidden}}. Elles priment sur la collecte."""
+    ov = json.loads(OVERRIDES.read_text(encoding="utf-8")) if OVERRIDES.exists() else {}
+    for r in races:
+        o = next((ov[i] for i in r["ids"] if i in ov), None)
+        if not o:
+            continue
+        if "distances_km" in o:
+            r["distances_km"] = sorted(set(o["distances_km"]))
+            r["goal"] = goal_of(r)
+            r["needs_review"] = False
+        r["hidden"] = bool(o.get("hidden"))
+        r["edited"] = True
+    return races
 
 
 def main():
@@ -237,7 +313,7 @@ def main():
     if not races:
         sys.exit("Aucune course collectée : fichier existant conservé. " + json.dumps(report))
     today = date.today().isoformat()
-    uniq = merge(races)
+    uniq = apply_overrides(merge(races))
     uniq.sort(key=lambda r: (r["date"] is None, r["date"] or "", r["title"]))
     for r in uniq:
         r["upcoming"] = bool(r["date"] and r["date"] >= today)

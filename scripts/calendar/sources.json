@@ -27,6 +27,16 @@
         "3": "trail"
       },
       "years_ahead": 1
+    },
+    {
+      "id": "finisher",
+      "name": "Finisher",
+      "adapter": "finisher",
+      "enabled": true,
+      "base_url": "https://finisher.tn",
+      "list_path": "/events?page={page}",
+      "max_pages": 25,
+      "note": "Les cartes de liste donnent titre, lieu, date complète, image et type ; pas de distances (à saisir dans l'espace admin)."
     }
   ]
 }

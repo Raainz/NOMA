@@ -609,6 +609,62 @@
     if (km >= 4 && km < 8) return { goal: '5k', goalKm: null };
     return null;
   }
+  var SRC_NAME = { sportsense: 'Sportsense', myevents: 'MyEvents', finisher: 'Finisher' };
+  /* Données : calendrier collecté + corrections de l'admin (distances, masquer). */
+  var racesP = null;
+  function loadRaces(force) {
+    if (racesP && !force) return racesP;
+    var j = function (u) { return fetch(u + '?v=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    racesP = Promise.all([j('data/races.json'), j('data/overrides.json')]).then(function (x) {
+      if (!x[0]) throw new Error('races');
+      var ov = x[1] || {};
+      return x[0].races.map(function (r) {
+        var id = (r.ids || [r.id]).filter(function (i) { return ov[i]; })[0], o = id ? ov[id] : null;
+        if (o) { r = Object.assign({}, r, { edited: true }); if (o.distances_km) r.distances_km = o.distances_km; r.hidden = !!o.hidden; }
+        return r;
+      });
+    });
+    return racesP;
+  }
+  function raceLabel(r) { return r.kind === 'trail' ? T('Trail') : r.kind === 'road' ? T('Route') : ''; }
+  function raceDists(r) { return r.distances_km.length ? r.distances_km.map(function (k) { return String(k).replace('.', COMMA) + ' km'; }).join(' · ') : T('Distances à confirmer'); }
+
+  /* Fiche d'une course : fenêtre avec photo, infos et lien vers la source. */
+  function openRace(r, opener) {
+    var d = new Date(r.date + 'T12:00:00'), prevFocus = opener || document.activeElement;
+    var close = function () { document.removeEventListener('keydown', onKey); ov.remove(); document.body.classList.remove('modal-open'); if (prevFocus && prevFocus.focus) prevFocus.focus(); };
+    var onKey = function (e) {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { var f = ov.querySelectorAll('a[href],button'); if (!f.length) return; var first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+    };
+    var prep = r.distances_km.map(function (km) { return [km, raceGoal(r.kind, km)]; }).filter(function (x) { return x[1]; });
+    var urls = r.urls || { x: r.url }, keys = Object.keys(urls);
+    var body = [];
+    if (r.image) body.push(h('img', { class: 'rd__img', src: r.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', onerror: function () { this.remove(); } }));
+    body.push(h('div', { class: 'rd__b' }, [
+      h('p', { class: 'rd__e', text: [raceLabel(r), r.place].filter(Boolean).join(' · ') }),
+      h('h2', { id: 'rd-title', text: r.title }),
+      h('p', { class: 'rd__date', text: d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }),
+      h('p', { class: 'rd__k', text: raceDists(r) + (r.price_from_tnd ? ' · ' + F('dès {0} DT', r.price_from_tnd) : '') }),
+      r.summary ? h('p', { class: 'rd__s', text: r.summary + (r.summary.length >= 279 ? '…' : '') }) : null,
+      prep.length ? h('div', { class: 'race__go' }, [h('span', { text: 'Me préparer pour :' })].concat(prep.map(function (x) {
+        return h('button', { type: 'button', class: 'race__btn', text: String(x[0]).replace('.', COMMA) + ' km', 'aria-label': F('Générer un plan pour {0}, {1} km', r.title, x[0]), onclick: function () {
+          pendingRace = { goal: x[1].goal, goalKm: x[1].goalKm, ts: new Date(r.date + 'T00:00:00').getTime(), title: r.title };
+          close(); location.hash = route(['entrainer', 'plan']).replace(/^#/, '');
+        } });
+      }))) : null,
+      h('div', { class: 'rd__links' }, keys.map(function (k, i) {
+        return h('a', { class: 'btn ' + (i === 0 ? 'btn--primary' : 'btn--small'), href: urls[k], target: '_blank', rel: 'noopener noreferrer', text: F('Voir sur {0}', /facebook\.com/.test(urls[k]) ? 'Facebook' : (SRC_NAME[k] || T('la source'))) });
+      })),
+      h('p', { class: 'rd__n', text: 'Informations et visuel proviennent du site de l’organisateur ou de la billetterie. Vérifiez date et conditions à la source.' })
+    ]));
+    var x = h('button', { type: 'button', class: 'rd__x', 'aria-label': 'Fermer', onclick: close }, [h('span', { 'aria-hidden': 'true', text: '×' })]);
+    var ov = h('div', { class: 'rd', onclick: function (e) { if (e.target === ov) close(); } }, [h('div', { class: 'rd__card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'rd-title' }, [x].concat(body))]);
+    document.body.appendChild(ov); document.body.classList.add('modal-open');
+    document.addEventListener('keydown', onKey);
+    x.focus();
+  }
+
   function viewRaces() {
     var root = h('div', { class: 'stack' });
     var list = h('div', { class: 'stack', 'aria-live': 'polite' });
@@ -623,33 +679,98 @@
       bars.textContent = ''; bars.appendChild(filters(RKIND, 'kind')); bars.appendChild(filters(RDIST, 'dist'));
       list.textContent = '';
       if (!races) { list.appendChild(h('p', { class: 'muted', text: 'Chargement du calendrier…' })); return; }
-      var rows = races.filter(function (r) { return r.upcoming && r.date && raceOk(r); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      var rows = races.filter(function (r) { return r.upcoming && r.date && !r.hidden && raceOk(r); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
       if (!rows.length) list.appendChild(h('p', { class: 'muted', text: 'Aucune course ne correspond. Essayez d’élargir les filtres.' }));
       rows.forEach(function (r) {
         var d = new Date(r.date + 'T12:00:00');
-        var prep = r.distances_km.map(function (km) { return [km, raceGoal(r.kind, km)]; }).filter(function (x) { return x[1]; });
-        list.appendChild(h('article', { class: 'race' }, [
+        var open = function (e) { openRace(r, e.currentTarget); };
+        list.appendChild(h('article', { class: 'race', role: 'button', tabindex: '0', 'aria-haspopup': 'dialog', 'aria-label': F('{0}, voir la fiche', r.title), onclick: open, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } } }, [
           h('div', { class: 'race__d' }, [h('strong', { text: String(d.getDate()) }), h('span', { text: d.toLocaleDateString(LOC, { month: 'short' }) }), h('small', { text: String(d.getFullYear()) })]),
           h('div', { class: 'race__b' }, [
-            h('h3', {}, [h('a', { href: r.url, target: '_blank', rel: 'noopener', text: r.title })]),
-            h('p', { class: 'race__p', text: [r.kind === 'trail' ? T('Trail') : r.kind === 'road' ? T('Route') : '', r.place].filter(Boolean).join(' · ') }),
-            h('p', { class: 'race__k', text: (r.distances_km.length ? r.distances_km.map(function (k) { return k + ' km'; }).join(' · ') : T('Distances à confirmer')) + (r.price_from_tnd ? ' · ' + F('dès {0} DT', r.price_from_tnd) : '') }),
-            prep.length ? h('div', { class: 'race__go' }, [h('span', { text: 'Me préparer pour :' })].concat(prep.map(function (x) {
-              return h('button', { type: 'button', class: 'race__btn', text: x[0] + ' km', 'aria-label': F('Générer un plan pour {0}, {1} km', r.title, x[0]), onclick: function () {
-                pendingRace = { goal: x[1].goal, goalKm: x[1].goalKm, ts: new Date(r.date + 'T00:00:00').getTime(), title: r.title };
-                location.hash = route(['entrainer', 'plan']).replace(/^#/, '');
-              } });
-            }))) : null
-          ])
+            h('h3', { text: r.title }),
+            h('p', { class: 'race__p', text: [raceLabel(r), r.place].filter(Boolean).join(' · ') }),
+            h('p', { class: 'race__k', text: raceDists(r) + (r.price_from_tnd ? ' · ' + F('dès {0} DT', r.price_from_tnd) : '') })
+          ]),
+          h('span', { class: 'race__go2', 'aria-hidden': 'true', text: '›' })
         ]));
       });
     }
-    root.appendChild(h('p', { class: 'muted', text: 'Courses à venir en Tunisie, mises à jour chaque semaine. Vérifiez date et conditions auprès de l’organisateur.' }));
+    root.appendChild(h('p', { class: 'muted', text: 'Courses à venir en Tunisie, mises à jour chaque semaine. Touchez une course pour voir sa fiche.' }));
     root.appendChild(bars); root.appendChild(list);
     root.appendChild(h('a', { class: 'btn btn--primary', href: route(['entrainer', 'plan']), text: 'Générer un plan pour une course' }));
     paint();
-    fetch('data/races.json').then(function (r) { return r.json(); }).then(function (d) { races = d.races; paint(); })
+    loadRaces().then(function (d) { races = d; paint(); })
       .catch(function () { list.textContent = ''; list.appendChild(h('p', { class: 'muted', text: 'Calendrier indisponible pour le moment.' })); });
+    return root;
+  }
+
+  /* ======================= Espace admin (#admin) ======================= */
+  function viewAdmin() {
+    var root = h('div', { class: 'view wrap' });
+    root.appendChild(head('Espace admin', 'Corriger les distances des courses affichées.'));
+    var body = h('div', { class: 'stack' }), tok = '';
+    try { tok = sessionStorage.getItem('noma-admin') || ''; } catch (e) { /* ignoré */ }
+    var pending = {};
+    function api(payload) {
+      return fetch('/api/race-override', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); });
+    }
+    function login() {
+      body.textContent = '';
+      var t = h('input', { type: 'password', id: 'adm-t', autocomplete: 'current-password' }), e = h('p', { class: 'err', role: 'alert' });
+      body.appendChild(h('label', { class: 'fld' }, ['Code administrateur', t]));
+      body.appendChild(e);
+      body.appendChild(h('button', { type: 'button', class: 'btn btn--primary', text: 'Se connecter', onclick: function () {
+        tok = t.value.trim(); if (!tok) return;
+        api({ ping: true }).then(function (r) {
+          if (r.status === 401) { e.textContent = 'Code incorrect.'; return; }
+          if (r.status === 501) { try { sessionStorage.setItem('noma-admin', tok); } catch (x) { /* ignoré */ } panel(false); return; }
+          try { sessionStorage.setItem('noma-admin', tok); } catch (x) { /* ignoré */ } panel(true);
+        }).catch(function () { e.textContent = 'Serveur injoignable.'; });
+      } }));
+    }
+    function panel(live) {
+      body.textContent = '';
+      if (!live) body.appendChild(h('div', { class: 'indic', role: 'note' }, [h('strong', { text: 'Enregistrement automatique non configuré' }), h('span', { text: 'Définissez ADMIN_TOKEN et GITHUB_TOKEN dans Vercel. En attendant, modifiez puis copiez le fichier overrides.json ci-dessous.' })]));
+      var q = h('input', { type: 'search', placeholder: 'Rechercher une course', 'aria-label': 'Rechercher une course' });
+      var only = h('input', { type: 'checkbox', id: 'adm-only' });
+      body.appendChild(h('div', { class: 'stack' }, [q, h('label', { class: 'adm__chk' }, [only, 'Sans distance seulement'])]));
+      var out = h('div', { class: 'stack' }), exp = h('textarea', { class: 'adm__exp', rows: '6', readonly: 'readonly', 'aria-label': 'overrides.json' });
+      body.appendChild(out); if (!live) { body.appendChild(h('p', { class: 'muted', text: 'overrides.json (à copier dans training/data/overrides.json) :' })); body.appendChild(exp); }
+      var all = [], ovs = {};
+      function exportJson() { exp.value = JSON.stringify(ovs, null, 2); }
+      function draw() {
+        out.textContent = '';
+        var term = q.value.trim().toLowerCase();
+        var rows = all.filter(function (r) { return r.upcoming && r.date && (!term || r.title.toLowerCase().indexOf(term) >= 0) && (!only.checked || !r.distances_km.length); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        out.appendChild(h('p', { class: 'muted', text: rows.length + ' course(s)' }));
+        rows.forEach(function (r) {
+          var id = (r.ids || [r.id])[0];
+          var inp = h('input', { type: 'text', inputmode: 'decimal', value: r.distances_km.map(function (k) { return String(k).replace('.', COMMA); }).join(' '), 'aria-label': 'Distances en km, séparées par des espaces', placeholder: 'ex. 5 10 21' });
+          var hid = h('input', { type: 'checkbox' }); hid.checked = !!r.hidden;
+          var st = h('span', { class: 'adm__st', role: 'status' });
+          var save = h('button', { type: 'button', class: 'btn btn--small btn--primary', text: 'Enregistrer', onclick: function () {
+            var ds = inp.value.split(/[;\s/·]+/).filter(Boolean).map(function (v) { return parseNum(v); });
+            if (ds.some(function (x) { return !(x >= 0.5 && x <= 400); }) || ds.length > 8) { st.textContent = 'Distances invalides (0,5 à 400 km, 8 maximum).'; return; }
+            var val = { id: id, distances_km: ds.filter(function (v, i) { return ds.indexOf(v) === i; }).sort(function (a, b) { return a - b; }), hidden: hid.checked };
+            ovs[id] = { distances_km: val.distances_km, hidden: val.hidden }; exportJson();
+            st.textContent = 'Enregistrement…';
+            if (!live) { st.textContent = 'Ajouté à overrides.json ci-dessous.'; return; }
+            api(val).then(function (x) { st.textContent = x.status === 200 ? 'Enregistré. En ligne dans environ une minute.' : (x.body.error || 'Échec'); }).catch(function () { st.textContent = 'Serveur injoignable.'; });
+          } });
+          out.appendChild(h('div', { class: 'adm__row' }, [
+            h('div', { class: 'adm__t' }, [h('strong', { text: r.title }), h('small', { text: r.date + ' · ' + (r.sources || [r.source]).map(function (k) { return SRC_NAME[k] || k; }).join(', ') + (r.edited ? ' · corrigée' : '') })]),
+            h('label', { class: 'fld' }, ['Distances (km)', inp]),
+            h('label', { class: 'adm__chk' }, [hid, 'Masquer cette course']),
+            h('div', { class: 'row-actions' }, [save, st])
+          ]));
+        });
+      }
+      q.addEventListener('input', draw); only.addEventListener('change', draw);
+      loadRaces(true).then(function (d) { all = d; draw(); }).catch(function () { out.textContent = 'Calendrier indisponible.'; });
+    }
+    root.appendChild(body);
+    if (tok) panel(true); else login();
     return root;
   }
 
@@ -1292,7 +1413,7 @@
     root.appendChild(h('a', { class: 'btn btn--primary', href: '#', text: 'Retour à l’accueil' }));
     return root;
   }
-  var VIEWS = { '': viewHome, parcours: function () { setTimeout(function () { location.replace(route(['entrainer', 'plan'])); }, 0); return h('div', { class: 'view' }); }, comprendre: viewLearn, entrainer: viewTrain, preparer: viewPrep, quiz: viewQuiz, mentions: viewLegal };
+  var VIEWS = { '': viewHome, parcours: function () { setTimeout(function () { location.replace(route(['entrainer', 'plan'])); }, 0); return h('div', { class: 'view' }); }, comprendre: viewLearn, entrainer: viewTrain, preparer: viewPrep, quiz: viewQuiz, mentions: viewLegal, admin: viewAdmin };
   var first = true;
 
   function render() {
