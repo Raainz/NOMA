@@ -383,4 +383,16 @@ describe('safety rules (health, volume, caps)', () => {
     expect(l.ok).toBe(true);
     if (l.ok) expect(l.plan.weeks[0].sessions.every((s) => (s.minutes ?? 0) <= 45)).toBe(true);
   });
+
+  it('never schedules a session longer than the long run of the same week', () => {
+    for (const goal of ['5k', '10k', '21k', '42k'] as const) for (const d of [2, 3, 4]) {
+      const r = generatePlan({ goal, level: 'adv', weeklyKm: 60, daysPerWeek: d, startDate: NOW, raceDate: raceIn(14), finisher: true }, NOW);
+      if (!r.ok) continue;
+      for (const w of r.plan.weeks) {
+        const L = w.sessions.find((x) => x.type === 'long');
+        if (!L) continue;
+        for (const o of w.sessions.filter((x) => x.type !== 'long' && x.type !== 'race')) expect(o.minutes ?? 0).toBeLessThanOrEqual(L.minutes ?? 0);
+      }
+    }
+  });
 });

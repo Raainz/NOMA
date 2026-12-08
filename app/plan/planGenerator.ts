@@ -537,12 +537,19 @@ export function generatePlan(input: PlanInput, now: number = Date.now()): PlanRe
       return QUALITY_ROTATION[goal][buildIdx % 4];
     })();
 
+    /* no session may be longer than the week's long run */
+    let longLimit = Infinity;
+    if (li >= 0) {
+      longLimit = Math.max(round5(km[li] * avgPace('long')), minMinutes);
+      if (longRunKnown !== null) longLimit = Math.min(longLimit, Math.max(round5(longestSoFar * 1.1), minMinutes));
+    }
     const sessions: PlanSession[] = [];
     slots.forEach((s, k) => {
       const type: SessionType = s.role === 'long' ? 'long' : s.role === 'quality' ? qualityType : 'easy';
       const pace = avgPace(type);
       let minutes = round5(km[k] * pace);
       if (type !== 'long' && minutes > sessionCapMin) { minutes = sessionCapMin; volumeLimited = true; }
+      if (type !== 'long' && minutes > longLimit) { minutes = longLimit; volumeLimited = true; }
       if (longRunKnown !== null) {
         const allowed = Math.max(round5(longestSoFar * 1.1), minMinutes);
         if (minutes > allowed) { minutes = allowed; longRunLimited = true; }
