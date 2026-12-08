@@ -33,7 +33,8 @@ function clean(body) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Méthode non autorisée.' });
-  if (!process.env.ADMIN_TOKEN || !process.env.GITHUB_TOKEN) return res.status(501).json({ error: 'Enregistrement non configuré sur le serveur.' });
+  const missing = ['ADMIN_TOKEN', 'GITHUB_TOKEN'].filter((k) => !process.env[k]);
+  if (missing.length) return res.status(501).json({ error: 'Enregistrement non configuré sur le serveur.', missing });
   const auth = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   if (!auth || !safeEqual(auth, process.env.ADMIN_TOKEN)) return res.status(401).json({ error: 'Accès refusé.' });
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};

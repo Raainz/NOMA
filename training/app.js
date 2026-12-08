@@ -708,9 +708,9 @@
   function viewAdmin() {
     var root = h('div', { class: 'view wrap' });
     root.appendChild(head('Espace admin', 'Corriger les distances des courses affichées.'));
-    var body = h('div', { class: 'stack' }), tok = '';
+    var body = h('div', { class: 'adm' }), tok = '';
     try { tok = sessionStorage.getItem('noma-admin') || ''; } catch (e) { /* ignoré */ }
-    var pending = {};
+    var missing = [];
     function api(payload) {
       return fetch('/api/race-override', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); });
@@ -718,24 +718,24 @@
     function login() {
       body.textContent = '';
       var t = h('input', { type: 'password', id: 'adm-t', autocomplete: 'current-password' }), e = h('p', { class: 'err', role: 'alert' });
-      body.appendChild(h('label', { class: 'fld' }, ['Code administrateur', t]));
-      body.appendChild(e);
-      body.appendChild(h('button', { type: 'button', class: 'btn btn--primary', text: 'Se connecter', onclick: function () {
+      var go = function () {
         tok = t.value.trim(); if (!tok) return;
         api({ ping: true }).then(function (r) {
           if (r.status === 401) { e.textContent = 'Code incorrect.'; return; }
-          if (r.status === 501) { try { sessionStorage.setItem('noma-admin', tok); } catch (x) { /* ignoré */ } panel(false); return; }
+          if (r.status === 501) { missing = (r.body && r.body.missing) || []; try { sessionStorage.setItem('noma-admin', tok); } catch (x) { /* ignoré */ } panel(false); return; }
           try { sessionStorage.setItem('noma-admin', tok); } catch (x) { /* ignoré */ } panel(true);
         }).catch(function () { e.textContent = 'Serveur injoignable.'; });
-      } }));
+      };
+      t.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') go(); });
+      body.appendChild(h('div', { class: 'adm__login' }, [h('label', { class: 'fld' }, ['Code administrateur', t]), e, h('button', { type: 'button', class: 'btn btn--primary btn--auto', text: 'Se connecter', onclick: go })]));
     }
     function panel(live) {
       body.textContent = '';
-      if (!live) body.appendChild(h('div', { class: 'indic', role: 'note' }, [h('strong', { text: 'Enregistrement automatique non configuré' }), h('span', { text: 'Définissez ADMIN_TOKEN et GITHUB_TOKEN dans Vercel. En attendant, modifiez puis copiez le fichier overrides.json ci-dessous.' })]));
-      var q = h('input', { type: 'search', placeholder: 'Rechercher une course', 'aria-label': 'Rechercher une course' });
+      if (!live) body.appendChild(h('div', { class: 'indic', role: 'note' }, [h('strong', { text: 'Enregistrement automatique non configuré' }), h('span', { text: (missing.length ? 'Variable(s) absente(s) du déploiement : ' + missing.join(', ') + '. ' : '') + 'Après les avoir ajoutées dans Vercel, redéployez. En attendant, copiez le fichier overrides.json ci-dessous.' })]));
+      var q = h('input', { type: 'search', class: 'adm__q', placeholder: 'Rechercher une course', 'aria-label': 'Rechercher une course' });
       var only = h('input', { type: 'checkbox', id: 'adm-only' });
-      body.appendChild(h('div', { class: 'stack' }, [q, h('label', { class: 'adm__chk' }, [only, 'Sans distance seulement'])]));
-      var out = h('div', { class: 'stack' }), exp = h('textarea', { class: 'adm__exp', rows: '6', readonly: 'readonly', 'aria-label': 'overrides.json' });
+      body.appendChild(h('div', { class: 'adm__bar' }, [q, h('label', { class: 'adm__chk' }, [only, 'Sans distance seulement'])]));
+      var out = h('div', { class: 'adm__list' }), exp = h('textarea', { class: 'adm__exp', rows: '6', readonly: 'readonly', 'aria-label': 'overrides.json' });
       body.appendChild(out); if (!live) { body.appendChild(h('p', { class: 'muted', text: 'overrides.json (à copier dans training/data/overrides.json) :' })); body.appendChild(exp); }
       var all = [], ovs = {};
       function exportJson() { exp.value = JSON.stringify(ovs, null, 2); }

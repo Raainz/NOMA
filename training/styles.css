@@ -651,3 +651,16 @@ body.modal-open { overflow: hidden; }
 .adm__t { display: grid; gap: 2px; } .adm__t small { color: var(--text-2, #666D68); }
 .adm__chk { display: flex; align-items: center; gap: 10px; min-height: 44px; } .adm__chk input { width: 22px; height: 22px; }
 .adm__st { font-size: 13px; color: var(--text-2, #666D68); } .adm__exp { width: 100%; font: 12px/1.4 monospace; padding: 10px; border-radius: 12px; border: 1px solid var(--line, #E5E0D6); }
+
+/* Admin : une colonne centrée */
+.adm { max-width: 720px; margin: 20px 0 0; display: flex; flex-direction: column; gap: 14px; }
+.adm > *, .adm__list > * { min-width: 0; }
+.adm__login { display: grid; gap: 12px; max-width: 420px; padding: 20px; background: #fff; border: 1px solid var(--border); border-radius: 18px; }
+.btn--auto { justify-self: start; min-height: 46px; padding: 0 22px; }
+.adm__bar { display: grid; gap: 4px; }
+.adm__q { width: 100%; box-sizing: border-box; height: 50px; padding: 0 14px; border-radius: var(--r-control); border: 1.5px solid var(--border); background: #fff; font: 500 16px var(--f-body); }
+.adm__list { display: flex; flex-direction: column; gap: 12px; }
+.adm__list > p { margin: 0; }
+.adm__row .row-actions { margin-top: 0; align-items: center; }
+.adm__row .fld { max-width: 320px; }
+.adm__exp { box-sizing: border-box; }
