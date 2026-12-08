@@ -96,6 +96,65 @@ window.NOMA_PLANS = [
 /* Chaque thème : intro + blocs { h: titre, items?: liste, p?: paragraphe } */
 window.NOMA_BODY = [
   {
+    id: 'first-steps', label: 'Premiers pas', title: 'Premiers pas : vos deux premières semaines',
+    intro: 'Pour commencer à courir, il ne faut pas être en forme : il faut partir plus doucement que vous ne le pensez. Voici deux semaines concrètes, sans chrono.',
+    blocks: [
+      { h: 'Avant la première sortie', items: [
+        'Des chaussures confortables suffisent. Pas besoin d’un modèle technique pour démarrer.',
+        'Bloquez 3 créneaux de 30 minutes dans votre agenda, avec un jour de repos entre chaque.',
+        'Choisissez un parcours plat, éclairé, que vous connaissez : vous n’aurez pas à réfléchir.',
+        'Le test de la parole : si vous ne pouvez pas dire une phrase entière, ralentissez ou marchez.' ] },
+      { h: 'Semaine 1 : marcher et courir', items: [
+        '5 minutes de marche rapide pour vous échauffer.',
+        '6 fois : 1 minute de course très lente, puis 2 minutes de marche.',
+        '5 minutes de marche pour finir. Total : environ 30 minutes.',
+        'Trois sorties, par exemple lundi, mercredi et samedi.' ] },
+      { h: 'Semaine 2 : un peu plus de course', items: [
+        '5 minutes de marche rapide.',
+        '8 fois : 1 minute 30 de course, puis 1 minute 30 de marche.',
+        '5 minutes de marche pour finir.',
+        'Si la semaine 1 vous a paru dure, refaites-la : personne ne vous chronomètre.' ] },
+      { h: 'Les erreurs qu’on fait tous', items: [
+        'Partir trop vite : au bout de 3 minutes, on est essoufflé et on croit qu’on n’est pas fait pour ça.',
+        'Courir tous les jours pour « rattraper le temps perdu ». Les muscles et les tendons s’adaptent pendant le repos.',
+        'Se comparer à quelqu’un qui court depuis des années.',
+        'Regarder l’allure. Au début, seul l’effort compte.' ] },
+      { h: 'Ce qui est normal, ce qui ne l’est pas', items: [
+        'Normal : être essoufflé, avoir les jambes lourdes, des courbatures pendant 24 à 48 heures.',
+        'À surveiller : une douleur localisée qui revient à chaque sortie. Marchez, reposez-vous quelques jours.',
+        'On s’arrête et on consulte : douleur vive, douleur dans la poitrine, vertiges, malaise.' ] }
+    ],
+    warn: 'Si vous êtes resté longtemps inactif, si vous avez plus de 40 ans ou un doute sur votre santé, demandez un avis médical avant de commencer.'
+  },
+  {
+    id: 'restart', label: 'Reprendre après une pause', title: 'Reprendre après une pause',
+    intro: 'Le souffle et les muscles reviennent plus vite que les tendons. La reprise se règle sur la durée de la pause, pas sur ce que vous couriez avant.',
+    blocks: [
+      { h: 'Selon la durée de la pause (repères)', items: [
+        'Moins de 2 semaines : reprenez à environ 80 % de votre volume habituel, sans fractionné.',
+        '2 à 4 semaines : 60 à 70 % du volume, sorties faciles uniquement.',
+        '1 à 3 mois : repartez comme à la semaine 3 d’un plan débutant, en alternant marche et course.',
+        'Plus de 3 mois : traitez-vous comme un débutant et suivez « Premiers pas ».' ] },
+      { h: 'La première semaine', items: [
+        'Trois sorties faciles, jamais deux jours de suite.',
+        'Pas de fractionné, pas de côtes, pas de sortie longue.',
+        'Terminez chaque sortie avec l’envie d’en refaire une. C’est le bon dosage.' ] },
+      { h: 'Les quatre semaines suivantes', items: [
+        'Augmentez le volume de 10 % au plus d’une semaine à l’autre.',
+        'Réintroduisez d’abord la sortie longue, puis seulement la séance rapide.',
+        'Au bout de 4 semaines, prévoyez une semaine plus légère.' ] },
+      { h: 'Après une blessure ou une maladie', items: [
+        'Reprenez seulement avec l’accord du médecin ou du kiné, surtout après une douleur ou une fièvre.',
+        'Commencez par la marche, puis alternez marche et course.',
+        'Une douleur qui apparaît pendant la sortie ou qui augmente le lendemain : on arrête, on consulte.' ] },
+      { h: 'Les signes qu’il faut ralentir', items: [
+        'La douleur d’avant revient.',
+        'Une fatigue inhabituelle ou un sommeil perturbé.',
+        'Une fréquence cardiaque au repos plus haute que d’habitude pendant plusieurs matins.' ] }
+    ],
+    warn: 'Ces repères sont généraux. Après une longue pause, un accident ou une maladie, l’avis d’un professionnel de santé prime sur toute règle.'
+  },
+  {
     id: 'warmup', label: 'Échauffement et mobilité', title: 'Échauffement et mobilité',
     intro: 'Cinq à dix minutes suffisent pour préparer les articulations, monter doucement la température du corps et rendre les premiers kilomètres plus agréables.',
     blocks: [

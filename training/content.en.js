@@ -63,6 +63,61 @@ window.NOMA_EN.plans = {
 };
 
 window.NOMA_EN.body = {
+  'first-steps': { label: 'First steps', title: 'First steps: your first two weeks',
+    intro: 'To start running you don’t need to be fit: you need to go slower than you think. Here are two concrete weeks, no stopwatch.',
+    blocks: [
+      { h: 'Before the first run', items: [
+        'Comfortable shoes are enough. You don’t need a technical model to start.',
+        'Block 3 slots of 30 minutes in your diary, with a rest day between each.',
+        'Pick a flat, lit route you know: you won’t have to think.',
+        'The talk test: if you can’t say a whole sentence, slow down or walk.' ] },
+      { h: 'Week 1: walk and run', items: [
+        '5 minutes of brisk walking to warm up.',
+        '6 times: 1 minute of very slow running, then 2 minutes of walking.',
+        '5 minutes of walking to finish. Total: about 30 minutes.',
+        'Three runs, for example Monday, Wednesday and Saturday.' ] },
+      { h: 'Week 2: a bit more running', items: [
+        '5 minutes of brisk walking.',
+        '8 times: 1 minute 30 of running, then 1 minute 30 of walking.',
+        '5 minutes of walking to finish.',
+        'If week 1 felt hard, repeat it: nobody is timing you.' ] },
+      { h: 'The mistakes we all make', items: [
+        'Starting too fast: after 3 minutes you are out of breath and think you’re not made for this.',
+        'Running every day to “catch up”. Muscles and tendons adapt while you rest.',
+        'Comparing yourself to someone who has run for years.',
+        'Watching the pace. At the start, only effort matters.' ] },
+      { h: 'What is normal, what is not', items: [
+        'Normal: being out of breath, heavy legs, soreness for 24 to 48 hours.',
+        'Watch out: a localised pain that comes back every run. Walk, rest for a few days.',
+        'Stop and see someone: sharp pain, chest pain, dizziness, feeling faint.' ] }
+    ],
+    warn: 'If you have been inactive for a long time, are over 40, or have any doubt about your health, get medical advice before starting.' },
+  restart: { label: 'Restarting after a break', title: 'Restarting after a break',
+    intro: 'Breathing and muscles come back faster than tendons. The restart depends on the length of the break, not on what you used to run.',
+    blocks: [
+      { h: 'According to the length of the break (guidelines)', items: [
+        'Less than 2 weeks: restart at about 80% of your usual volume, no intervals.',
+        '2 to 4 weeks: 60 to 70% of the volume, easy runs only.',
+        '1 to 3 months: restart like week 3 of a beginner plan, alternating walking and running.',
+        'More than 3 months: treat yourself as a beginner and follow “First steps”.' ] },
+      { h: 'The first week', items: [
+        'Three easy runs, never two days in a row.',
+        'No intervals, no hills, no long run.',
+        'Finish each run wanting to do another one. That is the right dose.' ] },
+      { h: 'The next four weeks', items: [
+        'Increase volume by 10% at most from one week to the next.',
+        'Bring back the long run first, and only then the fast session.',
+        'After 4 weeks, plan a lighter week.' ] },
+      { h: 'After an injury or an illness', items: [
+        'Restart only with the agreement of a doctor or physio, especially after pain or a fever.',
+        'Begin with walking, then alternate walking and running.',
+        'Pain that appears during the run or grows the next day: stop and see someone.' ] },
+      { h: 'Signs that you should slow down', items: [
+        'The earlier pain comes back.',
+        'Unusual tiredness or disturbed sleep.',
+        'A resting heart rate higher than usual for several mornings.' ] }
+    ],
+    warn: 'These guidelines are general. After a long break, an accident or an illness, the advice of a health professional comes before any rule.' },
   warmup: { label: 'Warm-up and mobility', title: 'Warm-up and mobility',
     intro: 'Five to ten minutes are enough to prepare the joints, gently raise body temperature and make the first kilometres more pleasant.',
     blocks: [

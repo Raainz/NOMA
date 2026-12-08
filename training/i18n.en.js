@@ -194,6 +194,9 @@ window.NOMA_UI_EN = {
   'Pour cet objectif, il faut déjà courir régulièrement.': 'For this goal, you must already run regularly.',
   'Distance de votre trail (km, entre 10 et 45)': 'Distance of your trail race (km, between 10 and 45)', 'Distance de votre ultra (km, entre 46 et 200)': 'Distance of your ultra (km, between 46 and 200)',
   'Entrez une distance entre {0} et {1} km, ou laissez vide.': 'Enter a distance between {0} and {1} km, or leave empty.',
+  'Pourquoi': 'Why', 'Comment': 'How', 'Choisir une rubrique': 'Choose a section', 'Lancer la routine': 'Start the routine', 'Échauffement guidé': 'Guided warm-up', 'Circuit guidé': 'Guided circuit',
+  '{0} exercices · environ {1} min': '{0} exercises · about {1} min', 'Exercice {0} sur {1}': 'Exercise {0} of {1}', 'Routine terminée.': 'Routine finished.', 'Bien joué. Hydratez-vous et passez à la suite.': 'Well done. Drink some water and move on.',
+  'Recommencer': 'Start again', 'Pause': 'Pause', 'Reprendre': 'Resume', 'Passer': 'Skip', 'Arrêter': 'Stop',
   'Mentions légales': 'Legal notice',
   'Informations légales et traitement de vos données.': 'Legal information and how your data is handled.',
   '© WikiRun by NOMA': '© WikiRun by NOMA'

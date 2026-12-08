@@ -125,7 +125,7 @@
     muscle: '<circle cx="8" cy="5.500" r="2.500"/><path d="M5.500 7 4 17c-.2 1.500.8 3 2.500 3H16c3 0 4.500-2.500 4-5.500-.5-3.500-3.500-6.500-7-5.500l-2.500.7V8"/><path d="M11 15c1.500 1.200 3.500 1 5-.5"/>',
     body: '<circle cx="12" cy="5" r="2"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 10l5-2 5 2"/>'
   };
-  var BODYICON = { nutrition: GEARICON_BOTTLE(), injury: IC.bandage, strength: IC.muscle, heat: IC.sun, warmup: IC.body };
+  var BODYICON = { 'first-steps': IC.train, restart: IC.plan, nutrition: GEARICON_BOTTLE(), injury: IC.bandage, strength: IC.muscle, heat: IC.sun, warmup: IC.body };
   function GEARICON_BOTTLE() { return '<path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 12h8"/>'; }
   var GEARICON = {
     foot: '<path d="M7 20h10M8 20V9a4 4 0 0 1 8 0v11"/>', shirt: IC.shirt, short: '<path d="M5 5h14l1 14h-6l-2-7-2 7H4z"/>', legging: '<path d="M7 3h10l1 18h-4l-2-12-2 12H6z"/>',
@@ -373,19 +373,82 @@
     return root;
   }
 
+  var TOPO = '<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 330C90 290 150 350 260 310S440 210 540 250 720 310 840 240"/><path d="M-20 290C100 246 160 306 268 268S446 172 546 210 722 266 840 200"/><path d="M-20 250C110 202 170 262 276 226S452 134 552 170 724 222 840 160"/><path d="M-20 210C120 158 180 218 284 184S458 96 558 130 726 178 840 120"/></g>';
+  var CAT_COLOR = { base: '#9CC8D8', cardio: '#FF704F', physio: '#B9F34A', load: '#D99A42' };
+  /* En-tête sombre des fiches : fond carbone, courbes de niveau, trait de couleur. */
+  function dhero(title, lead, opts) {
+    opts = opts || {};
+    var inner = h('div', { class: 'wrap wrap--read dhero__in' });
+    if (opts.back) inner.appendChild(h('a', { href: route(opts.back[0]), class: 'back back--light' }, [svg(IC.back, 'back__ico'), opts.back[1]]));
+    if (opts.eyebrow) inner.appendChild(h('p', { class: 'dhero__e', text: opts.eyebrow }));
+    inner.appendChild(h('h1', { text: title, id: 'page-title', tabindex: '-1' }));
+    if (lead) inner.appendChild(h('p', { class: opts.big ? 'dhero__lead dhero__lead--big' : 'dhero__lead', text: lead }));
+    if (opts.extra) inner.appendChild(opts.extra);
+    return h('header', { class: 'dhero', style: opts.color ? '--acc:' + opts.color : null }, [h('svg', { class: 'dhero__topo', viewBox: '0 0 800 400', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', html: TOPO }), inner]);
+  }
+  /* Routine guidée : un exercice à la fois, avec compte à rebours. */
+  function routinePlayer(label, steps, secs) {
+    var box = h('section', { class: 'rt' });
+    var timer = null;
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function idle() {
+      stop(); box.textContent = '';
+      box.appendChild(h('div', { class: 'rt__idle' }, [
+        h('div', {}, [h('strong', { text: label }), h('span', { text: F('{0} exercices · environ {1} min', steps.length, Math.max(1, Math.round(steps.length * (secs + 5) / 60))) })]),
+        h('button', { type: 'button', class: 'btn btn--primary btn--small', text: 'Lancer la routine', onclick: function () { run(0); } })
+      ]));
+    }
+    function run(i) {
+      stop(); box.textContent = '';
+      if (i >= steps.length) {
+        box.appendChild(h('div', { class: 'rt__done' }, [h('strong', { text: 'Routine terminée.' }), h('span', { text: 'Bien joué. Hydratez-vous et passez à la suite.' }), h('button', { type: 'button', class: 'btn btn--small', text: 'Recommencer', onclick: idle })]));
+        try { if (navigator.vibrate) navigator.vibrate([80, 60, 80]); } catch (e) { /* ignoré */ }
+        return;
+      }
+      var s = steps[i], left = secs, paused = false;
+      var num = h('span', { class: 'rt__n', text: String(left) });
+      var ring = h('i', { class: 'rt__bar' });
+      var pauseBtn = h('button', { type: 'button', class: 'btn btn--small', text: 'Pause', onclick: function () { paused = !paused; pauseBtn.textContent = T(paused ? 'Reprendre' : 'Pause'); } });
+      box.appendChild(h('div', { class: 'rt__run' }, [
+        h('p', { class: 'rt__step', text: F('Exercice {0} sur {1}', i + 1, steps.length) }),
+        h('h3', { text: s.t }), h('p', { class: 'rt__d', text: s.d || '' }),
+        h('div', { class: 'rt__clock', role: 'timer', 'aria-live': 'off' }, [num, h('small', { text: 's' })]),
+        h('div', { class: 'rt__track' }, [ring]),
+        h('div', { class: 'row-actions' }, [pauseBtn, h('button', { type: 'button', class: 'btn btn--small', text: 'Passer', onclick: function () { run(i + 1); } }), h('button', { type: 'button', class: 'btn btn--small', text: 'Arrêter', onclick: idle })])
+      ]));
+      requestAnimationFrame(function () { ring.style.transition = 'width ' + secs + 's linear'; ring.style.width = '100%'; });
+      timer = setInterval(function () {
+        if (!document.body.contains(box)) { stop(); return; }
+        if (paused) { ring.style.transition = 'none'; ring.style.width = ((secs - left) / secs * 100) + '%'; return; }
+        left--; num.textContent = String(Math.max(left, 0));
+        if (left <= 0) { try { if (navigator.vibrate) navigator.vibrate(120); } catch (e) { /* ignoré */ } run(i + 1); }
+      }, 1000);
+    }
+    idle();
+    return box;
+  }
+
   function viewTerm(id) {
     var t = byId(TERMS, id); if (!t) return notFound();
     see('term:' + id); track('term_open', id);
-    var i = TERMS.indexOf(t), root = h('div', { class: 'view wrap wrap--read' });
-    root.appendChild(head(t.title, null, { back: [['comprendre', 'glossaire'], 'Glossaire'], eyebrow: byId(CATS, t.cat).label }));
-    root.appendChild(h('p', { class: 'def', text: t.def }));
-    root.appendChild(section('Pourquoi c’est important', [h('p', { text: t.why })]));
-    root.appendChild(section('Comment le mesurer', [h('p', { text: t.how })]));
-    root.appendChild(h('p', { class: 'tip' }, [h('strong', { text: 'À savoir : ' }), t.tip]));
-    var rel = TERMS.filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 3);
-    if (rel.length) root.appendChild(section('Dans la même famille', [h('div', { class: 'stack' }, rel.map(function (r) { return card(['comprendre', 'glossaire', r.id], null, r.title, null); }))]));
+    var i = TERMS.indexOf(t), root = h('div', { class: 'view' });
+    root.appendChild(dhero(t.title, t.def, { back: [['comprendre', 'glossaire'], 'Glossaire'], eyebrow: byId(CATS, t.cat).label, color: CAT_COLOR[t.cat], big: true }));
+    var body = h('div', { class: 'wrap wrap--read tbody' });
+    var tabs = [['why', 'Pourquoi', t.why], ['how', 'Comment', t.how], ['tip', 'À savoir', t.tip]];
+    var panel = h('div', { class: 'tpanel', role: 'tabpanel', 'aria-live': 'polite' });
+    var bar = h('div', { class: 'seg seg--t', role: 'tablist', 'aria-label': 'Choisir une rubrique' });
+    function show(k) {
+      Array.prototype.forEach.call(bar.children, function (b) { var on = b.dataset.k === k; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+      var tb = tabs.filter(function (x) { return x[0] === k; })[0];
+      panel.textContent = ''; panel.appendChild(h('p', { text: tb[2] }));
+    }
+    tabs.forEach(function (tb) { bar.appendChild(h('button', { type: 'button', role: 'tab', 'data-k': tb[0], text: tb[1], onclick: function () { show(tb[0]); } })); });
+    body.appendChild(bar); body.appendChild(panel); show('why');
+    var rel = TERMS.filter(function (x) { return x.cat === t.cat && x.id !== t.id; }).slice(0, 4);
+    if (rel.length) body.appendChild(h('section', { class: 'blk' }, [h('h2', { text: 'Dans la même famille' }), h('div', { class: 'rail rail--chips' }, rel.map(function (r) { return h('a', { class: 'chip chip--dark', href: route(['comprendre', 'glossaire', r.id]), text: r.title.split(' — ')[0].split(' (')[0] }); }))]));
     var pv = TERMS[i - 1], nx = TERMS[i + 1];
-    root.appendChild(pager(pv && [['comprendre', 'glossaire', pv.id], pv.title], nx && [['comprendre', 'glossaire', nx.id], nx.title]));
+    body.appendChild(pager(pv && [['comprendre', 'glossaire', pv.id], pv.title], nx && [['comprendre', 'glossaire', nx.id], nx.title]));
+    root.appendChild(body);
     return root;
   }
 
@@ -971,9 +1034,15 @@
   function viewBody(id) {
     var b = byId(BODY, id); if (!b) return notFound();
     see('body:' + id); track('body_view', id);
-    var i = BODY.indexOf(b), root = h('div', { class: 'view wrap wrap--read' });
-    root.appendChild(head(b.title, b.intro, { back: [['preparer', 'corps'], 'Corps'] }));
+    var i = BODY.indexOf(b), page = h('div', { class: 'view' }), root = h('div', { class: 'wrap wrap--read tbody' });
+    page.appendChild(dhero(b.title, b.intro, { back: [['preparer', 'corps'], 'Corps'], eyebrow: 'Se préparer', color: b.id === 'heat' ? '#D99A42' : b.id === 'injury' ? '#FF704F' : b.id === 'nutrition' ? '#B9F34A' : '#9CC8D8' }));
+    page.appendChild(root);
     root.appendChild(photo('body-' + b.id, b.title, 'ph--hero'));
+    var RT = { warmup: 30, strength: 40 };
+    if (RT[b.id]) {
+      var grp = ((window.NOMA_MEDIA || {})[b.id] || [])[0];
+      if (grp) root.appendChild(routinePlayer(b.id === 'warmup' ? 'Échauffement guidé' : 'Circuit guidé', grp.cards.map(function (c) { return { t: LANG === 'en' ? c.en[0] : c.t, d: LANG === 'en' ? c.en[1] : c.d }; }), RT[b.id]));
+    }
     b.blocks.forEach(function (bl, bi) {
       if (b.id === 'injury' && bi === 0) {
         root.appendChild(rail(bl.h, bl.items.map(function (it, n) { var k = it.search(/\s?:\s/), t = it.slice(0, k < 0 ? it.length : k), d = k < 0 ? '' : it.slice(k).replace(/^\s?:\s/, ''), m = t.match(/^(.*?)\s*\((.*)\)$/); if (m) { t = m[1]; d = m[2].charAt(0).toUpperCase() + m[2].slice(1) + '. ' + d; } return { img: 'body-injury-card-' + n, t: t, d: d }; })));
@@ -989,7 +1058,7 @@
     root.appendChild(warn(b.warn));
     var pv = BODY[i - 1], nx = BODY[i + 1];
     root.appendChild(pager(pv && [['preparer', 'corps', pv.id], pv.label], nx && [['preparer', 'corps', nx.id], nx.label]));
-    return root;
+    return page;
   }
 
   var shoeAns = {};
