@@ -110,3 +110,26 @@ Pour les refaire après une modification du site : `node promo/record.js all <ur
 - Part qui génère un plan (événement `plan_generated`).
 - Inscriptions « prévenez-moi du lancement ».
 - Le commentaire qui revient le plus : c’est le prochain script.
+
+---
+
+## Modèle « texte animé » (inspiré d'un Reel de référence de 85 s) — version courte ≈ 30 s
+
+**Ce qu'on garde de la référence** : fond sombre, un gros titre blanc/jaune par plan (3 à 5 mots), un visuel animé simple par plan (jauge, barre, personnage, mur), un seul message, lisible sans le son.
+**Ce qu'on coupe** : les 2 chapitres (J0→J21 + « ça dépend »), les 12+ plans. Ici : **1 idée, 6 plans, 4 à 6 s chacun**.
+
+### Exemple : « 80 % de tes sorties devraient être faciles » (script 3)
+
+| Plan | Durée | Titre à l'écran | Visuel animé |
+|---|---|---|---|
+| 1 | 0–4 s | **COURIR VITE, TOUT LE TEMPS ?** | Jauge d'allure qui reste dans le rouge |
+| 2 | 4–9 s | **ÇA NE FAIT PAS PROGRESSER** | La jauge « forme » stagne à 35 %, fatigue qui monte |
+| 3 | 9–16 s | **4 SORTIES FACILES** | Semaine en 7 cases : 4 vertes (facile) |
+| 4 | 16–21 s | **1 SÉANCE EXIGEANTE** | Une case orange s'allume |
+| 5 | 21–26 s | **FACILE = TU PEUX PARLER** | Bonhomme qui court, bulle de dialogue |
+| 6 | 26–30 s | **TON PLAN INDICATIF** + « Lien en bio » | Logo NOMA · WikiRun |
+
+- **Voix off (facultative)** : « Courir vite tout le temps ne te fait pas progresser. Vise environ quatre sorties faciles pour une séance exigeante. Facile, c'est quand tu peux parler en phrases entières. »
+- **Mention à l'écran (plan 6, petit)** : « Repère courant, pas une règle. Plan indicatif. »
+- **Style** : mêmes couleurs que le site (fond #141916, vert #B9F34A, corail #FF704F), police Plus Jakarta Sans, un « cut » toutes les 4–6 s, aucun texte hors du tiers central pour éviter l'interface du réseau social.
+- **Réalisation** : à enregistrer comme les démos (`record.js`) ou à monter dans CapCut avec ces 6 cartons.
