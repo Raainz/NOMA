@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#141916;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#F5F1E8}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .4s;padding:0 70px}
+.scene.on{opacity:1}
+.title{position:absolute;left:70px;right:70px;top:300px;text-align:center}
+.title span{display:inline-block;background:#F5F1E8;color:#141916;font-weight:800;font-size:92px;line-height:1.08;padding:14px 34px;border-radius:22px;transform:rotate(-1.5deg);animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.title.g span{background:#B9F34A}.title.c span{background:#FF704F;color:#141916}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.vis{position:absolute;left:70px;right:70px;top:760px;height:700px;display:flex;align-items:center;justify-content:center}
+.sub{position:absolute;left:70px;right:70px;top:1500px;text-align:center;font-size:48px;font-weight:700;color:rgba(245,241,232,.8)}
+/* 1 calendar */
+.week{display:flex;gap:16px}.day{width:122px;height:170px;border-radius:24px;background:#222a25;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;font-size:40px;font-weight:700;color:#8a938d}
+.day.run{background:#B9F34A;color:#141916;animation:up .6s both}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+/* 2 gauge */
+.bar{width:100%}.bar .lab{font-size:44px;font-weight:700;margin-bottom:22px}
+.track{height:56px;border-radius:28px;background:#222a25;overflow:hidden}.fill{height:100%;border-radius:28px;background:#B9F34A;width:0}
+.a .fill{animation:f1 3.5s .3s forwards}@keyframes f1{to{width:35%}}
+/* 3 intervals */
+.seq{display:flex;flex-direction:column;gap:30px;width:100%}
+.row{display:flex;gap:10px;height:90px}
+.blk{border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;opacity:0;animation:in .4s forwards}
+.blk.r{background:#B9F34A;color:#141916;flex:1}.blk.w{background:#2d3730;color:#F5F1E8;flex:2}
+@keyframes in{from{opacity:0;transform:scaleY(.2)}to{opacity:1}}
+.big{font-size:180px;font-weight:800;color:#B9F34A;text-align:center;line-height:1}
+.big small{display:block;font-size:48px;color:#F5F1E8;font-weight:700;margin-top:14px}
+/* 5 loop */
+.loop{font-size:260px;animation:spin 3s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(-360deg)}}
+.bub{background:#F5F1E8;color:#141916;font-size:52px;font-weight:800;padding:30px 44px;border-radius:40px 40px 40px 8px;margin-top:40px;text-align:center}
+/* outro */
+.out{background:#F5F1E8;color:#141916;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.out b{font-size:130px;letter-spacing:.3em;margin-right:-.3em}.out i{width:120px;height:10px;border-radius:5px;background:#FF704F}
+.out em{font-style:normal;font-size:56px;font-weight:700;color:#5A615C}
+.cta{margin-top:60px;background:#141916;color:#B9F34A;font-size:60px;font-weight:800;padding:30px 56px;border-radius:30px}
+.mini{position:absolute;bottom:90px;left:70px;right:70px;text-align:center;font-size:32px;color:#5A615C;font-weight:700}
+</style></head><body>
+<div id="s1" class="scene"><div class="title"><span>TA 1RE SEMAINE DE COURSE</span></div>
+ <div class="vis"><div class="week"><div class="day run" style="animation-delay:.6s">L</div><div class="day">M</div><div class="day run" style="animation-delay:1.1s">M</div><div class="day">J</div><div class="day">V</div><div class="day run" style="animation-delay:1.6s">S</div><div class="day">D</div></div></div>
+ <div class="sub">3 sorties · 1 jour de repos entre chaque</div></div>
+<div id="s2" class="scene"><div class="title g"><span>PAS BESOIN D’ÊTRE EN FORME</span></div>
+ <div class="vis"><div class="bar a"><div class="lab">Ton allure de départ</div><div class="track"><div class="fill"></div></div><div class="lab" style="margin-top:26px;color:#B9F34A">Plus doucement que tu ne le penses</div></div></div></div>
+<div id="s3" class="scene"><div class="title c"><span>1 MIN COURSE, 2 MIN MARCHE</span></div>
+ <div class="vis"><div class="seq"><div class="row" id="r1"></div><div class="row" id="r2"></div></div></div>
+ <div class="sub">× 6 · environ 30 minutes</div></div>
+<div id="s4" class="scene"><div class="title"><span>LE TEST DE LA PAROLE</span></div>
+ <div class="vis" style="flex-direction:column"><div class="bub">« Je peux dire une phrase entière »</div><div class="big" style="margin-top:50px;font-size:150px">✓<small>alors c’est bon</small></div></div>
+ <div class="sub">Sinon : ralentis ou marche</div></div>
+<div id="s5" class="scene"><div class="title g"><span>TROP DUR ? REFAIS-LA</span></div>
+ <div class="vis"><div class="loop">↻</div></div><div class="sub">Personne ne te chronomètre</div></div>
+<div id="s6" class="scene out"><b>NOMA</b><i></i><em>WikiRun</em><div style="font-size:54px;font-weight:700;margin-top:50px;text-align:center">Premiers pas :<br>tes deux premières semaines</div><div class="cta">Le guide complet · lien en bio</div>
+ <div class="mini">Contenu informatif, pas un avis médical. Avis médical conseillé si longue inactivité.</div></div>
+<script>
+const r1=document.getElementById('r1'),r2=document.getElementById('r2');
+function seq(){[r1,r2].forEach(r=>r.innerHTML='');let d=0;for(let i=0;i<6;i++){const row=i<3?r1:r2;
+ row.insertAdjacentHTML('beforeend',`<div class="blk r" style="animation-delay:${d}s">1′</div><div class="blk w" style="animation-delay:${d+.25}s">2′</div>`);d+=.9}}
+const T=[[0,'s1'],[4000,'s2'],[9000,'s3'],[17500,'s4'],[22500,'s5'],[26500,'s6']];
+window.start=()=>{seq();T.forEach(([t,id],i)=>{setTimeout(()=>{document.querySelectorAll('.scene').forEach(e=>e.classList.remove('on'));const e=document.getElementById(id);e.classList.add('on');e.querySelectorAll('.title span,.day,.fill,.blk').forEach(n=>{n.style.animation='none';n.offsetHeight;n.style.animation=''})},t)});};
+</script></body></html>
