@@ -1,0 +1,64 @@
+[
+{"id":"01-je-demarre","name":"Je démarre","sub":"Parcours · 6 étapes · 20 min","warn":"Contenu informatif, pas un avis médical.","scenes":[
+ {"t":"30 MIN SANS T’ARRÊTER ?","c":"w","vis":{"type":"big","text":"6","small":"étapes · 20 min de lecture"},"vo":"Courir trente minutes sans t'arrêter, c'est possible. Le parcours Je démarre te guide en six étapes."},
+ {"t":"LES 6 ÉTAPES","c":"g","vis":{"type":"list","items":["Allure : le mot de tout le monde","Doser l’effort sans montre","Le footing de base","Plan 5 km en 8 semaines","Choisir ses chaussures","Échauffement de 5 minutes"]},"vo":"Comprendre l'allure. Doser l'effort sans montre. Faire ton footing de base. Suivre un plan de huit semaines. Choisir tes chaussures. Et t'échauffer cinq minutes."},
+ {"t":"LE TEST DE LA PAROLE","c":"w","vis":{"type":"bubble","text":"« Je peux dire une phrase entière »","check":"alors c’est bon"},"sub":"Sinon : ralentis ou marche","vo":"Pas besoin de montre : si tu peux parler en phrases entières, tu cours à la bonne allure."},
+ {"t":"PLAN 5 KM","c":"c","vis":{"type":"big","text":"8 sem.","small":"3 sorties par semaine · de la marche à la course"},"vo":"Le plan cinq kilomètres t'emmène de la marche à la course en huit semaines, avec trois sorties par semaine."}
+]},
+{"id":"02-premier-10km","name":"Mon premier 10 km","sub":"Parcours · 6 étapes · 25 min","warn":"Contenu informatif, pas un avis médical.","scenes":[
+ {"t":"DE 5 À 10 KM","c":"w","vis":{"type":"big","text":"10 km","small":"sereinement"},"vo":"Passer de cinq à dix kilomètres sans te brûler : voici le parcours."},
+ {"t":"LA RÈGLE DES 10 %","c":"g","vis":{"type":"bar","label":"Volume d’une semaine à l’autre","pct":10,"cap":"+10 % au maximum","max":30},"vo":"Ne dépasse pas dix pour cent d'augmentation de ton volume d'une semaine à l'autre."},
+ {"t":"SORTIE LONGUE ET TEMPO","c":"c","vis":{"type":"list","items":["La sortie longue construit l’endurance","Le tempo apprend à tenir l’effort"]},"vo":"Comprends à quoi servent la sortie longue et le tempo."},
+ {"t":"PLAN 10 KM","c":"w","vis":{"type":"big","text":"8 sem.","small":"4 sorties par semaine"},"vo":"Puis suis un plan de huit semaines, avec quatre sorties par semaine."},
+ {"t":"ARRIVE FRAIS","c":"g","vis":{"type":"list","items":["Nutrition et hydratation","Affûtage avant le jour J","Prévoir son temps de course"]},"vo":"Le parcours couvre aussi la nutrition, l'affûtage pour arriver frais le jour J, et la prévision de ton temps de course."}
+]},
+{"id":"03-comprendre-chiffres","name":"Comprendre mes chiffres","sub":"Parcours · 5 étapes · 20 min","warn":"Contenu informatif, pas un avis médical.","scenes":[
+ {"t":"TA MONTRE T’EN DIT TROP","c":"w","vis":{"type":"big","text":"?","small":"lesquels comptent vraiment"},"vo":"Ta montre affiche des dizaines de chiffres. Lesquels comptent vraiment ?"},
+ {"t":"LES 4 À COMPRENDRE","c":"g","vis":{"type":"list","items":["Temps écoulé ou en mouvement","Fréquence cardiaque et zones","VMA, seuil, VO2max","Calculer ses allures"]},"vo":"Temps écoulé ou temps en mouvement. Fréquence cardiaque et zones. V M A, seuil et V O deux max. Puis calculer tes allures."},
+ {"t":"20 MIN DE LECTURE","c":"c","vis":{"type":"big","text":"20 min","small":"et un quiz pour tester tes acquis"},"vo":"Vingt minutes de lecture, et un quiz pour tester ce que tu as retenu."}
+]},
+{"id":"04-premiers-pas","name":"Premiers pas : tes deux premières semaines","sub":"Guide · Préparer son corps","warn":"Avis médical conseillé si longue inactivité, plus de 40 ans ou doute sur ta santé.","scenes":[
+ {"t":"TA 1RE SEMAINE DE COURSE","c":"w","vis":{"type":"week","days":[0,2,5]},"sub":"3 sorties · 1 jour de repos entre chaque","vo":"Tu débutes ? Voici ta première semaine de course : trois sorties, avec un jour de repos entre chaque."},
+ {"t":"PAS BESOIN D’ÊTRE EN FORME","c":"g","vis":{"type":"bar","label":"Ton allure de départ","pct":35,"cap":"Plus doucement que tu ne le penses","max":100},"vo":"Pour commencer, il ne faut pas être en forme. Il faut partir plus doucement que tu ne le penses."},
+ {"t":"1 MIN COURSE, 2 MIN MARCHE","c":"c","vis":{"type":"blocks","n":6,"a":"1′","b":"2′"},"sub":"× 6 · environ 30 minutes","vo":"Six fois : une minute de course très lente, puis deux minutes de marche. Environ trente minutes en tout."},
+ {"t":"LE TEST DE LA PAROLE","c":"w","vis":{"type":"bubble","text":"« Je peux dire une phrase entière »","check":"alors c’est bon"},"sub":"Sinon : ralentis ou marche","vo":"Si tu peux dire une phrase entière, c'est bon. Sinon, ralentis ou marche."},
+ {"t":"TROP DUR ? REFAIS-LA","c":"g","vis":{"type":"loop"},"sub":"Personne ne te chronomètre","vo":"Si la semaine t'a paru dure, refais-la. Personne ne te chronomètre."}
+]},
+{"id":"05-reprendre-pause","name":"Reprendre après une pause","sub":"Guide · Préparer son corps","warn":"Après blessure ou maladie, l’avis d’un professionnel de santé prime.","scenes":[
+ {"t":"TU REPRENDS ? RALENTIS.","c":"w","vis":{"type":"big","text":"↺","small":"le souffle revient vite, les tendons moins"},"vo":"Tu reprends après une pause ? Le souffle revient vite, mais les tendons ont besoin de plus de temps."},
+ {"t":"SELON TA PAUSE","c":"g","vis":{"type":"list","items":["Moins de 2 semaines : 80 % du volume","2 à 4 semaines : 60 à 70 %","1 à 3 mois : comme un plan débutant","Plus de 3 mois : repars de zéro"]},"vo":"Moins de deux semaines : environ quatre-vingts pour cent de ton volume. Deux à quatre semaines : soixante à soixante-dix pour cent. Un à trois mois : comme un plan débutant. Au-delà de trois mois, repars de zéro."},
+ {"t":"SEMAINE 1","c":"c","vis":{"type":"list","items":["3 sorties faciles","Jamais 2 jours de suite","Ni fractionné, ni côtes"]},"vo":"La première semaine : trois sorties faciles, jamais deux jours de suite. Ni fractionné, ni côtes."},
+ {"t":"FINIS AVEC L’ENVIE","c":"w","vis":{"type":"big","text":"+1","small":"encore une sortie ? Alors le dosage est bon"},"vo":"Termine chaque sortie avec l'envie d'en refaire une. C'est le bon dosage."}
+]},
+{"id":"06-echauffement","name":"Échauffement et mobilité","sub":"Guide · Préparer son corps","warn":"Évite les étirements longs avant une séance exigeante.","scenes":[
+ {"t":"5 MIN AVANT DE COURIR","c":"w","vis":{"type":"big","text":"5 min","small":"pour des premiers kilomètres plus agréables"},"vo":"Cinq minutes avant de courir rendent les premiers kilomètres bien plus agréables."},
+ {"t":"AVANT LA SORTIE","c":"g","vis":{"type":"list","items":["Marche rapide : 3 min","Cercles de chevilles et de hanches","Fentes marchées : 8 par jambe","Montées de genoux : 2 × 15 s","3 lignes droites de 15 s"]},"vo":"Trois minutes de marche rapide. Des cercles de chevilles et de hanches. Huit fentes marchées par jambe. Des montées de genoux. Et trois lignes droites progressives."},
+ {"t":"APRÈS LA SORTIE","c":"c","vis":{"type":"list","items":["Marche de retour : 3 à 5 min","Étirements doux : 20 à 30 s"]},"vo":"Après la sortie, marche trois à cinq minutes, puis étire-toi doucement, sans douleur."}
+]},
+{"id":"07-renforcement","name":"Renforcement pour coureurs","sub":"Guide · Préparer son corps","warn":"Douleur vive pendant un exercice : arrête et demande conseil.","scenes":[
+ {"t":"COURIR NE SUFFIT PAS","c":"w","vis":{"type":"big","text":"15 min","small":"2 fois par semaine · sans matériel"},"vo":"Courir ne suffit pas. Quinze minutes, deux fois par semaine, sans matériel."},
+ {"t":"LE CIRCUIT","c":"g","vis":{"type":"list","items":["Squats","Fentes","Pont fessier","Montées sur pointes","Planche"]},"vo":"Squats, fentes, pont fessier, montées sur pointes de pieds et planche."},
+ {"t":"30 À 40 S PAR EXERCICE","c":"c","vis":{"type":"big","text":"2–3","small":"tours · 20 s de repos entre exercices"},"vo":"Trente à quarante secondes par exercice, vingt secondes de repos, et deux à trois tours."},
+ {"t":"QUALITÉ D’ABORD","c":"w","vis":{"type":"bar","label":"Progression","pct":15,"cap":"+1 répétition ou +5 s par semaine","max":100},"vo":"Qualité d'abord : mouvement lent et contrôlé. Ajoute une répétition ou cinq secondes par semaine, pas plus."}
+]},
+{"id":"08-nutrition","name":"Nutrition et hydratation","sub":"Guide · Préparer son corps","warn":"Repères informatifs. Régime particulier ou maladie : parle à un professionnel.","scenes":[
+ {"t":"QUOI MANGER AVANT ?","c":"w","vis":{"type":"big","text":"Avant","small":"pendant · après"},"vo":"Quoi manger avant, pendant et après une sortie ? Des repères simples."},
+ {"t":"AVANT","c":"g","vis":{"type":"list","items":["2 à 3 h avant : riz, pâtes, pain","30 à 60 min avant : banane, compote"]},"vo":"Deux à trois heures avant : un repas de glucides, comme du riz, des pâtes ou du pain. Trente à soixante minutes avant : une banane ou une compote, si tu en as besoin."},
+ {"t":"PENDANT","c":"c","vis":{"type":"list","items":["Moins de 60 min : de l’eau","Plus de 60 à 75 min : 30 à 60 g de glucides par heure"]},"vo":"Moins d'une heure : de l'eau suffit. Au-delà d'une heure, une heure un quart : trente à soixante grammes de glucides par heure."},
+ {"t":"APRÈS","c":"w","vis":{"type":"list","items":["Yaourt et fruits","Œufs et pain","Riz et poulet ou légumineuses"]},"vo":"Dans les une à deux heures qui suivent : glucides et protéines. Yaourt et fruits, œufs et pain, ou riz et poulet."},
+ {"t":"JAMAIS LE JOUR J","c":"g","vis":{"type":"big","text":"Teste","small":"à l’entraînement, jamais pour la 1re fois en course"},"vo":"Teste tout à l'entraînement, jamais pour la première fois le jour d'une course."}
+]},
+{"id":"09-chaleur","name":"Courir sous la chaleur","sub":"Guide · Préparer son corps","warn":"Confusion, malaise, absence de sueur : appelle les secours.","scenes":[
+ {"t":"30 °C : TU COURS ?","c":"w","vis":{"type":"big","text":"30 °C","small":"adapte ta sortie"},"vo":"Trente degrés dehors. Tu cours quand même ? Adapte ta sortie."},
+ {"t":"4 GESTES","c":"g","vis":{"type":"list","items":["Tôt le matin ou à la nuit tombée","Ralentis","Vêtements clairs et casquette","De l’eau sur le parcours"]},"vo":"Cours tôt le matin ou après le coucher du soleil. Ralentis. Porte des vêtements clairs et une casquette. Et prévois de l'eau."},
+ {"t":"RALENTIR, C’EST NORMAL","c":"c","vis":{"type":"big","text":"+15–30 s","small":"par kilomètre"},"vo":"Compter quinze à trente secondes de plus au kilomètre est normal."},
+ {"t":"10 À 14 JOURS","c":"w","vis":{"type":"big","text":"10–14 j","small":"pour que le corps s’adapte"},"vo":"Il faut dix à quatorze jours pour que le corps s'adapte à la chaleur."},
+ {"t":"SIGNAUX D’ALERTE","c":"c","vis":{"type":"cards","items":[{"c":"o","t":"Vertiges, nausées, frissons : on s’arrête, ombre, eau"},{"c":"r","t":"Confusion ou malaise : on appelle les secours"}]},"vo":"Vertiges, nausées, frissons malgré la chaleur : arrête-toi, mets-toi à l'ombre et bois. Confusion ou malaise : appelle les secours."}
+]},
+{"id":"10-blessures","name":"Prévenir les blessures","sub":"Guide · Préparer son corps","warn":"Informatif, pas un diagnostic. En cas de doute : médecin ou kiné.","scenes":[
+ {"t":"UNE DOULEUR QUI REVIENT","c":"w","vis":{"type":"big","text":"?","small":"la plupart viennent d’une charge qui monte trop vite"},"vo":"La plupart des douleurs de coureur viennent d'une charge qui augmente trop vite. Les reconnaître tôt aide beaucoup."},
+ {"t":"LES BONS RÉFLEXES","c":"g","vis":{"type":"list","items":["+10 % de volume par semaine, pas plus","Varie les surfaces et les chaussures","Du renforcement 2 fois par semaine","Dors : c’est le 1er outil de récupération"]},"vo":"Pas plus de dix pour cent de volume en plus par semaine. Varie les surfaces et les chaussures. Fais du renforcement deux fois par semaine. Et dors."},
+ {"t":"3 NIVEAUX","c":"c","vis":{"type":"cards","items":[{"c":"g","t":"Courbatures 24 à 48 h : normal"},{"c":"o","t":"Douleur qui revient à chaque sortie : repos"},{"c":"r","t":"Douleur vive, poitrine, malaise : on consulte"}]},"vo":"Des courbatures de vingt-quatre à quarante-huit heures : normal. Une douleur qui revient à chaque sortie : repose-toi. Une douleur vive, dans la poitrine, ou un malaise : on s'arrête et on consulte."},
+ {"t":"PLUS DE 1 À 2 SEMAINES ?","c":"w","vis":{"type":"big","text":"Consulte","small":"si ça persiste malgré le repos"},"vo":"Si une douleur persiste plus d'une à deux semaines malgré le repos, consulte."}
+]}
+]
