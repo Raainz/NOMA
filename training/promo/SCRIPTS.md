@@ -133,3 +133,46 @@ Pour les refaire après une modification du site : `node promo/record.js all <ur
 - **Mention à l'écran (plan 6, petit)** : « Repère courant, pas une règle. Plan indicatif. »
 - **Style** : mêmes couleurs que le site (fond #141916, vert #B9F34A, corail #FF704F), police Plus Jakarta Sans, un « cut » toutes les 4–6 s, aucun texte hors du tiers central pour éviter l'interface du réseau social.
 - **Réalisation** : à enregistrer comme les démos (`record.js`) ou à monter dans CapCut avec ces 6 cartons.
+
+---
+
+## Promouvoir les guides de WikiRun — 10 guides, 10 Reels de ≈ 30 s
+
+**Principe** : 1 guide = 1 Reel = 1 promesse concrète + 1 chiffre/geste utile *dans la vidéo* (la valeur est donnée tout de suite), puis « le guide complet, lien en bio ». Même gabarit que le modèle « texte animé » ci-dessus : 6 plans, titres de 3 à 5 mots, sans son.
+**CTA unique** : « Lis le guide (lien en bio) ». Un lien profond par guide, pas la page d'accueil.
+**Rythme conseillé** : 3 Reels par semaine pendant 3 semaines + 1 récap. Reposter les 2 meilleurs en carrousel (1 carte par plan).
+
+### Les parcours de lecture (3)
+
+| Guide | Hook (plan 1) | Idée du Reel | Temps de lecture |
+|---|---|---|---|
+| **Je démarre** — courir 30 min sans s'arrêter | « 30 MIN SANS T'ARRÊTER ? » | Barre de progression marche/course qui se remplit sur 8 semaines | 20 min |
+| **Mon premier 10 km** — de 5 à 10 km sereinement | « DE 5 À 10 KM » | Une jauge de distance qui monte de 10 % par semaine, sans zone rouge | 25 min |
+| **Comprendre mes chiffres** — lire sa montre | « TA MONTRE T'EN DIT TROP » | Écran de montre dont 5 chiffres se barrent, 2 restent (allure facile, régularité) | 20 min |
+
+### Les guides « Préparer son corps » (7)
+
+| Guide | Hook (plan 1) | Le geste/chiffre donné dans la vidéo | Vigilance |
+|---|---|---|---|
+| **Premiers pas** (2 premières semaines) | « TA 1RE SEMAINE DE COURSE » | S1 : 6 × (1 min course + 2 min marche), 3 sorties | Avis médical si longue inactivité ou > 40 ans |
+| **Reprendre après une pause** | « TU REPRENDS ? RALENTIS. » | Reprendre plus bas que là où tu t'es arrêté, répéter une semaine si dure | ⚠ relecture pro |
+| **Échauffement et mobilité** | « 5 MIN AVANT DE COURIR » | Séquence de 3 mouvements animés (bonhomme) | — |
+| **Renforcement pour coureurs** | « COURIR NE SUFFIT PAS » | 3 exercices courts, 2 fois par semaine | ⚠ relecture pro |
+| **Nutrition et hydratation** | « QUOI MANGER AVANT ? » | Une assiette simple + un verre d'eau, sans régime | ⚠ pas de promesse santé |
+| **Courir sous la chaleur** | « 30 °C : TU COURS ? » | 4 gestes (tôt/tard, ralentir de 15-30 s/km, vêtements clairs, eau) puis signaux d'alerte | ⚠ sécurité : confusion/malaise = secours |
+| **Prévenir les blessures** | « UNE DOULEUR QUI REVIENT » | Normal vs à surveiller vs on s'arrête (3 cartes vert/orange/rouge) | ⚠ relecture pro, jamais de diagnostic |
+
+### Fil rouge de chaque Reel (modèle)
+1. **0–4 s** hook en question ou affirmation courte
+2. **4–9 s** le problème (visuel : jauge, mur, bonhomme qui hésite)
+3. **9–22 s** 2 ou 3 conseils, un par plan, un visuel par conseil
+4. **22–26 s** la nuance (« repère courant, pas une règle »)
+5. **26–30 s** CTA : « Le guide complet : lien en bio » + logo NOMA · WikiRun
+
+### Texte de publication type
+« [Titre du guide] en 30 secondes. Le guide complet, lisible en [N] min, est gratuit et sans compte : lien en bio. Contenu informatif, pas un avis médical. »
+
+### Pour que ça marche
+- Ajouter dans l'app un lien direct (ancre) par guide, à mettre dans la bio ou en lien de story.
+- Mesurer par vidéo : vues à 3 s (accroche), partages, clics vers le guide ; garder les 2 sujets qui font le plus de clics et les décliner.
+- Faire relire les guides marqués ⚠ par un coach ou un kiné avant publication.
