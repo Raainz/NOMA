@@ -232,7 +232,8 @@ async function record(browser, lang, key) {
   return out;
 }
 
-(async () => {
+module.exports = { OVERLAY, cap, tap, type, scroll, top, reveal, center, wait };
+if (require.main === module) (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const langs = langArg === 'all' ? ['fr', 'en'] : [langArg];
   const only = process.argv[5];
