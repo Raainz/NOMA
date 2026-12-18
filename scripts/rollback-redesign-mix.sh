@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Retour arrière de la refonte « Mix » (v1.1) : remet l'application, ses dépendances et la
-# documentation dans l'état du commit 8ba20c0 (dernier commit avant la refonte).
+# Retour arrière de la refonte « Mix » (v1.1) : remet l'application, le site d'entraînement,
+# les dépendances et la documentation dans l'état du commit 8ba20c0 (dernier commit avant la refonte).
 # Voir docs/REDESIGN_MIX.md, section « Retour arrière ».
 #
 # Utilisation :
@@ -62,6 +62,11 @@ RESTORE=(
   NOMA_UI_UX_Design_System_et_Prompt_Implementation.docx
   docs/MVP_SOCIAL_SPEC.md
   docs/P4_ADVANCED_INSIGHTS_SPEC.md
+  training/styles.css
+  training/app.js
+  training/index.html
+  training/README.md
+  training/promo/record.js
 )
 
 # Fichiers créés par la refonte, supprimés. docs/REDESIGN_MIX.md et ce script sont conservés

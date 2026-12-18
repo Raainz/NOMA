@@ -16,23 +16,23 @@ const OVERLAY = `(() => {
   if (window.__ui) return;
   const css = document.createElement('style');
   css.textContent = \`
-  #__fin{position:fixed;z-index:99998;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(185,243,74,.55);border:2px solid #B9F34A;box-shadow:0 2px 10px rgba(0,0,0,.25);left:50%;top:78%;opacity:0;transition:left .55s cubic-bezier(.3,.1,.2,1),top .55s cubic-bezier(.3,.1,.2,1),opacity .25s,transform .12s;pointer-events:none}
+  #__fin{position:fixed;z-index:99998;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,112,79,.45);border:2px solid #FF704F;box-shadow:0 2px 10px rgba(0,0,0,.25);left:50%;top:78%;opacity:0;transition:left .55s cubic-bezier(.3,.1,.2,1),top .55s cubic-bezier(.3,.1,.2,1),opacity .25s,transform .12s;pointer-events:none}
   #__fin.on{opacity:1} #__fin.down{transform:scale(.8)}
   .__rip{position:fixed;z-index:99997;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:4px solid #FF704F;opacity:.9;animation:__rip .6s ease-out forwards;pointer-events:none}
   @keyframes __rip{to{transform:scale(5);opacity:0}}
   #__cap{position:fixed;z-index:99999;left:16px;right:16px;bottom:108px;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
   #__cap.on{opacity:1;transform:none}
-  #__cap span{background:rgba(20,25,22,.94);color:#F5F1E8;font:600 17px/1.3 'Plus Jakarta Sans',Inter,system-ui,sans-serif;padding:12px 18px;border-radius:18px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:100%}
+  #__cap span{background:rgba(20,25,22,.94);color:#F5F1E8;font:700 17px/1.3 'Plus Jakarta Sans',Inter,system-ui,sans-serif;padding:12px 18px;border-radius:18px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:100%}
   #__card{position:fixed;inset:0;z-index:100000;background:#141916;color:#F5F1E8;display:flex;flex-direction:column;justify-content:center;padding:36px;gap:14px;opacity:0;pointer-events:none;transition:opacity .45s}
   #__card.on{opacity:1}
-  #__card .k{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#B9F34A}
+  #__card .k{font:500 13px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#9CC8D8}
   #__card .k:before{content:'';display:inline-block;width:26px;height:3px;border-radius:2px;background:#FF704F;margin-right:10px;vertical-align:middle}
   #__card h2:empty{display:none}
-  #__card h2{margin:0;color:#F5F1E8;font:700 36px/1.12 'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-.01em}
+  #__card h2{margin:0;color:#F5F1E8;font:800 38px/1.04 'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
   #__card p{margin:0;font:400 18px/1.45 Inter,system-ui,sans-serif;color:rgba(245,241,232,.78)}
   #__logo{position:fixed;inset:0;z-index:100000;background:#F5F1E8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .45s}
   #__logo.on{opacity:1}
-  #__logo b{font:700 46px/1 'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:.32em;margin-right:-.32em;color:#141916}
+  #__logo b{font:800 46px/1 'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:.32em;margin-right:-.32em;color:#141916}
   #__logo i{width:46px;height:4px;border-radius:2px;background:#FF704F}
   #__logo em{font:italic 500 17px Inter,system-ui,sans-serif;color:#5A615C;letter-spacing:.04em}
   #__card .w{margin-top:18px;font:italic 500 14px Inter,system-ui,sans-serif;color:rgba(245,241,232,.6)}\`;

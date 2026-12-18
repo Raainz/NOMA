@@ -285,7 +285,7 @@
     root.appendChild(h('section', { class: 'hero hero--search' }, [
       h('svg', { class: 'hero__topo', viewBox: '0 0 800 400', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', html: '<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 330C90 290 150 350 260 310S440 210 540 250 720 310 840 240"/><path d="M-20 290C100 246 160 306 268 268S446 172 546 210 722 266 840 200"/><path d="M-20 250C110 202 170 262 276 226S452 134 552 170 724 222 840 160"/><path d="M-20 210C120 158 180 218 284 184S458 96 558 130 726 178 840 120"/><path d="M-20 170C130 114 190 174 292 142S464 58 564 90 728 134 840 80"/></g>' }),
       h('div', { class: 'hero__in' }, [
-        h('p', { class: 'eyebrow eyebrow--light', text: 'Move with intent' }),
+        h('p', { class: 'eyebrow', text: 'Move with intent' }),
         h('h1', { id: 'page-title', tabindex: '-1', text: 'Le guide du coureur, sans prise de tête.' }),
         h('p', { class: 'hero__lead', text: 'Un mot, une séance, un plan : la réponse en quelques secondes.' }),
         homeSearch(),
@@ -375,12 +375,12 @@
   }
 
   var TOPO = '<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 330C90 290 150 350 260 310S440 210 540 250 720 310 840 240"/><path d="M-20 290C100 246 160 306 268 268S446 172 546 210 722 266 840 200"/><path d="M-20 250C110 202 170 262 276 226S452 134 552 170 724 222 840 160"/><path d="M-20 210C120 158 180 218 284 184S458 96 558 130 726 178 840 120"/></g>';
-  var CAT_COLOR = { base: '#9CC8D8', cardio: '#FF704F', physio: '#B9F34A', load: '#D99A42' };
-  /* En-tête sombre des fiches : fond carbone, courbes de niveau, trait de couleur. */
+  var CAT_COLOR = { base: '#9CC8D8', cardio: '#FF704F', physio: '#4C8F89', load: '#D99A42' };
+  /* En-tête des fiches : dégradé bleu ciel, courbes de niveau, trait de couleur de la famille. */
   function dhero(title, lead, opts) {
     opts = opts || {};
     var inner = h('div', { class: 'wrap wrap--read dhero__in' });
-    if (opts.back) inner.appendChild(h('a', { href: route(opts.back[0]), class: 'back back--light' }, [svg(IC.back, 'back__ico'), opts.back[1]]));
+    if (opts.back) inner.appendChild(h('a', { href: route(opts.back[0]), class: 'back' }, [svg(IC.back, 'back__ico'), opts.back[1]]));
     if (opts.eyebrow) inner.appendChild(h('p', { class: 'dhero__e', text: opts.eyebrow }));
     inner.appendChild(h('h1', { text: title, id: 'page-title', tabindex: '-1' }));
     if (lead) inner.appendChild(h('p', { class: opts.big ? 'dhero__lead dhero__lead--big' : 'dhero__lead', text: lead }));
@@ -520,7 +520,7 @@
     var err = h('p', { class: 'err', role: 'alert' }), out = h('div', { class: 'result' });
     box.appendChild(h('div', { class: 'row' }, [mx, rs])); box.appendChild(h('div', { class: 'row row--one' }, [age, est])); box.appendChild(err); box.appendChild(out);
     box.appendChild(h('p', { class: 'foot', text: 'Estimation par la formule de Tanaka (208 − 0,7 × âge) : l’écart individuel peut dépasser 10 bpm. Sans FC de repos, les zones sont un pourcentage de la FC max ; avec, elles utilisent la réserve cardiaque (méthode Karvonen).' }));
-    var Z = [['Zone 1 · Récupération', 0.5, 0.6, '#9CC8D8'], ['Zone 2 · Endurance', 0.6, 0.7, '#4C8F89'], ['Zone 3 · Tempo', 0.7, 0.8, '#B9F34A'], ['Zone 4 · Seuil', 0.8, 0.9, '#D99A42'], ['Zone 5 · Maximal', 0.9, 1, '#FF704F']];
+    var Z = [['Zone 1 · Récupération', 0.5, 0.6, '#9CC8D8'], ['Zone 2 · Endurance', 0.6, 0.7, '#4C8F89'], ['Zone 3 · Tempo', 0.7, 0.8, '#D99A42'], ['Zone 4 · Seuil', 0.8, 0.9, '#FF704F'], ['Zone 5 · Maximal', 0.9, 1, '#C94F45']];
     var mi = mx.querySelector('input'), ri = rs.querySelector('input'), ai = age.querySelector('input');
     function run() {
       var m = parseFloat(mi.value), r = ri.value.trim() === '' ? null : parseFloat(ri.value);
@@ -570,7 +570,7 @@
     { n: 9, l: 'Très dur', talk: 'Impossible de parler.', z: 'Zones 4 à 5', s: ['short', 'test'] },
     { n: 10, l: 'Maximal', talk: 'Tenable quelques secondes seulement.', z: 'Zone 5', s: ['strides', 'test'] }
   ];
-  var ZC = { 1: '#9CC8D8', 2: '#4C8F89', 3: '#B9F34A', 4: '#D99A42', 5: '#FF704F' };
+  var ZC = { 1: '#9CC8D8', 2: '#4C8F89', 3: '#D99A42', 4: '#FF704F', 5: '#C94F45' };
 
   function viewTrain(p) {
     var sub = p[1] || 'plan';
@@ -1308,7 +1308,7 @@
     var b = byId(BODY, id); if (!b) return notFound();
     see('body:' + id); track('body_view', id);
     var i = BODY.indexOf(b), page = h('div', { class: 'view' }), root = h('div', { class: 'wrap wrap--read tbody' });
-    page.appendChild(dhero(b.title, b.intro, { back: [['preparer', 'corps'], 'Corps'], eyebrow: 'Se préparer', color: b.id === 'heat' ? '#D99A42' : b.id === 'injury' ? '#FF704F' : b.id === 'nutrition' ? '#B9F34A' : '#9CC8D8' }));
+    page.appendChild(dhero(b.title, b.intro, { back: [['preparer', 'corps'], 'Corps'], eyebrow: 'Se préparer', color: b.id === 'heat' ? '#D99A42' : b.id === 'injury' ? '#FF704F' : b.id === 'nutrition' ? '#4C8F89' : '#9CC8D8' }));
     page.appendChild(root);
     root.appendChild(photo('body-' + b.id, b.title, 'ph--hero'));
     var RT = { warmup: 30, strength: 40 };

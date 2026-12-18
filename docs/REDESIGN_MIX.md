@@ -156,9 +156,40 @@ Nouvelles teintes dérivées : `skyTint` `#CFE3EA` et `skyWash` `#E3EFF3` (bleu 
 - Non vérifié sur téléphone : la carte native (`react-native-maps`) et l'écran de course en
   conditions réelles. À contrôler sur un appareil avant publication.
 
-Le site statique `training/` (programme d'entraînement) a son propre style et n'est pas concerné.
+Le site d'entraînement `training/` a été mis au même style dans un second temps : voir la section 6.
 
-## 6. Documentation mise à jour
+## 6. Site d'entraînement (`training/`, WikiRun by NOMA)
+
+Le site statique reprend le même langage visuel que l'application.
+
+- `training/styles.css` :
+  - tokens alignés sur `app/theme/tokens.ts` (lime retiré ; ajout de `--sky-tint`, `--sky-wash`, `--sand-deep`,
+    `--border-strong`, `--carbon-raised`, `--text-on-dark`, `--f-display`, `--f-mono`) ;
+  - titres `h1` à `h3` et titres de cartes en capitales Plus Jakarta Sans ExtraBold, avec un espacement
+    entre les mots élargi pour qu'ils ne se collent pas ;
+  - libellés en capitales passés en JetBrains Mono ;
+  - boutons en capitales ;
+  - filtres, segments et pastilles : contour fin, Carbone quand ils sont sélectionnés, texte centré ;
+  - accueil et en-têtes de fiche : dégradé bleu ciel et courbes de niveau, comme l'accueil de l'application ;
+  - barre d'onglets mobile Carbone flottante, onglet actif en Corail ;
+  - nouveautés et éléments recommandés encadrés en Corail (3 px) ;
+  - cartes sans ombre, rayon 22 px.
+- Contraste : les petits textes en Sauge marine (environ 3,6:1 sur le Sable) passent en texte secondaire
+  (4,5:1). Le texte Corail n'est utilisé que sur fond sombre.
+- `training/app.js` :
+  - zones de fréquence cardiaque et d'effort du froid au chaud, sans lime : Bleu ciel, Sauge, Alerte,
+    Corail, Erreur ;
+  - famille « Physiologie » du glossaire et fiche « Nutrition » en Sauge.
+- `training/index.html` : chargement de Plus Jakarta Sans 700 et 800 et de JetBrains Mono 500
+  (Plus Jakarta Sans 500 et 600 retirées) ; couleur de la barre du navigateur en Sable.
+- `training/promo/record.js` : les incrustations des vidéos de démonstration suivent le même style
+  (repère tactile Corail, titres en capitales, surtitre JetBrains Mono).
+- Vérification sur mobile (390 px) et ordinateur (1280 px) : accueil, glossaire, fiche de terme, outils VMA et zones,
+  séances, détail de séance, plans types, générateur de plan jusqu'au résultat, courses, corps, routine guidée,
+  chaussures, météo, quiz. Aucune erreur JavaScript. Le centrage vertical du texte a été mesuré sur
+  73 boutons, filtres et pastilles : écart de 1,5 px au plus.
+
+## 7. Documentation mise à jour
 
 `README.md`, `IMPLEMENTATION_NOTES.md`, `PROJECT_SUMMARY.md`, `DELIVERY_SUMMARY.md`, `QUICKSTART.md`,
 `TESTING.md`, `ANALYTICS.md`, `FILE_INDEX.md`, `backend_dev.txt`, `docs/MVP_SOCIAL_SPEC.md`,
@@ -166,7 +197,7 @@ Le site statique `training/` (programme d'entraînement) a son propre style et n
 (`guide_de_marque_design_ui_ux.txt` et `NOMA_UI_UX_Design_System_et_Prompt_Implementation.docx` :
 polices, cartes, boutons, filtres, barre d'onglets, graphiques, rayons, texte secondaire et une annexe v1.1).
 
-## 7. Retour arrière
+## 8. Retour arrière
 
 Trois possibilités, de la plus simple à la plus fine.
 
@@ -187,7 +218,7 @@ git status                                # relire, puis commiter
 ```
 
 Le script remet dans leur état du commit `8ba20c0` tous les fichiers touchés par la refonte
-(application, dépendances et documentation), supprime `TabBar.tsx` et `TopoHero.tsx`, puis réinstalle
+(application, site d'entraînement, dépendances et documentation), supprime `TabBar.tsx` et `TopoHero.tsx`, puis réinstalle
 les dépendances. Il ne commite rien. Attention : une modification faite après la refonte sur l'un
 de ces fichiers serait aussi annulée ; l'aperçu permet de le vérifier avant.
 Après un retour arrière, l'erreur TypeScript d'origine dans `RacesScreen.tsx` réapparaît : elle était

@@ -3,7 +3,7 @@
 Site statique de pré-lancement (HTML/CSS/JS, sans build) pour tester l'intérêt des coureurs pour du contenu
 pédagogique. Application à écrans (routage par hash `#section--sous-section--element`), 5 destinations :
 Accueil, Comprendre (glossaire, outils), S'entraîner (effort, séances, plans, semaine), Se préparer (corps,
-équipement), Quiz. Plus « Mon parcours » (2 questions), et le mot du jour (aucun suivi de lecture). Suit les tokens de `app/theme/tokens.ts` et le guide de marque.
+équipement), Quiz. Plus « Mon parcours » (2 questions), et le mot du jour (aucun suivi de lecture). Suit les tokens de `app/theme/tokens.ts` et le guide de marque, dans la même direction « Mix » (v1.1) que l’application : voir `docs/REDESIGN_MIX.md`.
 
 Ouvrir `index.html`, ou : `cd training && python3 -m http.server 8080`.
 
