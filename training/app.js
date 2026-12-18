@@ -71,6 +71,24 @@
     img.addEventListener('error', function () { fig.classList.add('is-missing'); fig.setAttribute('hidden', ''); });
     return fig;
   }
+  /* Blessures : zoom sur la zone concernée et point rouge ajoutés en code (la photo reste neutre).
+     x, y = position de la zone en % de l'image ; z = zoom. Le point suit la photo à toutes les tailles. */
+  var INJ_FOCUS = [
+    { x: 63, y: 30, z: 1.9 },  /* périostite : face interne du tibia */
+    { x: 49, y: 59, z: 1.5 },  /* genou du coureur : autour de la rotule */
+    { x: 65, y: 54, z: 1.9 },  /* tendon d’Achille : au-dessus du talon */
+    { x: 66, y: 52, z: 1.8 },  /* fasciite plantaire : sous le talon */
+    { x: 62, y: 53, z: 1.8 }   /* ampoules : talon */
+  ];
+  function focusPhoto(fig, f) {
+    var img = fig.firstChild, z = f.z, px = f.x / 100, py = f.y / 100;
+    function shift(p) { var lo = -(1 - p) * (z - 1), hi = p * (z - 1); return Math.max(lo, Math.min(hi, 0.5 - p)); }
+    var tx = shift(px), ty = shift(py);
+    img.style.transformOrigin = f.x + '% ' + f.y + '%';
+    img.style.transform = 'translate(' + (tx * 100) + '%, ' + (ty * 100) + '%) scale(' + z + ')';
+    fig.classList.add('ph--focus');
+    fig.appendChild(h('span', { class: 'ph__dot', 'aria-hidden': 'true', style: 'left:' + ((px + tx) * 100) + '%;top:' + ((py + ty) * 100) + '%' }));
+  }
   function pcard(to, imgId, title, ic, done) {
     var ph = photo(imgId, '', 'ph--card');
     var fb = ic ? svg(ic, 'pcard__ico') : null;
@@ -80,7 +98,8 @@
   }
   function rail(title, cards) {
     return h('section', { class: 'blk' }, [h('h2', { text: title }), h('div', { class: 'rail', tabindex: '0', role: 'group', 'aria-label': title }, cards.map(function (c) {
-      return h('article', { class: 'rcard' }, [photo(c.img, c.t, 'ph--rail'), h('div', { class: 'rcard__b' }, [h('h3', { text: c.t }), c.d ? h('p', { text: c.d }) : null])]);
+      var ph = photo(c.img, c.t, 'ph--rail'); if (c.focus) focusPhoto(ph, c.focus);
+      return h('article', { class: 'rcard' }, [ph, h('div', { class: 'rcard__b' }, [h('h3', { text: c.t }), c.d ? h('p', { text: c.d }) : null])]);
     }))]);
   }
   var pad = function (n) { return String(n).padStart(2, '0'); };
@@ -1328,7 +1347,7 @@
     }
     b.blocks.forEach(function (bl, bi) {
       if (b.id === 'injury' && bi === 0) {
-        root.appendChild(rail(bl.h, bl.items.map(function (it, n) { var k = it.search(/\s?:\s/), t = it.slice(0, k < 0 ? it.length : k), d = k < 0 ? '' : it.slice(k).replace(/^\s?:\s/, ''), m = t.match(/^(.*?)\s*\((.*)\)$/); if (m) { t = m[1]; d = m[2].charAt(0).toUpperCase() + m[2].slice(1) + '. ' + d; } return { img: 'body-injury-card-' + n, t: t, d: d }; })));
+        root.appendChild(rail(bl.h, bl.items.map(function (it, n) { var k = it.search(/\s?:\s/), t = it.slice(0, k < 0 ? it.length : k), d = k < 0 ? '' : it.slice(k).replace(/^\s?:\s/, ''), m = t.match(/^(.*?)\s*\((.*)\)$/); d = d.charAt(0).toUpperCase() + d.slice(1); if (m) { t = m[1]; d = m[2].charAt(0).toUpperCase() + m[2].slice(1) + '. ' + d; } return { img: 'body-injury-card-' + n, t: t, d: d, focus: INJ_FOCUS[n] }; })));
         return;
       }
       var fd = h('details', { class: 'fold' }, [h('summary', { text: bl.h }), h('div', { class: 'fold__b' }, [photo('body-' + b.id + '-' + bi, bl.h, 'ph--block'), list(bl.items)])]);

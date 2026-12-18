@@ -198,6 +198,9 @@ Le site statique reprend le même langage visuel que l'application.
   sable, ocre et bleu ciel, sans texte ni marque), postures des exercices vérifiées une à une. Une section « Photos »
   des Mentions légales (`app.js`, FR et EN) indique qu'il s'agit d'images générées. Détails et règles de style :
   `training/img/README.md`. Les 74 images se chargent sur toutes les pages qui les utilisent (vérifié).
+- Cartes des blessures fréquentes : zoom sur la zone concernée et point rouge ajoutés en code (`INJ_FOCUS`, `.ph__dot`),
+  sans toucher aux photos ; photos du genou et du talon (ampoules) refaites en gros plan. Majuscule corrigée au début
+  de la deuxième phrase de chaque description.
 - Accueil : le dégradé plat du haut de page est remplacé par une photo de promenade en bord de mer au lever du jour
   (course sur route, ville méditerranéenne qui s'estompe dans la brume, deux coureurs au loin), `img/hero-wide.jpg` sur ordinateur et `img/hero-tall.jpg` sur mobile, avec un voile
   clair derrière le texte (`.hero--photo` dans `styles.css`). Les autres pages gardent les courbes de niveau.
