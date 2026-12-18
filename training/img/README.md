@@ -17,6 +17,14 @@ l'aliment, le geste ou le décor, jamais une blessure. Gardez la liste des créd
 | Pièces de la tenue | `gear-<id>.jpg` : socks, tee, short, legging, bra, jacket, cap, watch (voir `content.js`) |
 
 ## État actuel
-Le dossier est vide : toutes les cartes s'affichent sans image. Ajoutez les photos une par une avec les noms ci-dessus, elles apparaissent automatiquement.
-Si une licence exige un crédit, ajoutez `[titre, auteur, licence, lien]` dans `credits.js` : une section « Crédits photos » apparaît alors dans les Mentions légales.
-Liste complète des fichiers attendus pour les cartes de la tenue : `gear-socks`, `gear-tee`, `gear-short`, `gear-legging`, `gear-bra`, `gear-jacket`, `gear-cap`, `gear-watch`, `gear-safety`, `gear-hydra`. Étapes : `body-<theme>-<n>` (nutrition 0-2, warmup 0-2, strength 0-1, heat 0-3, injury 1-2).
+Le dossier contient les **74 photos** attendues (décembre 2026). Elles ont été **créées par intelligence artificielle** (Higgsfield, modèle Nano Banana 3), en 1152 × 864 px (4:3), puis converties en JPG (environ 150 Ko en moyenne). Elles ne représentent pas de personnes réelles ; les Mentions légales le signalent (section « Photos »).
+
+Liste complète : les 7 cartes de thème (`body-first-steps`, `body-restart`, `body-warmup`, `body-strength`, `body-nutrition`, `body-heat`, `body-injury`), les étapes (`body-first-steps-0` à `-4`, `body-restart-0` à `-4`, `body-warmup-0` à `-2`, `body-strength-0` et `-1`, `body-nutrition-0` à `-2`, `body-heat-0` à `-3`, `body-injury-1` et `-2`), les 5 cartes blessures, les 25 cartes de `media.js`, `prep-chaussures`, `prep-meteo`, `prep-tenue` et les 10 pièces `gear-*`.
+
+### Style à garder si vous ajoutez ou remplacez une photo
+- Photo documentaire de sport, lumière chaude méditerranéenne (lever ou fin de journée), palette sable, ocre et bleu ciel doux, beaucoup d’espace libre.
+- Aliments et équipement : nature morte sur un lin couleur sable, lumière latérale douce.
+- Aucun texte, aucun logo, aucune marque. Jamais de blessure : coureur de dos, pieds, chaussures, sentier.
+- Exercices : vérifiez la posture avant de publier (dos, genoux dans l’axe, alignement des planches et du pont fessier). Les images ratées ont été refaites.
+
+Si une licence exige un crédit (photo non générée), ajoutez `[titre, auteur, licence, lien]` dans `credits.js` : une section « Crédits photos » apparaît alors dans les Mentions légales.

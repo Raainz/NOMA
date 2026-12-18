@@ -194,6 +194,10 @@ Le site statique reprend le même langage visuel que l'application.
   séances, détail de séance, plans types, générateur de plan jusqu'au résultat, courses, corps, routine guidée,
   chaussures, météo, quiz. Aucune erreur JavaScript. Le centrage vertical du texte a été mesuré sur
   73 boutons, filtres et pastilles : écart de 1,5 px au plus.
+- Photos (`training/img/`, 74 fichiers) : créées par intelligence artificielle dans le même esprit (lumière chaude,
+  sable, ocre et bleu ciel, sans texte ni marque), postures des exercices vérifiées une à une. Une section « Photos »
+  des Mentions légales (`app.js`, FR et EN) indique qu'il s'agit d'images générées. Détails et règles de style :
+  `training/img/README.md`. Les 74 images se chargent sur toutes les pages qui les utilisent (vérifié).
 
 ## 7. Documentation mise à jour
 
@@ -227,6 +231,9 @@ Le script remet dans leur état du commit `8ba20c0` tous les fichiers touchés p
 (application, site d'entraînement, dépendances et documentation), supprime `TabBar.tsx` et `TopoHero.tsx`, puis réinstalle
 les dépendances. Il ne commite rien. Attention : une modification faite après la refonte sur l'un
 de ces fichiers serait aussi annulée ; l'aperçu permet de le vérifier avant.
+Les photos de `training/img/` ne sont pas touchées par le script : elles restent affichées après un retour arrière,
+mais la section « Photos » des Mentions légales disparaît avec `training/app.js`. Remettez-la, ou retirez les photos
+(`git rm training/img/*.jpg`), pour que le site reste cohérent.
 Après un retour arrière, l'erreur TypeScript d'origine dans `RacesScreen.tsx` réapparaît : elle était
 déjà présente avant la refonte.
 

@@ -1165,6 +1165,7 @@
       ['Hébergement', ['Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.']],
       ['Nature des contenus', ['Les contenus de ce site sont éducatifs. Ils ne constituent ni un avis médical, ni un diagnostic, ni un programme validé par un coach. Les plans générés sont indicatifs et calculés à partir de vos réponses. En cas de douleur, de doute sur votre santé ou après une longue pause, consultez un médecin.', 'Les valeurs de zones, d’allures et de temps sont des estimations.']],
       ['Données personnelles', ['Ce site ne collecte aucune donnée vous concernant : pas de compte, pas de cookie publicitaire, pas de suivi.', 'Votre navigateur mémorise localement (localStorage) votre langue, votre parcours et votre dernier plan, pour que vous les retrouviez. Ces informations restent sur votre appareil et peuvent être effacées depuis les réglages de votre navigateur.', 'Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition et de limitation. Pour l’exercer, écrivez à l’adresse de contact ci-dessus. Vous pouvez aussi saisir la CNIL (cnil.fr).']],
+      ['Photos', ['Les photos du site sont des illustrations créées par intelligence artificielle. Elles ne représentent pas de personnes réelles. Les gestes montrés sont indicatifs : suivez les consignes écrites de chaque exercice.']],
       ['Propriété intellectuelle', ['Les textes, visuels et le nom NOMA / WikiRun sont la propriété de leur éditeur. Toute reproduction sans autorisation est interdite.']]
     ] },
     en: { title: 'Legal notice', lead: 'Legal information and how your data is handled.', sections: [
@@ -1172,6 +1173,7 @@
       ['Hosting', ['Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States — vercel.com.']],
       ['Nature of the content', ['The content of this site is educational. It is neither medical advice, nor a diagnosis, nor a programme validated by a coach. Generated plans are indicative and calculated from your answers. If you feel pain, have any doubt about your health or after a long break, see a doctor.', 'Zone, pace and time values are estimates.']],
       ['Personal data', ['This site collects no data about you: no account, no advertising cookie, no tracking.', 'Your browser stores locally (localStorage) your language, your path and your latest plan, so you can find them again. This stays on your device and can be erased from your browser settings.', 'You have the right of access, rectification, erasure, objection and restriction. To exercise it, write to the contact address above. You may also complain to your data protection authority (in France, the CNIL: cnil.fr).']],
+      ['Photos', ['The photos on this site are illustrations created by artificial intelligence. They do not show real people. The movements shown are a guide only: follow the written instructions for each exercise.']],
       ['Intellectual property', ['The texts, visuals and the NOMA / WikiRun name belong to their publisher. Any reproduction without permission is forbidden.']]
     ] }
   };
