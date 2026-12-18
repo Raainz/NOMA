@@ -282,7 +282,11 @@
 
   function viewHome() {
     var root = h('div', { class: 'view' });
-    root.appendChild(h('section', { class: 'hero hero--search' }, [
+    root.appendChild(h('section', { class: 'hero hero--search hero--photo' }, [
+      h('picture', { class: 'hero__bg', 'aria-hidden': 'true' }, [
+        h('source', { media: '(min-width: 720px)', srcset: 'img/hero-wide.jpg' }),
+        h('img', { src: 'img/hero-tall.jpg', alt: '', decoding: 'async', fetchpriority: 'high' })
+      ]),
       h('svg', { class: 'hero__topo', viewBox: '0 0 800 400', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', html: '<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 330C90 290 150 350 260 310S440 210 540 250 720 310 840 240"/><path d="M-20 290C100 246 160 306 268 268S446 172 546 210 722 266 840 200"/><path d="M-20 250C110 202 170 262 276 226S452 134 552 170 724 222 840 160"/><path d="M-20 210C120 158 180 218 284 184S458 96 558 130 726 178 840 120"/><path d="M-20 170C130 114 190 174 292 142S464 58 564 90 728 134 840 80"/></g>' }),
       h('div', { class: 'hero__in' }, [
         h('p', { class: 'eyebrow', text: 'Move with intent' }),

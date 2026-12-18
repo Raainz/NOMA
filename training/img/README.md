@@ -19,6 +19,8 @@ l'aliment, le geste ou le décor, jamais une blessure. Gardez la liste des créd
 ## État actuel
 Le dossier contient les **74 photos** attendues (décembre 2026). Elles ont été **créées par intelligence artificielle** (Higgsfield, modèle Nano Banana 3), en 1152 × 864 px (4:3), puis converties en JPG (environ 150 Ko en moyenne). Elles ne représentent pas de personnes réelles ; les Mentions légales le signalent (section « Photos »).
 
+Accueil : `hero-wide.jpg` (1344 × 756, écrans de 720 px et plus) et `hero-tall.jpg` (756 × 1344, mobile) forment le fond en relief de la page d’accueil : ciel en haut pour le texte, collines en bas. Si vous les remplacez, gardez le haut de l’image clair et dégagé.
+
 Liste complète : les 7 cartes de thème (`body-first-steps`, `body-restart`, `body-warmup`, `body-strength`, `body-nutrition`, `body-heat`, `body-injury`), les étapes (`body-first-steps-0` à `-4`, `body-restart-0` à `-4`, `body-warmup-0` à `-2`, `body-strength-0` et `-1`, `body-nutrition-0` à `-2`, `body-heat-0` à `-3`, `body-injury-1` et `-2`), les 5 cartes blessures, les 25 cartes de `media.js`, `prep-chaussures`, `prep-meteo`, `prep-tenue` et les 10 pièces `gear-*`.
 
 ### Style à garder si vous ajoutez ou remplacez une photo
