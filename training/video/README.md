@@ -1,9 +1,10 @@
-# Vidéo de présentation
+# Vidéos de présentation
 
-`noma-wikirun.mp4` : 15 secondes, 1280×720, avec musique. Affichée sur l'accueil (section « Découvrir WikiRun »), sans lecture automatique.
+Deux versions de 15 secondes, 1280×720, avec musique et voix off, sans mélange des langues. Affichées sur l'accueil (section « Découvrir WikiRun »), sans lecture automatique. La version est choisie selon la langue du site (FR ou EN).
 
+- `noma-wikirun-fr.mp4` : textes, voix et captures du site en français. Aperçu : `../img/promo-poster-fr.jpg`.
+- `noma-wikirun-en.mp4` : textes, voix et captures du site en anglais. Aperçu : `../img/promo-poster-en.jpg`.
 - Deux plans animés générés par IA (Higgsfield) à partir des photos de l'accueil ; textes, téléphone, transitions et montage ajoutés hors IA.
-- Voix off : deux voix synthétiques (modèle Kokoro, licence Apache 2.0, génération locale) : une voix française (« Courir avec intention », « Un guide clair… ») et une voix anglaise (« Available in French and English », « WikiRun. The runner's guide. »). La musique baisse automatiquement sous les voix.
+- Voix off : voix synthétiques ElevenLabs (modèle eleven_v4), une voix française (Victor) et une voix anglaise (Anton), sous licence commerciale de l'abonnement Starter. La musique baisse automatiquement sous la voix.
 - Musique : morceau synthétisé pour l'occasion (ambiance légère et rythmée, piano électrique et cloches), original et libre de droits.
-- Poster : `../img/promo-poster.jpg`.
-- Pour la retirer : supprimer `promoVideo()` dans `app.js` (et son appel dans `viewHome`), puis ce dossier et le poster.
+- Pour les retirer : supprimer `promoVideo()` dans `app.js` (et son appel dans `viewHome`), puis ce dossier et les deux images d'aperçu.
