@@ -1006,6 +1006,8 @@
         plan.weeks.forEach(function (w, i) {
           strip.appendChild(h('button', { type: 'button', class: 'wkb wkb--' + w.kind + (i === cur ? ' is-on' : ''), 'aria-pressed': String(i === cur), 'aria-label': F('Semaine {0}, {1}', i + 1, T(KIND[w.kind])), onclick: function () { cur = i; paint(); }, text: F('S{0}', i + 1) }));
         });
+        var kinds = ['build', 'recovery', 'taper', 'race'].filter(function (k) { return plan.weeks.some(function (x) { return x.kind === k; }); });
+        view.appendChild(h('p', { class: 'wkleg', 'aria-hidden': 'true' }, kinds.map(function (k) { return h('span', {}, [h('i', { class: 'wkleg__i wkleg__i--' + k }), T(KIND[k])]); })));
         var w = plan.weeks[cur];
         view.appendChild(h('div', { class: 'wk__head' }, [h('h3', { text: F('Semaine {0} sur {1}', cur + 1, plan.weeks.length) }), h('span', { class: 'wk__kind wk__kind--' + w.kind, text: KIND[w.kind] })]));
         view.appendChild(h('p', { class: 'wk__sub', text: F('Du {0} · volume visé ≈ {1} km{2}', new Date(w.startsAt).toLocaleDateString(LOC, { day: 'numeric', month: 'long' }), Math.round(w.targetKm), w.kind === 'race' ? T(' (hors course)') : '') }));
@@ -1013,8 +1015,9 @@
         w.sessions.forEach(function (s) {
           var meta = [s.minutes != null ? s.minutes + ' min' : null, s.km != null ? '≈ ' + String(s.km).replace('.', COMMA) + ' km' : null, F('effort {0} / 10', s.rpe)].filter(Boolean).join(' · ');
           var fiche = byId(SESSIONS, s.type);
-          view.appendChild(h('article', { class: 'psess psess--' + s.type }, [
-            h('p', { class: 'psess__d', text: dayFmt(s.date) }),
+          var g = AG_GROUP[s.type] || 'soft';
+          view.appendChild(h('article', { class: 'psess psess--' + g }, [
+            h('div', { class: 'psess__top' }, [h('p', { class: 'psess__d', text: dayFmt(s.date) }), h('span', { class: 'psess__tag psess__tag--' + g, text: SESS_LEVEL[g] })]),
             h('h4', { text: s.title }),
             h('p', { class: 'psess__m', text: meta }),
             s.paceRange ? h('p', { class: 'psess__p', text: F('Allure estimée : {0}', paceTxt(s.paceRange)) }) : null,
@@ -1078,6 +1081,7 @@
   }
 
   var DAYS = LANG === 'en' && EN.days ? EN.days : ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  var SESS_LEVEL = { soft: 'Facile', mid: 'Soutenu', hard: 'Intense', race: 'Course' };
   var AG_GROUP = { hills: 'hard', easy: 'soft', recovery: 'soft', long: 'soft', progressive: 'soft', strides: 'soft', fartlek: 'mid', tempo: 'mid', 'race-pace': 'mid', short: 'hard', 'long-intervals': 'hard', hills: 'hard', test: 'hard', race: 'race' };
   function planAgenda(plan) {
     var root = h('div', { class: 'ag' });

@@ -173,6 +173,10 @@ Le site statique reprend le même langage visuel que l'application.
   - accueil et en-têtes de fiche : dégradé bleu ciel et courbes de niveau, comme l'accueil de l'application ;
   - barre d'onglets mobile Carbone flottante, onglet actif en Corail ;
   - nouveautés et éléments recommandés encadrés en Corail (3 px) ;
+  - plan généré : bande des semaines en pastilles (numéro en mono et petit trait de couleur de la phase,
+    légende sous la bande, semaine choisie en Carbone) ; séances en cartes blanches comme dans l'application
+    (date en mono, pastille d'intensité « Facile », « Soutenu », « Intense » ou « Course », titre en capitales,
+    filet, détails en mono), sans le liseré de couleur à gauche ; le jour de course est une carte sombre ;
   - cartes sans ombre, rayon 22 px.
 - Contraste : les petits textes en Sauge marine (environ 3,6:1 sur le Sable) passent en texte secondaire
   (4,5:1). Le texte Corail n'est utilisé que sur fond sombre.
@@ -180,6 +184,8 @@ Le site statique reprend le même langage visuel que l'application.
   - zones de fréquence cardiaque et d'effort du froid au chaud, sans lime : Bleu ciel, Sauge, Alerte,
     Corail, Erreur ;
   - famille « Physiologie » du glossaire et fiche « Nutrition » en Sauge.
+  - plan généré : légende des phases sous la bande des semaines et pastille d'intensité sur chaque séance,
+    reprenant les groupes du calendrier (`AG_GROUP`) ; libellés déjà traduits en anglais.
 - `training/index.html` : chargement de Plus Jakarta Sans 700 et 800 et de JetBrains Mono 500
   (Plus Jakarta Sans 500 et 600 retirées) ; couleur de la barre du navigateur en Sable.
 - `training/promo/record.js` : les incrustations des vidéos de démonstration suivent le même style
