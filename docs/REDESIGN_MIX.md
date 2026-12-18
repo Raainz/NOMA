@@ -208,7 +208,7 @@ Le site statique reprend le même langage visuel que l'application.
 - Accueil : le dégradé plat du haut de page est remplacé par une photo de promenade en bord de mer au lever du jour
   (course sur route, ville méditerranéenne qui s'estompe dans la brume, deux coureurs au loin), `img/hero-wide.jpg` sur ordinateur et `img/hero-tall.jpg` sur mobile, avec un voile
   clair derrière le texte (`.hero--photo` dans `styles.css`). Les autres pages gardent les courbes de niveau.
-- Vidéo de présentation (`training/video/noma-wikirun.mp4`, 10 secondes, avec musique) : section « Découvrir WikiRun » sur l'accueil, sans lecture automatique (voir `training/video/README.md`).
+- Vidéo de présentation (`training/video/noma-wikirun.mp4`, 15 secondes, avec musique) : section « Découvrir WikiRun » sur l'accueil, sans lecture automatique (voir `training/video/README.md`).
 
 ## 7. Documentation mise à jour
 

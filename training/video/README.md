@@ -1,6 +1,6 @@
 # Vidéo de présentation
 
-`noma-wikirun.mp4` : 10 secondes, 1280×720, avec musique. Affichée sur l'accueil (section « Découvrir WikiRun »), sans lecture automatique.
+`noma-wikirun.mp4` : 15 secondes, 1280×720, avec musique. Affichée sur l'accueil (section « Découvrir WikiRun »), sans lecture automatique.
 
 - Deux plans animés générés par IA (Higgsfield) à partir des photos de l'accueil ; textes, téléphone, transitions et montage ajoutés hors IA.
 - Musique : morceau synthétisé pour l'occasion, original et libre de droits.

@@ -351,12 +351,12 @@
   }
 
   function promoVideo() {
-    var v = h('video', { class: 'pv__v', controls: '', playsinline: '', preload: 'none', poster: 'img/promo-poster.jpg', 'aria-label': F('{0}, vidéo de 10 secondes avec musique', 'WikiRun by NOMA') }, [
+    var v = h('video', { class: 'pv__v', controls: '', playsinline: '', preload: 'none', poster: 'img/promo-poster.jpg', 'aria-label': F('{0}, vidéo de 15 secondes avec musique', 'WikiRun by NOMA') }, [
       h('source', { src: 'video/noma-wikirun.mp4', type: 'video/mp4' })
     ]);
     v.setAttribute('controlslist', 'nodownload');
     return h('section', { class: 'pv', 'aria-labelledby': 'pv-t' }, [
-      h('p', { class: 'eyebrow', text: 'En 10 secondes' }),
+      h('p', { class: 'eyebrow', text: 'En 15 secondes' }),
       h('h2', { id: 'pv-t', class: 'pv__t', text: 'Découvrir WikiRun' }),
       v
     ]);
