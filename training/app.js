@@ -355,10 +355,22 @@
       h('source', { src: 'video/noma-wikirun-' + LANG + '.mp4', type: 'video/mp4' })
     ]);
     v.setAttribute('controlslist', 'nodownload');
+    var ON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+    var OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';
+    var mute = h('button', { class: 'pv__m', type: 'button' });
+    function paint() {
+      mute.innerHTML = v.muted ? OFF : ON;
+      mute.setAttribute('aria-pressed', v.muted ? 'true' : 'false');
+      mute.setAttribute('aria-label', v.muted ? T('Activer le son') : T('Couper le son'));
+      mute.title = v.muted ? T('Activer le son') : T('Couper le son');
+    }
+    mute.addEventListener('click', function () { v.muted = !v.muted; paint(); });
+    v.addEventListener('volumechange', paint);
+    paint();
     return h('section', { class: 'pv', 'aria-labelledby': 'pv-t' }, [
       h('p', { class: 'eyebrow', text: 'En 15 secondes' }),
       h('h2', { id: 'pv-t', class: 'pv__t', text: 'Découvrir WikiRun' }),
-      v
+      h('div', { class: 'pv__w' }, [v, mute])
     ]);
   }
 

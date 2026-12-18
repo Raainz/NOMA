@@ -173,7 +173,7 @@ window.NOMA_UI_EN = {
   'Parfait : vous maîtrisez ce thème.': 'Perfect: you have mastered this theme.',
   'Belle base : relisez les explications des questions manquées pour consolider.': 'A good base: reread the explanations of the questions you missed to consolidate.',
   'Bon début : ces notions s’apprennent avec la pratique. Relisez le chapitre et retentez.': 'Good start: these notions are learned with practice. Reread the chapter and try again.',
-  'Quiz suivant': 'Next quiz', 'Move with intent': 'Move with intent', 'En 15 secondes': 'In 15 seconds', 'Découvrir WikiRun': 'Discover WikiRun', '{0}, vidéo de 15 secondes avec musique': '{0}, 15-second video with music',
+  'Quiz suivant': 'Next quiz', 'Move with intent': 'Move with intent', 'En 15 secondes': 'In 15 seconds', 'Activer le son': 'Turn sound on', 'Couper le son': 'Mute', 'Découvrir WikiRun': 'Discover WikiRun', '{0}, vidéo de 15 secondes avec musique': '{0}, 15-second video with music',
   'Le guide du coureur, sans prise de tête.': 'The runner’s guide, no headaches.',
   'Un mot, une séance, un plan : la réponse en quelques secondes.': 'A word, a session, a plan: your answer in seconds.',
   'Que cherchez-vous ?': 'What are you looking for?', 'Un mot, une question…': 'A word, a question…',

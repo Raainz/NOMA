@@ -745,3 +745,8 @@ body.modal-open { overflow: hidden; }
 .pv { margin-top: 28px; }
 .pv__t { font-size: clamp(24px, 5vw, 34px); margin: 6px 0 14px; }
 .pv__v { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--carbon); border-radius: var(--r-card); }
+
+.pv__w { position: relative; }
+.pv__m { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(20, 25, 22, .72); color: var(--sand); cursor: pointer; backdrop-filter: blur(6px); }
+.pv__m:hover { background: var(--coral); color: var(--carbon); }
+.pv__m:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
