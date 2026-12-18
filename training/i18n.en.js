@@ -194,6 +194,8 @@ window.NOMA_UI_EN = {
   'Les essentiels': 'The essentials', 'Tapez un mot, ou choisissez un thème.': 'Type a word, or pick a theme.',
   'Touchez une séance pour voir le détail.': 'Tap a session to see the details.', 'Facile': 'Easy', 'Soutenu': 'Steady', 'Intense': 'Hard', 'Course': 'Race',
   'Le footing, votre séance de base': 'The easy run, your base session',
+  'Voir la fiche': 'See the sheet', 'Blessure fréquente': 'Common injury', 'Les signes': 'The signs', 'Que faire': 'What to do', 'Quand consulter': 'When to see someone',
+  'Contenu éducatif : il ne remplace pas un avis médical. En cas de doute, consultez un médecin ou un kiné.': 'Educational content: it does not replace medical advice. If in doubt, see a doctor or a physiotherapist.',
   'Crédits photos': 'Photo credits', 'Photos issues de Wikimedia Commons, sous licences libres (CC BY, CC BY-SA, domaine public). Auteur, licence et source de chaque image :': 'Photos from Wikimedia Commons, under free licences (CC BY, CC BY-SA, public domain). Author, licence and source of each image:', 'source': 'source',
   'Détails': 'Details', 'Exporter mon plan': 'Export my plan',
   'Pour vous': 'For you', 'Trois types de chaussures pour vous': 'Three types of shoe for you', 'Notre choix pour vous': 'Our pick for you', 'Autre option': 'Another option',

@@ -687,6 +687,16 @@ body.modal-open { overflow: hidden; }
 .rd__date { font-weight: 500; margin: 0; } .rd__date::first-letter { text-transform: uppercase; } .rd__k { font: 500 16px/22px var(--f-mono); margin: 0; }
 .rd__s { color: var(--text-2, #666D68); margin: 0; font-size: 15px; line-height: 22px; }
 .rd__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .rd__n { font-size: 12px; color: var(--text-2, #666D68); margin: 6px 0 0; }
+/* Fiche blessure (fenêtre) et cartes cliquables */
+.ph--modal { margin: 0; border-radius: 28px 28px 0 0; aspect-ratio: 4 / 3; }
+.rd__card--sheet { max-width: 480px; }
+.rd__h { margin: 12px 0 0; font: 500 12px/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2, #666D68); }
+.rd__l { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; line-height: 22px; }
+.rd__l li::marker { color: var(--coral); }
+.rcard--open { cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
+.rcard--open:hover { border-color: var(--carbon); }
+.rcard--open:focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; }
+.rcard__more { display: inline-block; margin-top: 10px; font: 500 12px/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--carbon); border-bottom: 2px solid var(--coral); padding-bottom: 3px; }
 /* Admin */
 .adm__row { display: grid; gap: 10px; padding: 14px; background: #fff; border: 1px solid var(--line, #E5E0D6); border-radius: 16px; }
 .adm__t { display: grid; gap: 2px; } .adm__t small { color: var(--text-2, #666D68); }

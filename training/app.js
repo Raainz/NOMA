@@ -99,7 +99,14 @@
   function rail(title, cards) {
     return h('section', { class: 'blk' }, [h('h2', { text: title }), h('div', { class: 'rail', tabindex: '0', role: 'group', 'aria-label': title }, cards.map(function (c) {
       var ph = photo(c.img, c.t, 'ph--rail'); if (c.focus) focusPhoto(ph, c.focus);
-      return h('article', { class: 'rcard' }, [ph, h('div', { class: 'rcard__b' }, [h('h3', { text: c.t }), c.d ? h('p', { text: c.d }) : null])]);
+      var art = h('article', { class: 'rcard' + (c.sheet ? ' rcard--open' : '') }, [ph, h('div', { class: 'rcard__b' }, [h('h3', { text: c.t }), c.d ? h('p', { text: c.d }) : null, c.sheet ? h('span', { class: 'rcard__more', 'aria-hidden': 'true', text: 'Voir la fiche' }) : null])]);
+      if (c.sheet) {
+        var open = function () { openInjury(c, art); };
+        art.setAttribute('role', 'button'); art.setAttribute('tabindex', '0'); art.setAttribute('aria-haspopup', 'dialog'); art.setAttribute('aria-label', F('{0}, voir la fiche', c.t));
+        art.addEventListener('click', open);
+        art.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      }
+      return art;
     }))]);
   }
   var pad = function (n) { return String(n).padStart(2, '0'); };
@@ -654,14 +661,27 @@
   var KIDS_MAX = 2; /* 2 km et moins : course enfants (étiquette automatique) */
   function raceDists(r) { return r.distances_km.length ? r.distances_km.map(function (k) { return String(k).replace('.', COMMA) + ' km' + (k <= KIDS_MAX ? ' (' + T('enfants') + ')' : ''); }).join(' · ') : T('Distances à confirmer'); }
 
-  /* Fiche d'une course : fenêtre avec photo, infos et lien vers la source. */
-  function openRace(r, opener) {
-    var d = new Date(r.date + 'T12:00:00'), prevFocus = opener || document.activeElement;
+  /* Fenêtre modale commune (fiche course, fiche blessure) : fermeture par Échap, clic à côté ou ×, focus piégé et rendu à l'ouverture. */
+  function openModal(build, opener, cls) {
+    var prevFocus = opener || document.activeElement, ov, x;
     var close = function () { document.removeEventListener('keydown', onKey); ov.remove(); document.body.classList.remove('modal-open'); if (prevFocus && prevFocus.focus) prevFocus.focus(); };
     var onKey = function (e) {
       if (e.key === 'Escape') close();
       if (e.key === 'Tab') { var f = ov.querySelectorAll('a[href],button'); if (!f.length) return; var first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
     };
+    var body = build(close);
+    x = h('button', { type: 'button', class: 'rd__x', 'aria-label': 'Fermer', onclick: close }, [h('span', { 'aria-hidden': 'true', text: '×' })]);
+    ov = h('div', { class: 'rd', onclick: function (e) { if (e.target === ov) close(); } }, [h('div', { class: 'rd__card' + (cls ? ' ' + cls : ''), role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'rd-title' }, [x].concat(body))]);
+    document.body.appendChild(ov); document.body.classList.add('modal-open');
+    document.addEventListener('keydown', onKey);
+    x.focus();
+    return close;
+  }
+
+  /* Fiche d'une course : fenêtre avec photo, infos et lien vers la source. */
+  function openRace(r, opener) {
+    var d = new Date(r.date + 'T12:00:00');
+    openModal(function (close) {
     var prep = r.distances_km.map(function (km) { return [km, raceGoal(r.kind, km)]; }).filter(function (x) { return x[1]; });
     var urls = r.urls || { x: r.url }, keys = Object.keys(urls);
     var body = [];
@@ -683,11 +703,26 @@
       })),
       h('p', { class: 'rd__n', text: 'Informations et visuel proviennent du site de l’organisateur ou de la billetterie. Vérifiez date et conditions à la source.' })
     ]));
-    var x = h('button', { type: 'button', class: 'rd__x', 'aria-label': 'Fermer', onclick: close }, [h('span', { 'aria-hidden': 'true', text: '×' })]);
-    var ov = h('div', { class: 'rd', onclick: function (e) { if (e.target === ov) close(); } }, [h('div', { class: 'rd__card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'rd-title' }, [x].concat(body))]);
-    document.body.appendChild(ov); document.body.classList.add('modal-open');
-    document.addEventListener('keydown', onKey);
-    x.focus();
+      return body;
+    }, opener);
+  }
+
+  /* Fiche d'une blessure fréquente : photo avec point rouge, description, signes, conseils et quand consulter. */
+  function openInjury(c, opener) {
+    var sh = c.sheet;
+    function list(items) { return h('ul', { class: 'rd__l' }, items.map(function (t) { return h('li', { text: t }); })); }
+    openModal(function () {
+      var ph = photo(c.img, '', 'ph--modal'); if (c.focus) focusPhoto(ph, c.focus);
+      return [ph, h('div', { class: 'rd__b' }, [
+        h('p', { class: 'rd__e', text: 'Blessure fréquente' }),
+        h('h2', { id: 'rd-title', text: c.t }),
+        h('p', { class: 'rd__s', text: sh.what }),
+        h('h3', { class: 'rd__h', text: 'Les signes' }), list(sh.signs),
+        h('h3', { class: 'rd__h', text: 'Que faire' }), list(sh.todo),
+        h('h3', { class: 'rd__h', text: 'Quand consulter' }), h('p', { class: 'rd__s', text: sh.see }),
+        h('p', { class: 'rd__n', text: 'Contenu éducatif : il ne remplace pas un avis médical. En cas de doute, consultez un médecin ou un kiné.' })
+      ])];
+    }, opener, 'rd__card--sheet');
   }
 
   function viewRaces() {
@@ -1347,7 +1382,7 @@
     }
     b.blocks.forEach(function (bl, bi) {
       if (b.id === 'injury' && bi === 0) {
-        root.appendChild(rail(bl.h, bl.items.map(function (it, n) { var k = it.search(/\s?:\s/), t = it.slice(0, k < 0 ? it.length : k), d = k < 0 ? '' : it.slice(k).replace(/^\s?:\s/, ''), m = t.match(/^(.*?)\s*\((.*)\)$/); d = d.charAt(0).toUpperCase() + d.slice(1); if (m) { t = m[1]; d = m[2].charAt(0).toUpperCase() + m[2].slice(1) + '. ' + d; } return { img: 'body-injury-card-' + n, t: t, d: d, focus: INJ_FOCUS[n] }; })));
+        root.appendChild(rail(bl.h, bl.items.map(function (it, n) { var k = it.search(/\s?:\s/), t = it.slice(0, k < 0 ? it.length : k), d = k < 0 ? '' : it.slice(k).replace(/^\s?:\s/, ''), m = t.match(/^(.*?)\s*\((.*)\)$/); d = d.charAt(0).toUpperCase() + d.slice(1); if (m) { t = m[1]; d = m[2].charAt(0).toUpperCase() + m[2].slice(1) + '. ' + d; } return { img: 'body-injury-card-' + n, t: t, d: d, focus: INJ_FOCUS[n], sheet: (b.sheets || [])[n] }; })));
         return;
       }
       var fd = h('details', { class: 'fold' }, [h('summary', { text: bl.h }), h('div', { class: 'fold__b' }, [photo('body-' + b.id + '-' + bi, bl.h, 'ph--block'), list(bl.items)])]);

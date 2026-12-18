@@ -192,6 +192,28 @@ window.NOMA_EN.body = {
     warn: 'In a heatwave, with a fever or unusual tiredness, it is reasonable not to run that day.' },
   injury: { label: 'Preventing injuries', title: 'Preventing and recognising injuries',
     intro: 'Most runners’ pains come from raising the load too fast. Recognising them early often lets you sort them out simply.',
+    sheets: [
+      { what: 'A diffuse pain along the inside of the shin, caused by repeated overload of the bone and the muscles attached to it.',
+        signs: ['Pain over several centimetres along the shin.', 'It appears at the start of the run, eases while running, then comes back afterwards.', 'The shin is tender when you press on it.'],
+        todo: ['Reduce volume and replace some runs with walking, cycling or swimming.', 'Run on soft ground (dirt, grass) and avoid tarmac and downhills.', 'Strengthen the calves: calf raises, 2 × 12, slowly.', 'Restart gradually, adding 10% of volume a week at most.', 'Check how worn your shoes are.'],
+        see: 'See someone if the pain is concentrated on one precise point of the bone, wakes you at night or lasts more than 2 weeks: a stress fracture must be ruled out.' },
+      { what: 'A pain around or behind the kneecap, very common in runners. It often comes from a lack of strength in the glutes and thighs.',
+        signs: ['Pain at the front of the knee, especially downhill, on stairs or after sitting for a long time.', 'Sometimes a cracking feeling, without major swelling.', 'The pain increases with distance.'],
+        todo: ['Reduce downhills and the length of runs until the pain goes away.', 'Strengthen glutes and thighs: glute bridge, slow squats, step-ups.', 'Shorten your stride and raise your cadence a little if you run with long strides.', 'Apply cold for 10 minutes after the run if the knee is sore.', 'Keep comfortable shoes that are not too worn.'],
+        see: 'See someone if the knee swells, locks, gives way under your weight or if the pain lasts more than 2 weeks.' },
+      { what: 'An irritation of the tendon that links the calf to the heel, caused by a load that is too high or increased too fast, especially after hill or speed sessions.',
+        signs: ['Stiffness and pain just above the heel, especially in the morning or after sitting.', 'The pain eases during the warm-up, then returns after the run.', 'The tendon is thickened or tender when pinched.'],
+        todo: ['Reduce the load: less speed and hills, shorter runs on flat ground.', 'Do slow calf raises (lowering over 3 seconds), 3 × 12, every other day, without sharp pain.', 'Gently loosen the calves.', 'Avoid changing shoes abruptly and walking barefoot for long on hard floors.', 'Restart in steps, with no lasting pain the next day.'],
+        see: 'Stop and see someone without delay if the pain is sudden with a snapping feeling. Otherwise, see someone if the tendon does not improve within 2 weeks.' },
+      { what: 'An inflammation of the band of tissue that supports the arch under the foot, where it attaches to the heel.',
+        signs: ['Pain under the heel on the first steps in the morning or after sitting.', 'It eases after a few minutes of walking, then may return at the end of the day.', 'The underside of the heel is tender when pressed.'],
+        todo: ['Reduce volume and favour soft surfaces for a few weeks.', 'Loosen the calves and the arch: calf stretch against a wall, roll a ball under the foot for 2 to 3 minutes.', 'Wear comfortable, cushioned shoes, even at home.', 'Avoid walking barefoot for long.', 'Restart in steps.'],
+        see: 'See someone if the pain lasts more than 2 to 3 weeks, wakes you at night or if the foot swells.' },
+      { what: 'A pocket of fluid that forms under the skin because of repeated friction, moisture and heat.',
+        signs: ['A red, hot, burning area on the heel, toes or edge of the foot.', 'Raised skin with clear fluid.', 'Discomfort that increases with distance.'],
+        todo: ['As soon as you feel a hot spot, stop and protect the area with a plaster before the skin lifts.', 'Wear seamless technical socks, never cotton.', 'Choose the right size (feet swell: allow a little room) and test new shoes on short runs.', 'Apply a little lubricant to friction areas before long runs.', 'Keep your feet dry and change socks if they are wet.', 'Avoid popping a blister: the skin protects the wound. Cover it with a plaster.'],
+        see: 'See someone if the area becomes very red, hot, painful, with pus or a fever, especially if you have diabetes.' }
+    ],
     blocks: [
       { h: 'The most common', items: [
         'Shin splints (pain along the inside of the shin): often linked to restarting too fast or hard ground. Reduce volume, avoid downhill and tarmac, strengthen the calves.',

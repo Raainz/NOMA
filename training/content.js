@@ -237,6 +237,28 @@ window.NOMA_BODY = [
   {
     id: 'injury', label: 'Prévenir les blessures', title: 'Prévenir et reconnaître les blessures',
     intro: 'La plupart des douleurs de coureur viennent d’une augmentation trop rapide de la charge. Les reconnaître tôt permet souvent de les régler simplement.',
+    sheets: [
+      { what: 'Une douleur diffuse le long de l’intérieur du tibia, causée par une surcharge répétée de l’os et des muscles qui s’y attachent.',
+        signs: ['Douleur sur plusieurs centimètres, le long du tibia.', 'Elle apparaît au début de la sortie, s’atténue en courant, puis revient après l’effort.', 'Le tibia est sensible quand on appuie dessus.'],
+        todo: ['Réduisez le volume et remplacez quelques sorties par de la marche, du vélo ou de la natation.', 'Courez sur un terrain souple (terre, herbe) et évitez le bitume et les descentes.', 'Renforcez les mollets : montées sur pointes, 2 fois 12, lentement.', 'Reprenez progressivement, avec 10 % de volume en plus par semaine au maximum.', 'Vérifiez l’usure de vos chaussures.'],
+        see: 'Consultez si la douleur se concentre sur un point précis de l’os, si elle réveille la nuit ou si elle dure plus de 2 semaines : une fracture de fatigue doit être écartée.' },
+      { what: 'Une douleur autour ou derrière la rotule, très fréquente chez les coureurs. Elle vient souvent d’un manque de force des fessiers et des cuisses.',
+        signs: ['Douleur à l’avant du genou, surtout en descente, dans les escaliers ou après être resté assis longtemps.', 'Parfois une sensation de craquement, sans gonflement important.', 'La douleur augmente avec la distance.'],
+        todo: ['Réduisez les descentes et la durée des sorties jusqu’à ce que la douleur disparaisse.', 'Renforcez fessiers et cuisses : pont fessier, squats lents, montées sur marche.', 'Raccourcissez la foulée et augmentez un peu la cadence si vous courez à grandes foulées.', 'Appliquez du froid 10 minutes après la sortie si le genou est sensible.', 'Gardez des chaussures confortables et pas trop usées.'],
+        see: 'Consultez si le genou gonfle, se bloque, cède sous votre poids ou si la douleur dure plus de 2 semaines.' },
+      { what: 'Une irritation du tendon qui relie le mollet au talon, due à une charge trop forte ou trop rapide, surtout après des séances de côtes ou de vitesse.',
+        signs: ['Raideur et douleur juste au-dessus du talon, surtout le matin ou après être resté assis.', 'La douleur diminue à l’échauffement, puis revient après la sortie.', 'Le tendon est épaissi ou sensible quand on le pince.'],
+        todo: ['Réduisez la charge : moins de vitesse et de côtes, sorties plus courtes et sur terrain plat.', 'Faites des montées sur pointes lentes (descente en 3 secondes), 3 fois 12, un jour sur deux, sans douleur forte.', 'Assouplissez les mollets en douceur.', 'Évitez de changer brusquement de chaussures et de marcher longtemps pieds nus sur sol dur.', 'Reprenez par paliers, sans douleur persistante le lendemain.'],
+        see: 'Arrêtez et consultez sans attendre en cas de douleur brutale avec un claquement. Sinon, consultez si le tendon ne s’améliore pas en 2 semaines.' },
+      { what: 'Une inflammation de la bande de tissu qui soutient la voûte sous le pied, à l’endroit où elle s’attache au talon.',
+        signs: ['Douleur sous le talon aux premiers pas du matin ou après être resté assis.', 'Elle diminue après quelques minutes de marche, puis peut revenir en fin de journée.', 'Le dessous du talon est sensible quand on appuie.'],
+        todo: ['Réduisez le volume et privilégiez les surfaces souples pendant quelques semaines.', 'Assouplissez les mollets et la voûte : étirement du mollet contre un mur, rouler une balle sous le pied 2 à 3 minutes.', 'Portez des chaussures confortables et amortissantes, même à la maison.', 'Évitez de marcher longtemps pieds nus.', 'Reprenez par paliers.'],
+        see: 'Consultez si la douleur dure plus de 2 à 3 semaines, si elle réveille la nuit ou si le pied gonfle.' },
+      { what: 'Une poche de liquide qui se forme sous la peau à cause du frottement répété, de l’humidité et de la chaleur.',
+        signs: ['Zone rouge et chaude, qui brûle, sur le talon, les orteils ou le bord du pied.', 'Peau soulevée avec du liquide clair.', 'Une gêne qui augmente avec la distance.'],
+        todo: ['Dès que vous sentez un point chaud, arrêtez-vous et protégez la zone avec un pansement avant que la peau ne se soulève.', 'Portez des chaussettes techniques sans coutures, jamais en coton.', 'Choisissez la bonne pointure (le pied gonfle : prévoyez un peu de marge) et testez des chaussures neuves sur de courtes sorties.', 'Appliquez un peu de lubrifiant sur les zones de frottement avant les longues sorties.', 'Gardez les pieds secs et changez de chaussettes si elles sont mouillées.', 'Évitez de percer l’ampoule : la peau protège la plaie. Couvrez-la d’un pansement.'],
+        see: 'Consultez si la zone devient très rouge, chaude, douloureuse, avec du pus ou de la fièvre, surtout en cas de diabète.' }
+    ],
     blocks: [
       { h: 'Les plus fréquents', items: [
         'Périostite (douleur le long de l’intérieur du tibia) : souvent liée à une reprise trop rapide ou à un terrain dur. Réduisez le volume, évitez la descente et le bitume, renforcez les mollets.',

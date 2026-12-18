@@ -201,6 +201,10 @@ Le site statique reprend le même langage visuel que l'application.
 - Cartes des blessures fréquentes : zoom sur la zone concernée et point rouge ajoutés en code (`INJ_FOCUS`, `.ph__dot`),
   sans toucher aux photos ; photos du genou et du talon (ampoules) refaites en gros plan. Majuscule corrigée au début
   de la deuxième phrase de chaque description.
+- Cartes des blessures cliquables : un clic (ou Entrée) ouvre une fiche avec la photo et son point rouge, la description,
+  les signes, les conseils et quand consulter (`sheets` dans `content.js` et `content.en.js`, `openInjury` dans `app.js`).
+  La fenêtre des fiches de course et celle des blessures partagent maintenant le même composant (`openModal` : Échap, clic à
+  côté ou ×, focus piégé puis rendu à la carte). Fiche des courses revérifiée.
 - Accueil : le dégradé plat du haut de page est remplacé par une photo de promenade en bord de mer au lever du jour
   (course sur route, ville méditerranéenne qui s'estompe dans la brume, deux coureurs au loin), `img/hero-wide.jpg` sur ordinateur et `img/hero-tall.jpg` sur mobile, avec un voile
   clair derrière le texte (`.hero--photo` dans `styles.css`). Les autres pages gardent les courbes de niveau.

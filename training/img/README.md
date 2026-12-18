@@ -24,7 +24,7 @@ Accueil : `hero-wide.jpg` (1344 × 756, écrans de 720 px et plus) et `hero-tall
 Liste complète : les 7 cartes de thème (`body-first-steps`, `body-restart`, `body-warmup`, `body-strength`, `body-nutrition`, `body-heat`, `body-injury`), les étapes (`body-first-steps-0` à `-4`, `body-restart-0` à `-4`, `body-warmup-0` à `-2`, `body-strength-0` et `-1`, `body-nutrition-0` à `-2`, `body-heat-0` à `-3`, `body-injury-1` et `-2`), les 5 cartes blessures, les 25 cartes de `media.js`, `prep-chaussures`, `prep-meteo`, `prep-tenue` et les 10 pièces `gear-*`.
 
 ### Cartes « blessures »
-`body-injury-card-0` à `-4` restent des photos neutres (jambe, genou, talon, voûte du pied, talon). Le zoom sur la zone et le point rouge sont ajoutés **en code** (`INJ_FOCUS` dans `app.js` : position x/y en % de l’image et zoom, une ligne par carte). Si vous remplacez une photo, ajustez ces valeurs ; le point suit la photo à toutes les tailles d’écran.
+`body-injury-card-0` à `-4` restent des photos neutres (jambe, genou, talon, voûte du pied, talon). Le zoom sur la zone et le point rouge sont ajoutés **en code** (`INJ_FOCUS` dans `app.js` : position x/y en % de l’image et zoom, une ligne par carte). Si vous remplacez une photo, ajustez ces valeurs ; le point suit la photo à toutes les tailles d’écran. Un clic sur la carte ouvre une fiche (description, signes, conseils) dont le texte se trouve dans `sheets` (`content.js` et `content.en.js`, même ordre que les cartes).
 
 ### Style à garder si vous ajoutez ou remplacez une photo
 - Photo documentaire de sport, lumière chaude méditerranéenne (lever ou fin de journée), palette sable, ocre et bleu ciel doux, beaucoup d’espace libre.
