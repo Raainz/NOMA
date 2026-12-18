@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, Text, View } from 'react-native';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import { Button, FONTS, NOMA_COLORS } from '../components/UIComponents';
+import { Button, FONTS, NOMA_COLORS, displayStyle, monoStyle } from '../components/UIComponents';
 import { Chip, Field } from '../components/System';
 import { planRepository } from '../plan/PlanRepository';
 import { reminderService } from '../plan/ReminderService';
@@ -21,7 +21,7 @@ import {
 const DAYS_AHEAD = 14;
 const pad = (n: number) => String(n).padStart(2, '0');
 const Label: React.FC<{ children: string }> = ({ children }) => (
-  <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 13, color: NOMA_COLORS.text, marginBottom: 8, marginTop: 4 }}>
+  <Text style={[monoStyle(11), { marginBottom: 8, marginTop: 4 }]}>
     {children}
   </Text>
 );
@@ -93,7 +93,7 @@ export const PlanEditScreen: React.FC<{ route: { params?: { id?: string } }; nav
         if (permission === 'undetermined') permission = await reminderService.requestPermission();
         if (permission === 'granted') {
           run.notificationId = await reminderService.schedule(run);
-          if (!run.notificationId) notice = "Le moment du rappel est déjà passé : aucun rappel n'a été programmé.";
+          if (!run.notificationId) notice = "Le moment du rappel est déjà passé : aucun rappel n’a été programmé.";
         } else {
           notice = "Notifications refusées : la sortie est enregistrée mais le rappel ne sonnera pas.";
         }
@@ -103,7 +103,7 @@ export const PlanEditScreen: React.FC<{ route: { params?: { id?: string } }; nav
       if (notice) Alert.alert('Sortie enregistrée', notice, [{ text: 'OK', onPress: () => navigation.goBack() }]);
       else navigation.goBack();
     } catch {
-      setError("Impossible d'enregistrer la sortie. Réessayez.");
+      setError("Impossible d’enregistrer la sortie. Réessayez.");
     } finally {
       setSaving(false);
     }
@@ -120,7 +120,7 @@ export const PlanEditScreen: React.FC<{ route: { params?: { id?: string } }; nav
             {Array.from({ length: DAYS_AHEAD }, (_, i) => (
               <Chip
                 key={i}
-                label={i === 0 ? "Aujourd'hui" : i === 1 ? 'Demain' : format(startOfDay(today, i), 'EEE d', { locale: fr })}
+                label={i === 0 ? "Aujourd’hui" : i === 1 ? 'Demain' : format(startOfDay(today, i), 'EEE d', { locale: fr })}
                 selected={dayOffset === i}
                 onPress={() => setDayOffset(i)}
               />
@@ -132,7 +132,7 @@ export const PlanEditScreen: React.FC<{ route: { params?: { id?: string } }; nav
             <Button label="−1 h" size="small" variant="secondary" onPress={() => shiftTime(-60)} />
             <Button label="−15" size="small" variant="secondary" onPress={() => shiftTime(-15)} />
             <Text
-              style={{ flex: 1, textAlign: 'center', fontFamily: FONTS.headingBold, fontSize: 28, color: NOMA_COLORS.text }}
+              style={[displayStyle(34), { flex: 1, textAlign: 'center' }]}
               accessibilityLabel={`Heure ${pad(Math.floor(minutes / 60))} heures ${pad(minutes % 60)}`}
             >
               {pad(Math.floor(minutes / 60))}:{pad(minutes % 60)}
@@ -162,7 +162,7 @@ export const PlanEditScreen: React.FC<{ route: { params?: { id?: string } }; nav
             </Text>
           ) : null}
 
-          <Button label="Enregistrer" size="large" onPress={save} loading={saving} />
+          <Button label="Enregistrer" size="large" onPress={save} loading={saving} trailingArrow />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

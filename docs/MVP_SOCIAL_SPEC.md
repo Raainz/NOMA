@@ -123,7 +123,7 @@ Processus : chaque parcours a un statut (brouillon / verifie) et une source trac
 ## 13. Badge de finish et partage Instagram
 
 - A la fin d'une run sociale (check-in valide ou activite liee a l'evenement) : generation d'une **carte de partage** (image) avec nom de l'evenement, date, distance, temps, trace stylisee, logo NOMA, avatar de l'organisateur.
-- Formats : story 9:16 et publication 1:1 ; fonds clair/sombre ; palette de marque (Sand, Carbon, lime, corail ; Manrope et Inter).
+- Formats : story 9:16 et publication 1:1 ; fonds clair/sombre ; palette de marque, direction « Mix » v1.1 (Sand, Carbon, corail pour l'action, sauge et bleu ciel pour les donnees ; Plus Jakarta Sans, Inter et JetBrains Mono ; voir docs/REDESIGN_MIX.md).
 - Partage via la feuille de partage native vers Instagram, WhatsApp, etc. Aucun envoi automatique ; l'utilisateur choisit.
 - Respect de la confidentialite : la trace affichee applique la zone de confidentialite ; option "sans trace".
 - Badge persistant dans le profil (collection de badges "finisher").

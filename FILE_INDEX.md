@@ -35,6 +35,13 @@
 #### UI Components (app/components/)
 ```
 📄 UIComponents.tsx          Design system and reusable components
+📄 TabBar.tsx                Floating Carbon tab bar
+📄 TopoHero.tsx              Sky gradient and contour lines behind hero titles
+```
+
+#### Design tokens (app/theme/)
+```
+📄 tokens.ts                 Colours, fonts, radii and letter-spacing (single source of truth)
 ```
 
 #### Type Definitions (app/types/)
@@ -61,6 +68,7 @@
 📄 TESTING.md                Testing guide, checklist, scenarios
 📄 IMPLEMENTATION_NOTES.md   Technical details, API reference, configuration
 📄 PROJECT_SUMMARY.md        Project completion summary and status
+📄 docs/REDESIGN_MIX.md      "Mix" redesign (v1.1): what changed, why, and how to roll back
 ```
 
 #### Reference
@@ -136,8 +144,13 @@ noma_tesst/
 │   │   ├── ActivitySummaryScreen.tsx
 │   │   └── ActivityHistoryScreen.tsx
 │   │
+│   ├── 📂 theme/                 Design tokens
+│   │   └── tokens.ts
+│   │
 │   ├── 📂 components/            Reusable UI
-│   │   └── UIComponents.tsx
+│   │   ├── UIComponents.tsx
+│   │   ├── TabBar.tsx
+│   │   └── TopoHero.tsx
 │   │
 │   ├── 📂 types/                 TypeScript definitions
 │   │   └── index.ts
@@ -214,8 +227,8 @@ noma_tesst/
 3. Lower = stricter, Higher = more lenient
 
 ### Customize Colors
-1. Open: `app/components/UIComponents.tsx` (line ~20)
-2. Edit: `NOMA_COLORS` object
+1. Open: `app/theme/tokens.ts`
+2. Edit: the `colors` object (keep the roles described in `docs/REDESIGN_MIX.md`)
 3. All UI automatically uses new colors
 
 ### Adjust Update Frequency

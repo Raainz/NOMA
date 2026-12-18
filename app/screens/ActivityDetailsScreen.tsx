@@ -12,7 +12,7 @@ import { useAnalytics } from '../context/AnalyticsContext';
 import { useSync } from '../context/SyncContext';
 import { SyncBadge } from '../components/SyncBadge';
 import { RouteMap } from '../components/RouteMap';
-import { Badge, Button, Card, FadeInView, NOMA_COLORS } from '../components/UIComponents';
+import { Badge, Button, Card, FadeInView, FONTS, NOMA_COLORS, Display, Kicker, displayStyle, monoStyle } from '../components/UIComponents';
 import { ElevationChart, LineChart } from '../components/Charts';
 import { InsightEmpty, Metric, SectionTitle, formatShortDate } from '../components/Blocks';
 import { prepareTrack } from '../analytics/track';
@@ -75,7 +75,7 @@ export const ActivityDetailsScreen: React.FC<{ route: { params: { activityId: st
   if (missing || !activity || !analysis || !summary) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: NOMA_COLORS.background, justifyContent: 'center', alignItems: 'center' }}>
-        <Text style={{ color: NOMA_COLORS.textSecondary }}>{missing ? 'Activité introuvable' : 'Chargement…'}</Text>
+        <Text style={{ fontFamily: FONTS.body, color: NOMA_COLORS.textSecondary }}>{missing ? 'Activité introuvable' : 'Chargement…'}</Text>
         {missing && <Button label="Retour" onPress={() => navigation.goBack()} style={{ marginTop: 20 }} />}
       </SafeAreaView>
     );
@@ -97,7 +97,7 @@ export const ActivityDetailsScreen: React.FC<{ route: { params: { activityId: st
           `Allure : ${paceText}/km\n\n#NOMA`,
       });
     } catch {
-      Alert.alert('Erreur', "Impossible de partager l'activité");
+      Alert.alert('Erreur', "Impossible de partager l’activité");
     }
   };
 
@@ -105,11 +105,11 @@ export const ActivityDetailsScreen: React.FC<{ route: { params: { activityId: st
     <SafeAreaView style={{ flex: 1, backgroundColor: NOMA_COLORS.background }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
         <FadeInView>
-          <Text style={{ fontSize: 28, fontWeight: '700', color: NOMA_COLORS.charcoal }}>{activity.name}</Text>
-          <Text style={{ fontSize: 13, color: NOMA_COLORS.textSecondary, marginTop: 4, marginBottom: 16 }}>
+          <Display size={32}>{activity.name}</Display>
+          <Kicker style={{ marginTop: 10, marginBottom: 16 }}>
             {formatShortDate(activity.startTime)} ·{' '}
             {new Date(activity.startTime).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
-          </Text>
+          </Kicker>
           <View style={{ marginBottom: 16, marginTop: -8 }}>
             <SyncBadge status={statusOf(activity.id)} />
           </View>
@@ -117,12 +117,12 @@ export const ActivityDetailsScreen: React.FC<{ route: { params: { activityId: st
 
         {achievements.length > 0 && (
           <FadeInView delay={40}>
-            <Card style={{ marginBottom: 16, borderColor: NOMA_COLORS.lime, borderWidth: 2 }}>
-              <Badge label="Succès" variant="primary" />
+            <Card selected style={{ marginBottom: 16 }}>
+              <Badge label="Succès" variant="coral" />
               {achievements.map((a) => (
                 <View key={a.id} style={{ marginTop: 10 }}>
-                  <Text style={{ fontSize: 15, fontWeight: '700', color: NOMA_COLORS.charcoal }}>{a.title}</Text>
-                  <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary }}>{a.description}</Text>
+                  <Text style={displayStyle(16)}>{a.title}</Text>
+                  <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: NOMA_COLORS.textSecondary, marginTop: 2 }}>{a.description}</Text>
                 </View>
               ))}
             </Card>
@@ -149,13 +149,13 @@ export const ActivityDetailsScreen: React.FC<{ route: { params: { activityId: st
               <Metric label="Vitesse max" value={s.maxSpeedKmh !== null ? s.maxSpeedKmh.toFixed(1) : '--'} unit="km/h" />
             </View>
             {s.interruptionCount > 0 && (
-              <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 12 }}>
+              <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 12 }}>
                 {s.interruptionCount} interruption{s.interruptionCount > 1 ? 's' : ''} détectée{s.interruptionCount > 1 ? 's' : ''} (pause ou perte GPS) :{' '}
                 {StatisticsService.formatDuration(s.interruptionMs)}
               </Text>
             )}
             {s.pausedMs !== null && s.pausedMs > 0 && (
-              <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 4 }}>
+              <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 4 }}>
                 Pauses enregistrées : {StatisticsService.formatDuration(s.pausedMs)}
               </Text>
             )}
@@ -168,39 +168,50 @@ export const ActivityDetailsScreen: React.FC<{ route: { params: { activityId: st
             <InsightEmpty message="Pas assez de données GPS pour calculer les kilomètres." />
           ) : (
             <>
-              <View style={{ flexDirection: 'row', paddingBottom: 6 }}>
-                <Text style={{ width: 40, fontSize: 11, color: NOMA_COLORS.textSecondary }}>KM</Text>
-                <Text style={{ flex: 1, fontSize: 11, color: NOMA_COLORS.textSecondary }}>ALLURE</Text>
-                <Text style={{ width: 70, fontSize: 11, color: NOMA_COLORS.textSecondary, textAlign: 'right' }}>TEMPS</Text>
-                <Text style={{ width: 50, fontSize: 11, color: NOMA_COLORS.textSecondary, textAlign: 'right' }}>D+</Text>
+              <View style={{ flexDirection: 'row', paddingBottom: 6, paddingHorizontal: 6 }}>
+                <Text style={[monoStyle(10), { width: 40 }]}>Km</Text>
+                <Text style={[monoStyle(10), { flex: 1 }]}>Allure</Text>
+                <Text style={[monoStyle(10), { width: 70, textAlign: 'right' }]}>Temps</Text>
+                <Text style={[monoStyle(10), { width: 50, textAlign: 'right' }]}>D+</Text>
               </View>
               {splits.map((sp) => {
                 const isFastest = fastest !== null && !sp.isPartial && sp.paceMinKm === fastest;
                 return (
                   <View
                     key={sp.index}
+                    accessible
+                    accessibilityLabel={`${sp.isPartial ? `Dernier tronçon, ${(sp.distanceMeters / 1000).toFixed(2)} km` : `Kilomètre ${sp.index}`} : ${StatisticsService.formatPace(sp.paceMinKm)} par km, ${StatisticsService.formatDuration(sp.durationMs)}, ${sp.elevationGain.toFixed(0)} m de dénivelé${isFastest ? ', le plus rapide' : ''}`}
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
                       paddingVertical: 8,
                       paddingHorizontal: 6,
-                      borderRadius: 8,
-                      backgroundColor: isFastest ? NOMA_COLORS.lime + '55' : 'transparent',
+                      borderRadius: 10,
+                      backgroundColor: isFastest ? NOMA_COLORS.skyWash : 'transparent',
+                      borderWidth: isFastest ? 1 : 0,
+                      borderColor: NOMA_COLORS.sky,
                     }}
                   >
-                    <Text style={{ width: 34, fontWeight: '700', color: NOMA_COLORS.charcoal }}>
+                    <Text style={{ width: 40, fontFamily: FONTS.headingBold, color: NOMA_COLORS.carbon }}>
                       {sp.isPartial ? (sp.distanceMeters / 1000).toFixed(2) : sp.index}
                     </Text>
-                    <Text style={{ flex: 1, color: NOMA_COLORS.charcoal }}>{StatisticsService.formatPace(sp.paceMinKm)}/km</Text>
-                    <Text style={{ width: 70, textAlign: 'right', color: NOMA_COLORS.charcoal }}>
+                    <Text style={{ flex: 1, fontFamily: isFastest ? FONTS.bodySemiBold : FONTS.body, color: NOMA_COLORS.carbon }}>
+                      {StatisticsService.formatPace(sp.paceMinKm)}/km
+                    </Text>
+                    <Text style={{ width: 70, textAlign: 'right', fontFamily: FONTS.body, color: NOMA_COLORS.carbon }}>
                       {StatisticsService.formatDuration(sp.durationMs)}
                     </Text>
-                    <Text style={{ width: 50, textAlign: 'right', color: NOMA_COLORS.textSecondary }}>
+                    <Text style={{ width: 50, textAlign: 'right', fontFamily: FONTS.body, color: NOMA_COLORS.textSecondary }}>
                       +{sp.elevationGain.toFixed(0)}
                     </Text>
                   </View>
                 );
               })}
+              {fastest !== null && Number.isFinite(fastest) && (
+                <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 8 }}>
+                  Le kilomètre le plus rapide est encadré en bleu ciel.
+                </Text>
+              )}
             </>
           )}
         </Card>
@@ -236,13 +247,11 @@ export const ActivityDetailsScreen: React.FC<{ route: { params: { activityId: st
             attempts.map(({ attempt, segment, isBest }) => (
               <View key={attempt.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: '700', color: NOMA_COLORS.charcoal }}>{segment!.name}</Text>
-                  <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary }}>
-                    {(segment!.lengthMeters / 1000).toFixed(2)} km
-                  </Text>
+                  <Text style={displayStyle(15)}>{segment!.name}</Text>
+                  <Kicker style={{ marginTop: 2 }}>{(segment!.lengthMeters / 1000).toFixed(2)} km</Kicker>
                 </View>
-                {isBest && <Badge label="Meilleur" variant="primary" />}
-                <Text style={{ marginLeft: 10, fontWeight: '700', color: NOMA_COLORS.charcoal }}>
+                {isBest && <Badge label="Meilleur" variant="coral" />}
+                <Text style={{ marginLeft: 10, fontFamily: FONTS.headingBold, fontSize: 15, color: NOMA_COLORS.carbon }}>
                   {formatRecordTime(attempt.elapsedMs)}
                 </Text>
               </View>

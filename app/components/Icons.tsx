@@ -20,7 +20,11 @@ export type IconName =
   | 'wifi-off'
   | 'alert'
   | 'search'
-  | 'play';
+  | 'play'
+  | 'arrow-right'
+  | 'chevron-left'
+  | 'chevron-right'
+  | 'pause';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   home: <Path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" />,
@@ -72,14 +76,30 @@ const PATHS: Record<IconName, React.ReactNode> = {
     </>
   ),
   play: <Path d="M8 5l11 7-11 7z" />,
+  'arrow-right': <Path d="M4 12h16M14 6l6 6-6 6" />,
+  'chevron-left': <Path d="M15 5l-7 7 7 7" />,
+  'chevron-right': <Path d="M9 5l7 7-7 7" />,
+  pause: <Path d="M8 5v14M16 5v14" />,
 };
 
-export const Icon: React.FC<{ name: IconName; size?: number; color?: string }> = ({
+export const Icon: React.FC<{ name: IconName; size?: number; color?: string; strokeWidth?: number }> = ({
   name,
   size = 24,
   color = colors.carbon,
+  strokeWidth = 1.8,
 }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+  <Svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth={strokeWidth}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    accessibilityElementsHidden
+    importantForAccessibility="no-hide-descendants"
+  >
     {PATHS[name]}
   </Svg>
 );

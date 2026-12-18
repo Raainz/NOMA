@@ -23,7 +23,7 @@ export const PR_DISTANCES: PRDistance[] = [
   { key: '3k', meters: 3000, label: '3 km' },
   { key: '5k', meters: 5000, label: '5 km' },
   { key: '10k', meters: 10000, label: '10 km' },
-  { key: 'half', meters: 21097.5, label: 'Half marathon' },
+  { key: 'half', meters: 21097.5, label: 'Semi-marathon' },
   { key: 'marathon', meters: 42195, label: 'Marathon' },
 ];
 
@@ -165,8 +165,8 @@ export function analyzeActivity(activity: Activity, store: PersonalRecordsStore)
         ? {
             id: `ach:${entry.id}`,
             type: 'personal_record',
-            title: `New ${dist.label} PR`,
-            description: `${formatRecordTime(effort.durationMs)} - ${formatRecordTime(entry.improvement as number)} faster than before`,
+            title: `Nouveau record : ${dist.label}`,
+            description: `${formatRecordTime(effort.durationMs)}, soit ${formatRecordTime(entry.improvement as number)} de mieux qu’avant`,
             recordKey,
             activityId: activity.id,
             achievedAt,
@@ -175,8 +175,8 @@ export function analyzeActivity(activity: Activity, store: PersonalRecordsStore)
         : {
             id: `ach:${entry.id}`,
             type: 'first_effort',
-            title: `First ${dist.label}`,
-            description: `${formatRecordTime(effort.durationMs)} - your first recorded ${dist.label}`,
+            title: `Premier effort : ${dist.label}`,
+            description: `${formatRecordTime(effort.durationMs)}, votre premier ${dist.label.toLowerCase()} enregistré`,
             recordKey,
             activityId: activity.id,
             achievedAt,
@@ -205,8 +205,8 @@ export function analyzeActivity(activity: Activity, store: PersonalRecordsStore)
       achievements.push({
         id: `ach:${entry.id}`,
         type: 'longest_activity',
-        title: 'Longest activity',
-        description: `${(distanceM / 1000).toFixed(2)} km - ${((entry.improvement as number) / 1000).toFixed(2)} km further than before`,
+        title: 'Plus longue sortie',
+        description: `${(distanceM / 1000).toFixed(2)} km, soit ${((entry.improvement as number) / 1000).toFixed(2)} km de plus qu’avant`,
         recordKey: LONGEST_KEY,
         activityId: activity.id,
         achievedAt,

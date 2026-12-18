@@ -6,6 +6,7 @@ import React, { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { Coordinate } from '../explorer/RouteGenerationService';
+import { colors, radius } from '../theme/tokens';
 
 export const StartPointMap: React.FC<{
   value: Coordinate | null;
@@ -19,7 +20,7 @@ export const StartPointMap: React.FC<{
   }, [value]);
 
   return (
-    <View style={{ height, borderRadius: 16, overflow: 'hidden' }}>
+    <View style={{ height, borderRadius: radius.card, overflow: 'hidden' }}>
       <MapView
         ref={ref}
         style={{ flex: 1 }}
@@ -30,7 +31,7 @@ export const StartPointMap: React.FC<{
         }
         onPress={(e) => onChange(e.nativeEvent.coordinate)}
       >
-        {value && <Marker coordinate={value} pinColor="orange" />}
+        {value && <Marker coordinate={value} pinColor={colors.coral} title="Départ" />}
       </MapView>
     </View>
   );

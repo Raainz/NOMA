@@ -8,7 +8,7 @@ import React, { useMemo, useState } from 'react';
 import { View, Text, ScrollView, SafeAreaView, RefreshControl } from 'react-native';
 import { useSummaries } from '../hooks/useSummaries';
 import { useAnalytics } from '../context/AnalyticsContext';
-import { Button, Card, FadeInView, FONTS, NOMA_COLORS } from '../components/UIComponents';
+import { Button, Card, FadeInView, FONTS, NOMA_COLORS, displayStyle, monoStyle } from '../components/UIComponents';
 import { BarChart, LineChart } from '../components/Charts';
 import { DeltaText, InsightEmpty, Metric, ScreenTitle, SectionTitle, formatShortDate } from '../components/Blocks';
 import { ActivityCalendar, BandBars, LabelWithInfo, MetricInfo, PeriodSelector } from '../components/Insights';
@@ -27,11 +27,11 @@ import {
   weeklyTrendForRange,
 } from '../analytics/periods';
 import { LONGEST_KEY, PR_DISTANCES, currentRecords, formatRecordTime } from '../analytics/personalRecords';
-import { comparisonCaption, fr, monthName } from '../i18n/fr';
+import { comparisonCaption, fr, monthShort } from '../i18n/fr';
 
 const dayMonth = (ts: number) => {
   const d = new Date(ts);
-  return `${d.getDate()} ${monthName(d.getMonth()).slice(0, 4)}.`;
+  return `${d.getDate()} ${monthShort(d.getMonth())}`;
 };
 
 const paceText = (v: number | null) => (v !== null ? `${StatisticsService.formatPace(v)}/km` : fr.common.noData);
@@ -87,7 +87,7 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
     <SafeAreaView style={{ flex: 1, backgroundColor: NOMA_COLORS.background }}>
       <ScrollView
         contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={NOMA_COLORS.charcoal} />}
+        refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={NOMA_COLORS.carbon} />}
       >
         <ScreenTitle title={fr.performance.title} subtitle={fr.performance.subtitle} />
 
@@ -97,11 +97,11 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
           </Card>
         ) : !hasAny ? (
           <Card style={{ alignItems: 'center', paddingVertical: 28 }}>
-            <Text style={{ fontFamily: FONTS.heading, fontSize: 18, color: NOMA_COLORS.charcoal, marginBottom: 8 }}>{fr.performance.emptyTitle}</Text>
+            <Text style={[displayStyle(20), { marginBottom: 8, textAlign: 'center' }]}>{fr.performance.emptyTitle}</Text>
             <Text style={{ fontFamily: FONTS.body, fontSize: 14, lineHeight: 21, color: NOMA_COLORS.textSecondary, textAlign: 'center', marginBottom: 20 }}>
               {fr.performance.emptyBody}
             </Text>
-            <Button label={fr.common.startRecording} variant="action" onPress={() => navigation?.navigate('Record')} />
+            <Button label={fr.common.startRecording} variant="action" onPress={() => navigation?.navigate('Record')} trailingArrow />
           </Card>
         ) : (
           <>
@@ -132,16 +132,16 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
                       <Metric label={fr.metrics.elevation} value={elevation !== null ? elevation.toFixed(0) : fr.common.noData} unit="m" />
                     </View>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
-                      <MetricInfo metric="moving" />
-                      <MetricInfo metric="pace" />
-                      <MetricInfo metric="elevation" />
+                      {(['moving', 'pace', 'elevation'] as const).map((metric) => (
+                        <View key={metric} style={{ flex: 1, alignItems: 'flex-start' }}>
+                          <MetricInfo metric={metric} />
+                        </View>
+                      ))}
                     </View>
 
-                    <View style={{ marginTop: 8, borderTopWidth: 1, borderTopColor: NOMA_COLORS.greige, paddingTop: 12 }}>
+                    <View style={{ marginTop: 8, borderTopWidth: 1, borderTopColor: NOMA_COLORS.border, paddingTop: 12 }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, color: NOMA_COLORS.textSecondary, flexShrink: 1 }}>
-                          {comparisonCaption[effective].toUpperCase()}
-                        </Text>
+                        <Text style={[monoStyle(11), { flexShrink: 1 }]}>{comparisonCaption[effective]}</Text>
                         <MetricInfo metric="comparison" />
                       </View>
                       {comparison.status !== 'ok' || !comparison.comparison ? (
@@ -154,7 +154,7 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
                           <DeltaText percent={comparison.comparison.duration.percent} suffix="de temps en mouvement" />
                           <DeltaText percent={comparison.comparison.pace.percent} betterWhenLower suffix="d’allure moyenne" />
                           {!comparison.paceComparable && (
-                            <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary }}>
+                            <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: NOMA_COLORS.textSecondary }}>
                               Allure non comparée : moins de 3 km sur l’une des périodes.
                             </Text>
                           )}
@@ -171,9 +171,7 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
                 <FadeInView delay={60}>
                   <Card style={{ marginBottom: 16 }}>
                     <SectionTitle title={fr.performance.evolution} />
-                    <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, color: NOMA_COLORS.textSecondary, marginBottom: 8 }}>
-                      {fr.performance.weeklyDistance.toUpperCase()}
-                    </Text>
+                    <Text style={[monoStyle(11), { marginBottom: 8 }]}>{fr.performance.weeklyDistance}</Text>
                     <BarChart
                       unit="km"
                       data={trend.map((t) => ({
@@ -186,9 +184,7 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
                     />
 
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 12 }}>
-                      <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, color: NOMA_COLORS.textSecondary }}>
-                        {fr.performance.movingAverage.toUpperCase()}
-                      </Text>
+                      <Text style={monoStyle(11)}>{fr.performance.movingAverage}</Text>
                       <MetricInfo metric="movingAverage" />
                     </View>
                     {averagePoints.length < 2 ? (
@@ -202,9 +198,7 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
                       />
                     )}
 
-                    <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 12, marginBottom: 8 }}>
-                      {fr.performance.pace.toUpperCase()}
-                    </Text>
+                    <Text style={[monoStyle(11), { marginTop: 12, marginBottom: 8 }]}>{fr.performance.pace}</Text>
                     {pace.length < 2 ? (
                       <InsightEmpty message={fr.performance.paceEmpty} />
                     ) : (
@@ -221,13 +215,9 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
                 <FadeInView delay={100}>
                   <Card style={{ marginBottom: 16 }}>
                     <LabelWithInfo label={fr.performance.distribution} metric="distribution" />
-                    <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, color: NOMA_COLORS.textSecondary, marginVertical: 8 }}>
-                      {fr.performance.byDistance.toUpperCase()}
-                    </Text>
+                    <Text style={[monoStyle(11), { marginVertical: 8 }]}>{fr.performance.byDistance}</Text>
                     <BandBars rows={byDistance} />
-                    <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, color: NOMA_COLORS.textSecondary, marginVertical: 8 }}>
-                      {fr.performance.byDuration.toUpperCase()}
-                    </Text>
+                    <Text style={[monoStyle(11), { marginVertical: 8 }]}>{fr.performance.byDuration}</Text>
                     <BandBars rows={byDuration} />
                   </Card>
                 </FadeInView>
@@ -269,7 +259,7 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
                       style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8 }}
                     >
                       <Text style={{ fontFamily: FONTS.bodyMedium, fontSize: 14, color: NOMA_COLORS.text }}>{r.label}</Text>
-                      <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 14, color: NOMA_COLORS.charcoal }}>
+                      <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 14, color: NOMA_COLORS.carbon }}>
                         {value} · {formatShortDate(e.achievedAt)}
                       </Text>
                     </View>
@@ -278,7 +268,7 @@ export const PerformanceScreen: React.FC<{ navigation?: any }> = ({ navigation }
               )}
               {navigation && (
                 <View style={{ marginTop: 8 }}>
-                  <Button label={fr.performance.allRecords} variant="secondary" size="small" onPress={() => navigation.navigate('Records')} />
+                  <Button label={fr.performance.allRecords} variant="secondary" size="small" trailingArrow onPress={() => navigation.navigate('Records')} />
                 </View>
               )}
             </Card>

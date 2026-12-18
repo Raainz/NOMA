@@ -65,7 +65,7 @@ Hors perimetre : centralisation backend des PR et segments, modification de `per
 - Acceptation : aucune nouvelle entree d'onglet ; chaque indicateur relie a ses activites en deux appuis ; etat vide avec invitation a enregistrer.
 
 ### P4.4 Visualisation et UX (complexite elevee)
-- Francais complet (objet de chaines unique), graphiques interactifs (valeur au toucher, annotations), alternative en liste, accessibilite (libelles, role, resume textuel, cibles >= 44 px), fiches d'explication des metriques, pastilles de synchronisation (icone et texte), etats vides, direction artistique Sand/Carbon, lime avec moderation, corail pour l'interaction.
+- Francais complet (objet de chaines unique), graphiques interactifs (valeur au toucher, annotations), alternative en liste, accessibilite (libelles, role, resume textuel, cibles >= 44 px), fiches d'explication des metriques, pastilles de synchronisation (icone et texte), etats vides, direction artistique Sand/Carbon, corail pour l'interaction (le lime prevu ici a ete retire par la direction "Mix" v1.1 : les donnees sont en sauge et bleu ciel, voir docs/REDESIGN_MIX.md).
 - `LineChart` en SVG (dependance deja presente).
 - Acceptation : aucune chaine anglaise visible, chaque graphique a un libelle accessible, valeurs cles accessibles au toucher.
 

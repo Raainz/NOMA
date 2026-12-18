@@ -17,7 +17,7 @@ Segments personnels	Tronçons >= 400 m parcourus deux fois dans le même sens ; 
 Insights	Volumes hebdo/mensuels, comparaison période précédente, allure et fréquence.	Calculs agrégés côté serveur, avec règles temporelles cohérentes.
 Analyse historique	Anciennes activités analysées au démarrage sans modification.	Créer une tâche de migration/recalcul non destructive, traçable et rejouable.
 Écrans	Home, Record, Activities, Insights, Records, détail activité.	Les endpoints doivent alimenter ces écrans sans dupliquer inutilement la logique métier.
-Design	Sand, Carbon, lime et corail ; Manrope et Inter ; graphiques sans bibliothèque.	Le backend reste indépendant de la présentation ; il renvoie des données et unités explicites.
+Design	Direction « Mix » (v1.1) : Sable, Carbone, Corail pour l’action, Sauge et Bleu ciel pour les données ; Plus Jakarta Sans, Inter et JetBrains Mono ; graphiques sans bibliothèque (voir docs/REDESIGN_MIX.md).	Le backend reste indépendant de la présentation ; il renvoie des données et unités explicites.
 
 Important : les fonctionnalités ci-dessus sont considérées comme déjà présentes dans le client mobile, mais elles n'ont pas encore été validées sur un téléphone réel. Elles ne sont donc pas déclarées comme testées en conditions terrain. Ce document distingue systématiquement l'existant mobile, les services backend à créer et les fonctionnalités futures.
 2. Vision fonctionnelle de NOMA

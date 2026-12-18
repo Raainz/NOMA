@@ -31,8 +31,8 @@ NOMA GPS Activity Tracker is a complete MVP for running activity tracking with r
 - Activity history management
 
 ✅ **User Interface**
-- Premium Lifestyle design (lime green #00FF00)
-- Dark mode interface (navy #0A0E27)
+- "Mix" design direction (v1.1): Sand background, Carbon structure, Coral for action, editorial uppercase titles
+- Dark live tracking screen only (#101715), for readability outdoors
 - Responsive mobile-first layout
 - Smooth navigation and transitions
 - Real-time stat displays
@@ -202,26 +202,37 @@ StatisticsService.formatDuration(3723)  // "1:02:03"
 
 ### UI Theme Customization
 
-**File**: `app/components/UIComponents.tsx`, lines 20-50
+**Source of truth**: `app/theme/tokens.ts`. `NOMA_COLORS` and `FONTS` in
+`app/components/UIComponents.tsx` re-export the same values for the components.
 
 ```typescript
-export const NOMA_COLORS = {
-  primary: '#00FF00',           // Lime green (signature color)
-  primaryDark: '#00CC00',       // Darker variant
-  background: '#0A0E27',        // Dark navy background
-  backgroundLight: '#1A1F3A',   // Lighter navy
-  surface: '#15192E',           // Card background
-  surfaceLight: '#2D3142',      // Light card background
-  text: '#FFFFFF',              // Primary text
-  textSecondary: '#B0B0C0',     // Secondary text
-  // ... other colors
+export const colors = {
+  carbon: '#141916',        // Structure, main text, dark cards
+  sand: '#F5F1E8',          // App background
+  coral: '#FF704F',         // Action, selection, records, current period
+  seaGreen: '#4C8F89',      // Data (bars, levels)
+  sky: '#9CC8D8',           // Data, maps, highlighted split
+  surface: '#FFFFFF',       // Cards
+  border: '#E5E0D6',        // Hairline borders
+  text: '#202522',
+  textSecondary: '#666D68',
+  // ... success, warning, error, runBackground (live tracking)
+};
+
+export const fonts = {
+  display: 'PlusJakartaSans_800ExtraBold', // Uppercase titles
+  headingBold: 'PlusJakartaSans_700Bold',
+  body: 'Inter_400Regular',                 // + bodyMedium, bodySemiBold
+  mono: 'JetBrainsMono_500Medium',          // Uppercase micro-labels
 };
 ```
 
-To change theme:
-1. Modify color values above
-2. All UI automatically updates
-3. No need to change individual components
+To change the theme:
+1. Change the values in `app/theme/tokens.ts`
+2. Components and screens pick them up automatically: no colour is hard-coded elsewhere
+3. Keep the colour roles (Coral never as small text on a light background: insufficient contrast)
+
+See `docs/REDESIGN_MIX.md` for the rules and the rollback procedure.
 
 ---
 

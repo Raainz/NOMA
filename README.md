@@ -18,13 +18,14 @@ Premium Lifestyle running app with real-time GPS tracking, similar to Strava.
 - **Activity Summary**: Post-session statistics with GPS visualization
 - **Activity History**: Local storage of all sessions with filtering and sorting
 
-### Design
-- Premium Lifestyle aesthetic with signature lime green (#00FF00)
-- Mobile-first responsive design
-- Subtle animations and transitions
-- Dark mode interface (navy #0A0E27)
-- Large, visible stats display
-- Intuitive control buttons
+### Design (direction "Mix", v1.1)
+- Editorial running look on a light Sand background (#F5F1E8), with Carbon (#141916) for structure and text
+- Coral (#FF704F) for action, selection, records and the current period; Sea Green (#4C8F89) and Sky Blue (#9CC8D8) for data
+- Large uppercase titles in Plus Jakarta Sans ExtraBold, interface text in Inter, labels in JetBrains Mono
+- White cards with a 22 px radius and a hairline border, no shadows
+- Floating Carbon tab bar and a sky-gradient hero with contour lines
+- The live tracking screen stays dark (#101715) for readability outdoors
+- Full details and rollback: [docs/REDESIGN_MIX.md](docs/REDESIGN_MIX.md)
 
 ## Project Structure
 
@@ -41,8 +42,12 @@ noma_tesst/
 │   │   ├── LiveTrackingScreen.tsx     # Active tracking UI
 │   │   ├── ActivitySummaryScreen.tsx  # Post-activity summary
 │   │   └── ActivityHistoryScreen.tsx  # Activity list & history
+│   ├── theme/
+│   │   └── tokens.ts                 # Design tokens (colours, fonts, radii, tracking)
 │   ├── components/            # Reusable UI components
-│   │   └── UIComponents.tsx          # NOMA design system
+│   │   ├── UIComponents.tsx          # NOMA design system (Button, Card, Display, Kicker...)
+│   │   ├── TabBar.tsx                # Floating Carbon tab bar
+│   │   └── TopoHero.tsx              # Sky gradient and contour lines behind hero titles
 │   ├── types/                 # TypeScript definitions
 │   │   └── index.ts           # Core types
 │   ├── utils/                 # Utility functions
@@ -349,7 +354,7 @@ Guidelines for contributors:
 2. Use existing UI components from `UIComponents.tsx`
 3. Add tests for new services
 4. Document edge cases and limitations
-5. Follow NOMA design system (lime green primary color)
+5. Follow the NOMA design system: tokens in `app/theme/tokens.ts`, rules in `docs/REDESIGN_MIX.md` (Coral for action only, no hard-coded colours)
 
 ## License
 

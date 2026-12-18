@@ -6,7 +6,7 @@ import React, { useCallback, useState } from 'react';
 import { Alert, Linking, SafeAreaView, ScrollView, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import * as Location from 'expo-location';
-import { Badge, Button, Card, NOMA_COLORS, FONTS } from '../components/UIComponents';
+import { Badge, Button, Card, NOMA_COLORS, FONTS, displayStyle } from '../components/UIComponents';
 import { ScreenTitle } from '../components/Blocks';
 import { useSummaries } from '../hooks/useSummaries';
 import { useAuth } from '../context/AuthContext';
@@ -58,8 +58,8 @@ export const ProfileScreen: React.FC = () => {
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
         <ScreenTitle title="Profil" subtitle="Compte et confidentialité" />
 
-        <Card style={{ marginTop: 20 }}>
-          <Text style={{ fontFamily: FONTS.heading, fontSize: 17, color: NOMA_COLORS.text }}>Compte</Text>
+        <Card>
+          <Text accessibilityRole="header" style={displayStyle(17)}>Compte</Text>
           <Text style={{ fontFamily: FONTS.bodyMedium, fontSize: 15, color: NOMA_COLORS.text, marginTop: 8 }}>
             {user?.display_name || user?.email || 'Connecté'}
           </Text>
@@ -71,9 +71,9 @@ export const ProfileScreen: React.FC = () => {
         </Card>
 
         <Card style={{ marginTop: 16 }}>
-          <Text style={{ fontFamily: FONTS.heading, fontSize: 17, color: NOMA_COLORS.text }}>Synchronisation</Text>
-          <Row label="Sauvegardées" value={<Text style={{ fontFamily: FONTS.bodySemiBold }}>{counts.synced}</Text>} />
-          <Row label="En attente" value={<Text style={{ fontFamily: FONTS.bodySemiBold }}>{counts.pending}</Text>} />
+          <Text accessibilityRole="header" style={displayStyle(17)}>Synchronisation</Text>
+          <Row label="Sauvegardées" value={<Text style={displayStyle(18)}>{counts.synced}</Text>} />
+          <Row label="En attente" value={<Text style={displayStyle(18)}>{counts.pending}</Text>} />
           {counts.failed > 0 && (
             <Row label="Échecs" value={<Badge label={String(counts.failed)} variant="danger" />} />
           )}
@@ -91,7 +91,7 @@ export const ProfileScreen: React.FC = () => {
         </Card>
 
         <Card style={{ marginTop: 16 }}>
-          <Text style={{ fontFamily: FONTS.heading, fontSize: 17, color: NOMA_COLORS.text }}>Localisation</Text>
+          <Text accessibilityRole="header" style={displayStyle(17)}>Localisation</Text>
           <Row
             label="Autorisation"
             value={
@@ -105,7 +105,7 @@ export const ProfileScreen: React.FC = () => {
           {perm === 'denied' && (
             <>
               <Text style={{ fontFamily: FONTS.body, fontSize: 13, lineHeight: 19, color: NOMA_COLORS.textSecondary, marginBottom: 10 }}>
-                Sans localisation, l'enregistrement est impossible. Activez-la dans les réglages du téléphone.
+                Sans localisation, l’enregistrement est impossible. Activez-la dans les réglages du téléphone.
               </Text>
               <Button label="Ouvrir les réglages" size="small" variant="secondary" onPress={() => Linking.openSettings()} />
             </>
@@ -113,10 +113,10 @@ export const ProfileScreen: React.FC = () => {
         </Card>
 
         <Card style={{ marginTop: 16 }}>
-          <Text style={{ fontFamily: FONTS.heading, fontSize: 17, color: NOMA_COLORS.text }}>Données</Text>
-          <Row label="Activités enregistrées" value={<Text style={{ fontFamily: FONTS.bodySemiBold }}>{summaries.length}</Text>} />
+          <Text accessibilityRole="header" style={displayStyle(17)}>Données</Text>
+          <Row label="Activités enregistrées" value={<Text style={displayStyle(18)}>{summaries.length}</Text>} />
           <Text style={{ fontFamily: FONTS.body, fontSize: 13, lineHeight: 19, color: NOMA_COLORS.textSecondary }}>
-            Vos sorties, y compris le tracé GPS, sont enregistrées d'abord sur votre téléphone puis sauvegardées sur votre compte. Elles ne sont visibles que par vous.
+            Vos sorties, y compris le tracé GPS, sont enregistrées d’abord sur votre téléphone puis sauvegardées sur votre compte. Elles ne sont visibles que par vous.
           </Text>
         </Card>
       </ScrollView>

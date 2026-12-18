@@ -63,12 +63,15 @@ future backend sync.
 
 ## Design system
 
-Palette in `NOMA_COLORS` (`UIComponents.tsx`) follows the brand book: Carbon `#141916` (structure,
-text), Sand `#F5F1E8` (backgrounds), Coral `#FF704F` (actions, CTA, GPS trace), Mediterranean
-`#91C9D8` (exploration, maps), Lime `#B9F34A` (performance: data, records, primary buttons), Sea Green
-`#267F7B` (secondary, elevation). Typography: Manrope (titles) and Inter (interface), loaded in
-`App.tsx`. Signature elements: letter-spaced `Wordmark` and the short lime `AccentBar`. Legacy
-colour keys are kept as aliases. Charts are plain Views (`components/Charts.tsx`), no chart dependency.
+Direction "Mix" (v1.1), detailed in `docs/REDESIGN_MIX.md`. Tokens live in `app/theme/tokens.ts`;
+`NOMA_COLORS` and `FONTS` (`UIComponents.tsx`) re-export them. Colour roles: Carbon `#141916`
+(structure, text, dark cards), Sand `#F5F1E8` (backgrounds), Coral `#FF704F` (action, selection,
+records, current period), Sea Green `#4C8F89` (data: bars, calendar levels, distribution), Sky Blue
+`#9CC8D8` (data points, maps, fastest split). Lime is no longer used. Typography: Plus Jakarta Sans
+ExtraBold uppercase for titles and figures, Inter for text, JetBrains Mono for uppercase labels
+(loaded in `App.tsx`). Signature elements: letter-spaced `Wordmark` with the short Coral `AccentBar`,
+floating Carbon tab bar (`TabBar.tsx`), sky gradient with contour lines (`TopoHero.tsx`). Charts are
+plain Views (`components/Charts.tsx`), no chart dependency.
 
 ## Tests
 

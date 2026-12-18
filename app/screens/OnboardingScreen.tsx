@@ -6,7 +6,8 @@
 import React, { useState } from 'react';
 import { SafeAreaView, Text, View } from 'react-native';
 import * as Location from 'expo-location';
-import { Button, FadeInView, NOMA_COLORS, FONTS, Wordmark } from '../components/UIComponents';
+import { Button, Display, FadeInView, Kicker, NOMA_COLORS, FONTS, Wordmark } from '../components/UIComponents';
+import { TopoHero } from '../components/TopoHero';
 import { Icon, IconName } from '../components/Icons';
 import { colors } from '../theme/tokens';
 
@@ -24,7 +25,7 @@ const STEPS: { icon: IconName; title: string; body: string }[] = [
   {
     icon: 'pin',
     title: 'Pourquoi la localisation ?',
-    body: 'Votre position sert uniquement à tracer vos sorties. Elle reste sur votre téléphone. Vous pouvez continuer sans l\'autoriser, mais l\'enregistrement ne fonctionnera pas.',
+    body: 'Votre position sert uniquement à tracer vos sorties. Elle reste sur votre téléphone. Vous pouvez continuer sans l’autoriser, mais l’enregistrement ne fonctionnera pas.',
   },
 ];
 
@@ -48,48 +49,54 @@ export const OnboardingScreen: React.FC<{ onDone: () => void }> = ({ onDone }) =
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: NOMA_COLORS.background, padding: 24 }}>
-      <Wordmark size={20} />
-      <FadeInView key={index} style={{ flex: 1, justifyContent: 'center' }}>
-        <View
-          style={{
-            width: 72,
-            height: 72,
-            borderRadius: 24,
-            backgroundColor: colors.carbon,
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: 24,
-          }}
-        >
-          <Icon name={step.icon} size={32} color={colors.lime} />
+    <SafeAreaView style={{ flex: 1, backgroundColor: NOMA_COLORS.background }}>
+      <TopoHero height={360} />
+      <View style={{ flex: 1, padding: 24 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Wordmark size={20} />
+          <Kicker color={NOMA_COLORS.text}>{`Étape ${index + 1} / ${STEPS.length}`}</Kicker>
         </View>
-        <Text style={{ fontFamily: FONTS.headingBold, fontSize: 30, lineHeight: 36, color: colors.text }}>{step.title}</Text>
-        <Text style={{ fontFamily: FONTS.body, fontSize: 16, lineHeight: 24, color: colors.textSecondary, marginTop: 12 }}>
-          {step.body}
-        </Text>
-      </FadeInView>
-
-      <View style={{ flexDirection: 'row', gap: 6, marginBottom: 20 }}>
-        {STEPS.map((_, i) => (
+        <FadeInView key={index} style={{ flex: 1, justifyContent: 'center' }}>
           <View
-            key={i}
-            style={{ height: 4, flex: i === index ? 2 : 1, borderRadius: 2, backgroundColor: i === index ? colors.coral : colors.border }}
-          />
-        ))}
-      </View>
+            style={{
+              width: 72,
+              height: 72,
+              borderRadius: 24,
+              backgroundColor: colors.carbon,
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: 24,
+            }}
+          >
+            <Icon name={step.icon} size={32} color={colors.coral} />
+          </View>
+          <Display size={38}>{step.title}</Display>
+          <Text style={{ fontFamily: FONTS.body, fontSize: 16, lineHeight: 24, color: colors.textSecondary, marginTop: 12 }}>
+            {step.body}
+          </Text>
+        </FadeInView>
 
-      {last ? (
-        <>
-          <Button label="Autoriser la localisation" size="large" loading={asking} onPress={() => finish(true)} />
-          <Button label="Plus tard" variant="secondary" size="large" onPress={() => finish(false)} style={{ marginTop: 10 }} />
-        </>
-      ) : (
-        <>
-          <Button label="Continuer" size="large" onPress={() => setIndex(index + 1)} />
-          <Button label="Passer" variant="secondary" size="large" onPress={() => setIndex(STEPS.length - 1)} style={{ marginTop: 10 }} />
-        </>
-      )}
+        <View style={{ flexDirection: 'row', gap: 6, marginBottom: 20 }}>
+          {STEPS.map((_, i) => (
+            <View
+              key={i}
+              style={{ height: 4, flex: 1, borderRadius: 2, backgroundColor: i <= index ? colors.carbon : colors.borderStrong }}
+            />
+          ))}
+        </View>
+
+        {last ? (
+          <>
+            <Button label="Autoriser la localisation" size="large" loading={asking} onPress={() => finish(true)} trailingArrow />
+            <Button label="Plus tard" variant="secondary" size="large" onPress={() => finish(false)} style={{ marginTop: 10 }} />
+          </>
+        ) : (
+          <>
+            <Button label="Continuer" size="large" onPress={() => setIndex(index + 1)} trailingArrow />
+            <Button label="Passer" variant="secondary" size="large" onPress={() => setIndex(STEPS.length - 1)} style={{ marginTop: 10 }} />
+          </>
+        )}
+      </View>
     </SafeAreaView>
   );
 };

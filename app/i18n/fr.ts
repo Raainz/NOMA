@@ -32,7 +32,7 @@ export const metricGlossary: Record<MetricKey, MetricExplanation> = {
     title: 'Distance',
     definition: 'Longueur du parcours enregistré par le GPS.',
     method:
-      "Calculée sur la trace nettoyée : les points imprécis ou aberrants sont écartés et aucune distance n'est ajoutée pendant une interruption du signal.",
+      "Calculée sur la trace nettoyée : les points imprécis ou aberrants sont écartés et aucune distance n’est ajoutée pendant une interruption du signal.",
     limits: 'Le GPS a une marge d’erreur : sur un trajet bruité, la distance peut varier de quelques dizaines de mètres.',
   },
   elapsed: {
@@ -65,7 +65,7 @@ export const metricGlossary: Record<MetricKey, MetricExplanation> = {
     method:
       'Altitudes du GPS lissées, puis seules les variations d’au moins 3 m sont comptées.',
     limits:
-      "L’altitude GPS est moins précise que la position : le chiffre est une estimation. Il n’est pas affiché si trop de points n'ont pas d'altitude.",
+      "L’altitude GPS est moins précise que la position : le chiffre est une estimation. Il n’est pas affiché si trop de points n’ont pas d’altitude.",
   },
   maxSpeed: {
     title: 'Vitesse maximale',
@@ -197,4 +197,7 @@ export const fr = {
 
 const MONTHS_LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 export const monthName = (month: number): string => MONTHS_LONG[((month % 12) + 12) % 12];
+/** Abréviations usuelles des mois (« 7 déc. », « 3 juin »), sans couper au milieu d’un mot. */
+const MONTHS_SHORT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+export const monthShort = (month: number): string => MONTHS_SHORT[((month % 12) + 12) % 12];
 export const WEEKDAYS_SHORT = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];

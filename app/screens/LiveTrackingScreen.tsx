@@ -1,6 +1,7 @@
 /**
  * Live Tracking Screen
- * Start form + dark in-run view with large, glanceable figures.
+ * Start form + dark in-run view with large, glanceable figures (direction « Mix »:
+ * display figures in Sable on Carbone, mono labels, raised rounded blocks, Corail for the recording state).
  * Tracking logic lives in TrackingContext; this screen only presents it.
  */
 
@@ -8,22 +9,24 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, SafeAreaView, Alert, ActivityIndicator, StatusBar } from 'react-native';
 import { useTracking } from '../context/TrackingContext';
 import { useAnalytics } from '../context/AnalyticsContext';
-import { NOMA_COLORS, FONTS, Button, Card } from '../components/UIComponents';
+import { NOMA_COLORS, FONTS, Button, Card, Display, displayStyle, monoStyle } from '../components/UIComponents';
 import { Field } from '../components/System';
 import { StatisticsService } from '../services/StatisticsService';
 import { RouteMap } from '../components/RouteMap';
 import { colors, radius } from '../theme/tokens';
+import { Icon } from '../components/Icons';
 
-const Figure: React.FC<{ label: string; value: string; unit?: string; size?: number; color?: string }> = ({
+const Figure: React.FC<{ label: string; value: string; unit?: string; size?: number; color?: string; raised?: boolean }> = ({
   label,
   value,
   unit,
   size = 40,
-  color = colors.lime,
+  color = colors.sand,
+  raised = false,
 }) => (
-  <View style={{ flex: 1 }} accessible accessibilityLabel={`${label} ${value} ${unit ?? ''}`}>
+  <View style={[{ flex: 1 }, raised && styles.raised]} accessible accessibilityLabel={`${label} ${value} ${unit ?? ''}`}>
     <Text style={styles.figureLabel}>{label}</Text>
-    <Text style={{ fontFamily: FONTS.headingBold, fontSize: size, lineHeight: size * 1.15, color }} numberOfLines={1} adjustsFontSizeToFit>
+    <Text style={[displayStyle(size, color), { marginTop: 8 }]} numberOfLines={1} adjustsFontSizeToFit>
       {value}
     </Text>
     {unit ? <Text style={styles.figureUnit}>{unit}</Text> : null}
@@ -56,7 +59,7 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
       await startActivity(name);
       setShowNameInput(false);
     } catch (err) {
-      Alert.alert('Impossible de démarrer', error || "Vérifiez l'autorisation de localisation dans l'onglet Profil.");
+      Alert.alert('Impossible de démarrer', error || "Vérifiez l’autorisation de localisation dans l’onglet Profil.");
     } finally {
       setLoading(false);
     }
@@ -88,7 +91,7 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
               navigation.navigate('Summary', { activityId: finished.id, analysis });
             }
           } catch (err) {
-            Alert.alert('Erreur', "Impossible de terminer l'activité");
+            Alert.alert('Erreur', "Impossible de terminer l’activité");
           } finally {
             setLoading(false);
           }
@@ -109,7 +112,7 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
             setActivityName('');
             setShowNameInput(true);
           } catch (err) {
-            Alert.alert('Erreur', "Impossible d'abandonner l'activité");
+            Alert.alert('Erreur', "Impossible d’abandonner l’activité");
           }
         },
       },
@@ -120,8 +123,8 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
     return (
       <SafeAreaView style={styles.lightContainer}>
         <View style={styles.formContent}>
-          <Text style={styles.formTitle}>Nouvelle sortie</Text>
-          <Text style={styles.formSubtitle}>Donnez un nom à votre sortie, puis lancez l'enregistrement.</Text>
+          <Display size={40}>Nouvelle sortie</Display>
+          <Text style={styles.formSubtitle}>Donnez un nom à votre sortie, puis lancez l’enregistrement.</Text>
 
           <Card style={{ marginTop: 28, marginBottom: 20 }}>
             <Field
@@ -135,7 +138,7 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
             />
           </Card>
 
-          <Button label="Démarrer" onPress={handleStart} loading={loading} size="large" />
+          <Button label="Démarrer" onPress={handleStart} loading={loading} size="large" trailingArrow />
         </View>
       </SafeAreaView>
     );
@@ -154,7 +157,7 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
             {currentActivity.name}
           </Text>
           <View style={[styles.statusPill, isPaused && { borderColor: colors.warning }]}>
-            <View style={[styles.statusDot, { backgroundColor: isPaused ? colors.warning : colors.lime }]} />
+            <View style={[styles.statusDot, { backgroundColor: isPaused ? colors.warning : colors.coral }]} />
             <Text style={styles.statusText}>{status}</Text>
           </View>
         </View>
@@ -166,12 +169,14 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
           </Text>
         </View>
 
-        <View style={{ flexDirection: 'row', gap: 16, marginTop: 24 }}>
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 24 }}>
           <Figure
+            raised
             label="Distance"
             value={currentStats ? StatisticsService.formatDistance(currentStats.totalDistance) : '0 km'}
           />
           <Figure
+            raised
             label="Allure"
             value={currentStats ? StatisticsService.formatPace(currentStats.averagePace) : '--:--'}
             unit="min/km"
@@ -200,7 +205,7 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
 
         {noSignal ? (
           <View style={styles.notice}>
-            <ActivityIndicator color={colors.lime} size="small" />
+            <ActivityIndicator color={colors.sky} size="small" />
             <Text style={styles.noticeText}>Recherche du signal GPS… Dégagez-vous des bâtiments si cela dure.</Text>
           </View>
         ) : null}
@@ -208,7 +213,7 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
 
       <View style={styles.controls}>
         {!isTracking && !isPaused && (
-          <Button label="Nouvelle sortie" onPress={() => setShowNameInput(true)} size="large" />
+          <Button label="Nouvelle sortie" onPress={() => setShowNameInput(true)} size="large" trailingArrow />
         )}
 
         {isTracking && !isPaused && (
@@ -217,8 +222,9 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
               label="Pause"
               onPress={() => run(pauseActivity, 'Impossible de mettre en pause')}
               loading={loading}
-              variant="secondary"
+              variant="outlineLight"
               size="large"
+              icon={<Icon name="pause" size={18} color={colors.sand} strokeWidth={2.4} />}
               style={{ flex: 1 }}
             />
             <Button label="Terminer" onPress={handleFinish} loading={loading} size="large" style={{ flex: 1 }} />
@@ -235,7 +241,7 @@ export const LiveTrackingScreen: React.FC<{ navigation: any }> = ({ navigation }
                 size="large"
                 style={{ flex: 1 }}
               />
-              <Button label="Terminer" onPress={handleFinish} loading={loading} variant="secondary" size="large" style={{ flex: 1 }} />
+              <Button label="Terminer" onPress={handleFinish} loading={loading} variant="outlineLight" size="large" style={{ flex: 1 }} />
             </View>
             <Button label="Abandonner" onPress={handleDiscard} variant="danger" size="large" style={{ marginTop: 12 }} />
           </>
@@ -249,36 +255,31 @@ const styles = StyleSheet.create({
   lightContainer: { flex: 1, backgroundColor: NOMA_COLORS.background },
   darkContainer: { flex: 1, backgroundColor: colors.runBackground },
   formContent: { flex: 1, padding: 24, justifyContent: 'center' },
-  formTitle: { fontFamily: FONTS.headingBold, fontSize: 30, color: colors.text },
-  formSubtitle: { fontFamily: FONTS.body, fontSize: 15, lineHeight: 22, color: colors.textSecondary, marginTop: 8 },
-  activityName: { flex: 1, fontFamily: FONTS.heading, fontSize: 18, color: colors.sand, marginRight: 12 },
+  formSubtitle: { fontFamily: FONTS.body, fontSize: 15, lineHeight: 22, color: colors.textSecondary, marginTop: 12 },
+  activityName: { flex: 1, ...displayStyle(18, colors.sand), marginRight: 12 },
   statusPill: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: colors.lime,
+    borderColor: colors.carbonLine,
+    backgroundColor: colors.carbonRaised,
     borderRadius: radius.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
   statusDot: { width: 8, height: 8, borderRadius: 4, marginRight: 8 },
-  statusText: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: colors.sand },
-  figureLabel: {
-    fontFamily: FONTS.bodySemiBold,
-    fontSize: 12,
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
-    color: colors.inactive,
-  },
-  figureUnit: { fontFamily: FONTS.bodyMedium, fontSize: 12, color: colors.inactive, marginTop: 2 },
-  timer: { fontFamily: FONTS.headingBold, fontSize: 72, lineHeight: 80, color: colors.sand },
+  statusText: monoStyle(11, colors.sand),
+  figureLabel: monoStyle(11, colors.textOnDarkMuted),
+  figureUnit: { ...monoStyle(11, colors.textOnDarkMuted), marginTop: 4 },
+  timer: { ...displayStyle(80, colors.sand), marginTop: 6 },
+  raised: { backgroundColor: colors.carbonRaised, borderRadius: radius.card, padding: 16 },
   secondaryRow: {
     flexDirection: 'row',
     gap: 16,
-    marginTop: 24,
-    paddingTop: 20,
+    marginTop: 20,
+    paddingTop: 18,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(245,241,232,0.12)',
+    borderTopColor: colors.carbonLine,
   },
   notice: {
     flexDirection: 'row',
@@ -287,7 +288,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     padding: 14,
     borderRadius: radius.control,
-    backgroundColor: 'rgba(245,241,232,0.08)',
+    backgroundColor: colors.carbonRaised,
   },
   noticeText: { flex: 1, fontFamily: FONTS.body, fontSize: 13, lineHeight: 19, color: colors.sand },
   controls: { padding: 20, paddingTop: 8 },

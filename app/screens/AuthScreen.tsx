@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, Text, View } from 'react-native';
-import { Button, FONTS, NOMA_COLORS, Wordmark } from '../components/UIComponents';
+import { Button, Display, FONTS, NOMA_COLORS, Wordmark } from '../components/UIComponents';
+import { TopoHero } from '../components/TopoHero';
 import { Field } from '../components/System';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../api/client';
@@ -63,13 +64,14 @@ export const AuthScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: NOMA_COLORS.background }}>
+      <TopoHero height={300} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 48 }} keyboardShouldPersistTaps="handled">
-          <Wordmark color={NOMA_COLORS.charcoal} />
-          <Text style={{ fontFamily: FONTS.heading, fontSize: 24, color: NOMA_COLORS.text, marginTop: 36 }}>
+          <Wordmark color={NOMA_COLORS.carbon} tagline />
+          <Display size={40} style={{ marginTop: 40 }}>
             {isRegister ? 'Créer un compte' : 'Connexion'}
-          </Text>
-          <Text style={{ fontFamily: FONTS.body, fontSize: 14, lineHeight: 21, color: NOMA_COLORS.textSecondary, marginTop: 6, marginBottom: 24 }}>
+          </Display>
+          <Text style={{ fontFamily: FONTS.body, fontSize: 14, lineHeight: 21, color: NOMA_COLORS.textSecondary, marginTop: 10, marginBottom: 24 }}>
             Un compte sauvegarde vos sorties et les retrouve sur tous vos appareils. L’enregistrement fonctionne aussi sans réseau.
           </Text>
 
@@ -106,11 +108,12 @@ export const AuthScreen: React.FC = () => {
             </View>
           )}
 
-          <Button label={isRegister ? 'Créer mon compte' : 'Se connecter'} onPress={submit} loading={busy} />
+          <Button label={isRegister ? 'Créer mon compte' : 'Se connecter'} onPress={submit} loading={busy} size="large" trailingArrow />
           <View style={{ height: 12 }} />
           <Button
             label={isRegister ? 'J’ai déjà un compte' : 'Créer un compte'}
             variant="secondary"
+            size="large"
             disabled={busy}
             onPress={() => {
               setMode(isRegister ? 'login' : 'register');

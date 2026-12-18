@@ -1,39 +1,47 @@
 /**
- * Small shared layout blocks for the new screens.
+ * Small shared layout blocks: screen title, section title, metric, delta, empty text.
+ * Direction « Mix » : titres en capitales serrées, libellés mono.
  */
 
 import React from 'react';
 import { View, Text } from 'react-native';
-import { NOMA_COLORS, FONTS, AccentBar } from './UIComponents';
+import { NOMA_COLORS, FONTS, Display, Kicker, displayStyle } from './UIComponents';
 
-export const ScreenTitle: React.FC<{ title: string; subtitle?: string }> = ({ title, subtitle }) => (
+/** Screen title: optional mono kicker above, large display title, optional subtitle below. */
+export const ScreenTitle: React.FC<{ title: string; subtitle?: string; kicker?: string }> = ({ title, subtitle, kicker }) => (
   <View style={{ marginBottom: 24 }}>
-    <Text style={{ fontFamily: FONTS.heading, fontSize: 30, color: NOMA_COLORS.carbon, letterSpacing: -0.5 }}>{title}</Text>
-    <AccentBar style={{ marginTop: 8 }} />
-    {subtitle ? <Text style={{ fontFamily: FONTS.body, fontSize: 14, color: NOMA_COLORS.textSecondary, marginTop: 10 }}>{subtitle}</Text> : null}
+    {kicker ? <Kicker style={{ marginBottom: 10 }}>{kicker}</Kicker> : null}
+    <Display size={36}>{title}</Display>
+    {subtitle ? (
+      <Text style={{ fontFamily: FONTS.body, fontSize: 15, lineHeight: 22, color: NOMA_COLORS.textSecondary, marginTop: 10 }}>{subtitle}</Text>
+    ) : null}
   </View>
 );
 
+/** Section title inside a screen or a card: display capitals, 17 px. */
 export const SectionTitle: React.FC<{ title: string; right?: React.ReactNode }> = ({ title, right }) => (
-  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-    <Text style={{ fontFamily: FONTS.heading, fontSize: 16, color: NOMA_COLORS.carbon }}>{title}</Text>
+  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, minHeight: 24 }}>
+    <Text accessibilityRole="header" style={[displayStyle(17), { flexShrink: 1 }]}>
+      {title}
+    </Text>
     {right}
   </View>
 );
 
+/** One figure: mono label, display value, optional mono unit. */
 export const Metric: React.FC<{ label: string; value: string; unit?: string; large?: boolean }> = ({
   label,
   value,
   unit,
   large,
 }) => (
-  <View style={{ flex: 1 }}>
-    <Text style={{ fontSize: 11, fontWeight: '600', color: NOMA_COLORS.textSecondary, textTransform: 'uppercase', letterSpacing: 0.4 }}>
-      {label}
-    </Text>
-    <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 4 }}>
-      <Text style={{ fontFamily: FONTS.headingBold, fontSize: large ? 34 : 20, color: NOMA_COLORS.charcoal }}>{value}</Text>
-      {unit ? <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary, marginLeft: 4 }}>{unit}</Text> : null}
+  <View style={{ flex: 1 }} accessible accessibilityLabel={`${label} : ${value}${unit ? ` ${unit}` : ''}`}>
+    <Kicker size={10}>{label}</Kicker>
+    <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 6 }}>
+      <Text style={displayStyle(large ? 36 : 22)} numberOfLines={1} adjustsFontSizeToFit>
+        {value}
+      </Text>
+      {unit ? <Kicker style={{ marginLeft: 4 }}>{unit}</Kicker> : null}
     </View>
   </View>
 );
@@ -44,12 +52,14 @@ export const DeltaText: React.FC<{ percent: number | null; betterWhenLower?: boo
   betterWhenLower,
   suffix = 'vs période précédente',
 }) => {
-  if (percent === null) return <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary }}>Pas de période comparable</Text>;
+  if (percent === null) {
+    return <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: NOMA_COLORS.textSecondary }}>Pas de période comparable</Text>;
+  }
   const improved = betterWhenLower ? percent < 0 : percent > 0;
   const sign = percent > 0 ? '+' : '';
   return (
-    <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary }}>
-      <Text style={{ fontWeight: '700', color: improved ? NOMA_COLORS.charcoal : NOMA_COLORS.textSecondary }}>
+    <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: NOMA_COLORS.textSecondary }}>
+      <Text style={{ fontFamily: FONTS.headingBold, color: improved ? NOMA_COLORS.carbon : NOMA_COLORS.textSecondary }}>
         {sign}
         {percent.toFixed(0)} %
       </Text>{' '}
@@ -60,7 +70,7 @@ export const DeltaText: React.FC<{ percent: number | null; betterWhenLower?: boo
 
 export const InsightEmpty: React.FC<{ message: string }> = ({ message }) => (
   <View style={{ paddingVertical: 16 }}>
-    <Text style={{ fontSize: 13, color: NOMA_COLORS.textSecondary, textAlign: 'center', lineHeight: 20 }}>{message}</Text>
+    <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: NOMA_COLORS.textSecondary, textAlign: 'center', lineHeight: 20 }}>{message}</Text>
   </View>
 );
 

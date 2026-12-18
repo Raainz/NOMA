@@ -122,11 +122,15 @@ updateInterval: 1000,   // Change to 500 for faster updates
 ```
 
 ### Change UI Theme Color
-Edit `app/components/UIComponents.tsx`, line ~20:
+Edit `app/theme/tokens.ts` (single source of truth, design direction "Mix" v1.1):
 
 ```typescript
-primary: '#00FF00',     // Lime green (change to any hex color)
+coral: '#FF704F',       // Action colour: buttons, selection, records
+carbon: '#141916',      // Structure and text
+sand: '#F5F1E8',        // App background
 ```
+
+Keep the colour roles described in `docs/REDESIGN_MIX.md`.
 
 ### Change Elevation Noise Filter
 Edit `app/services/StatisticsService.ts`, line ~50:
@@ -236,7 +240,7 @@ Full documentation available in:
    - Understand GPS point selection
 
 3. **Customize**
-   - Change colors in `app/components/UIComponents.tsx`
+   - Change colors and fonts in `app/theme/tokens.ts`
    - Adjust thresholds in services
    - Add new stats/screens
 

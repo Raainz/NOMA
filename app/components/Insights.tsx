@@ -9,10 +9,10 @@ import { ActivitySummary } from '../analytics/metrics';
 import { PERIOD_PRESETS, PeriodPreset, BandShare, CalendarDay, calendarMonth } from '../analytics/periods';
 import { startOfDay } from '../analytics/performance';
 import { MetricKey, WEEKDAYS_SHORT, fr, metricGlossary, monthName, periodLabels } from '../i18n/fr';
-import { Button, FONTS, NOMA_COLORS } from './UIComponents';
+import { Button, FONTS, NOMA_COLORS, displayStyle, monoStyle } from './UIComponents';
 import { Chip, Field } from './System';
 import { Icon } from './Icons';
-import { radius } from '../theme/tokens';
+import { colors, radius } from '../theme/tokens';
 import { StatisticsService } from '../services/StatisticsService';
 
 // ---------------------------------------------------------------------------
@@ -42,7 +42,7 @@ export const MetricInfo: React.FC<{ metric: MetricKey }> = ({ metric }) => {
             justifyContent: 'center',
           }}
         >
-          <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, color: NOMA_COLORS.textSecondary }}>i</Text>
+          <Text style={{ fontFamily: FONTS.mono, fontSize: 12, color: NOMA_COLORS.textSecondary }}>i</Text>
         </View>
       </Pressable>
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
@@ -55,17 +55,13 @@ export const MetricInfo: React.FC<{ metric: MetricKey }> = ({ metric }) => {
             onPress={() => undefined}
             style={{ backgroundColor: NOMA_COLORS.background, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, padding: 24, paddingBottom: 32 }}
           >
-            <Text accessibilityRole="header" style={{ fontFamily: FONTS.heading, fontSize: 20, color: NOMA_COLORS.carbon }}>
+            <Text accessibilityRole="header" style={displayStyle(22)}>
               {e.title}
             </Text>
             <Text style={{ fontFamily: FONTS.body, fontSize: 15, lineHeight: 22, color: NOMA_COLORS.text, marginTop: 10 }}>{e.definition}</Text>
-            <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, letterSpacing: 0.6, color: NOMA_COLORS.textSecondary, marginTop: 16 }}>
-              COMMENT C’EST CALCULÉ
-            </Text>
+            <Text style={[monoStyle(11), { marginTop: 16 }]}>Comment c’est calculé</Text>
             <Text style={{ fontFamily: FONTS.body, fontSize: 14, lineHeight: 21, color: NOMA_COLORS.text, marginTop: 4 }}>{e.method}</Text>
-            <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 12, letterSpacing: 0.6, color: NOMA_COLORS.textSecondary, marginTop: 16 }}>
-              À SAVOIR
-            </Text>
+            <Text style={[monoStyle(11), { marginTop: 16 }]}>À savoir</Text>
             <Text style={{ fontFamily: FONTS.body, fontSize: 14, lineHeight: 21, color: NOMA_COLORS.text, marginTop: 4 }}>{e.limits}</Text>
             <View style={{ marginTop: 20 }}>
               <Button label={fr.common.close} variant="secondary" onPress={() => setOpen(false)} />
@@ -80,7 +76,9 @@ export const MetricInfo: React.FC<{ metric: MetricKey }> = ({ metric }) => {
 /** Small label + info button row used as a card title. */
 export const LabelWithInfo: React.FC<{ label: string; metric: MetricKey }> = ({ label, metric }) => (
   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-    <Text style={{ fontFamily: FONTS.heading, fontSize: 16, color: NOMA_COLORS.carbon }}>{label}</Text>
+    <Text accessibilityRole="header" style={[displayStyle(17), { flexShrink: 1 }]}>
+      {label}
+    </Text>
     <MetricInfo metric={metric} />
   </View>
 );
@@ -145,11 +143,11 @@ export const BandBars: React.FC<{ rows: BandShare[] }> = ({ rows }) => (
         >
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
             <Text style={{ fontFamily: FONTS.bodyMedium, fontSize: 13, color: NOMA_COLORS.text }}>{r.band.label}</Text>
-            <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 13, color: NOMA_COLORS.charcoal }}>
+            <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 13, color: NOMA_COLORS.carbon }}>
               {fr.common.activities(r.count)} · {pct} %
             </Text>
           </View>
-          <View style={{ height: 10, borderRadius: 5, backgroundColor: NOMA_COLORS.greige, overflow: 'hidden' }}>
+          <View style={{ height: 10, borderRadius: 5, backgroundColor: NOMA_COLORS.sandDeep, overflow: 'hidden' }}>
             <View style={{ width: `${pct}%`, height: 10, borderRadius: 5, backgroundColor: r.count > 0 ? NOMA_COLORS.seaGreen : 'transparent' }} />
           </View>
         </View>
@@ -162,7 +160,8 @@ export const BandBars: React.FC<{ rows: BandShare[] }> = ({ rows }) => (
 // Activity calendar
 // ---------------------------------------------------------------------------
 
-const LEVEL_BACKGROUND = ['transparent', '#4C8F8933', '#4C8F8999', NOMA_COLORS.seaGreen];
+/** Calendar intensity: transparent, then Sauge marine at 20 %, 60 % and 100 %. Day numbers stay Carbone (contrast ≥ 4.5:1). */
+const LEVEL_BACKGROUND = ['transparent', `${colors.seaGreen}33`, `${colors.seaGreen}99`, colors.seaGreen];
 
 const dayLabel = (d: CalendarDay) => {
   const date = new Date(d.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -195,19 +194,19 @@ export const ActivityCalendar: React.FC<{
     <View>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
         <Pressable onPress={() => step(-1)} accessibilityRole="button" accessibilityLabel="Mois précédent" style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: 22, color: NOMA_COLORS.charcoal }}>‹</Text>
+          <Icon name="chevron-left" size={22} color={NOMA_COLORS.carbon} />
         </Pressable>
-        <Text accessibilityRole="header" style={{ fontFamily: FONTS.heading, fontSize: 16, color: NOMA_COLORS.carbon }}>
+        <Text accessibilityRole="header" style={displayStyle(17)}>
           {monthName(cursor.month)} {cursor.year}
         </Text>
         <Pressable onPress={() => step(1)} accessibilityRole="button" accessibilityLabel="Mois suivant" style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: 22, color: NOMA_COLORS.charcoal }}>›</Text>
+          <Icon name="chevron-right" size={22} color={NOMA_COLORS.carbon} />
         </Pressable>
       </View>
 
       <View style={{ flexDirection: 'row' }} importantForAccessibility="no-hide-descendants">
         {WEEKDAYS_SHORT.map((w, i) => (
-          <Text key={i} style={{ flex: 1, textAlign: 'center', fontSize: 11, color: NOMA_COLORS.textSecondary, fontFamily: FONTS.bodyMedium }}>
+          <Text key={i} style={[monoStyle(10), { flex: 1, textAlign: 'center' }]}>
             {w}
           </Text>
         ))}
@@ -239,7 +238,7 @@ export const ActivityCalendar: React.FC<{
                     opacity: d.inMonth ? 1 : 0.35,
                   }}
                 >
-                  <Text style={{ fontFamily: d.count > 0 ? FONTS.bodySemiBold : FONTS.body, fontSize: 13, color: d.level === 3 ? '#FFFFFF' : NOMA_COLORS.text }}>
+                  <Text style={{ fontFamily: d.count > 0 ? FONTS.bodySemiBold : FONTS.body, fontSize: 13, color: d.level === 3 ? NOMA_COLORS.carbon : NOMA_COLORS.text }}>
                     {d.dayOfMonth}
                   </Text>
                 </View>
@@ -265,7 +264,7 @@ export const ActivityCalendar: React.FC<{
                   accessibilityLabel={`${a.name}, ${StatisticsService.formatDistance(a.distanceM / 1000)}, ouvrir le détail`}
                   style={{ minHeight: 44, justifyContent: 'center' }}
                 >
-                  <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 14, color: NOMA_COLORS.charcoal }}>
+                  <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 14, color: NOMA_COLORS.carbon }}>
                     {a.name} · {StatisticsService.formatDistance(a.distanceM / 1000)}
                   </Text>
                 </Pressable>

@@ -4,12 +4,12 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, Text, TextInput, View, ViewStyle, TextInputProps } from 'react-native';
-import { colors, fonts, motion, radius, TOUCH_TARGET } from '../theme/tokens';
+import { borderWidth, colors, fonts, motion, radius, TOUCH_TARGET } from '../theme/tokens';
 import { useReducedMotion } from '../theme/useReducedMotion';
-import { Button } from './UIComponents';
+import { Button, displayStyle, monoStyle } from './UIComponents';
 import { Icon, IconName } from './Icons';
 
-/** Selectable chip / segmented option. Selected state = carbon fill, never color alone (also bold). */
+/** Selectable chip / segmented option: mono capitals in a pill. Selected = carbon fill (never colour alone). */
 export const Chip: React.FC<{
   label: string;
   selected?: boolean;
@@ -27,21 +27,13 @@ export const Chip: React.FC<{
         borderRadius: radius.pill,
         justifyContent: 'center',
         backgroundColor: selected ? colors.carbon : colors.surface,
-        borderWidth: 1,
-        borderColor: selected ? colors.carbon : colors.border,
+        borderWidth: borderWidth.hairline,
+        borderColor: selected ? colors.carbon : colors.borderStrong,
       },
       style,
     ]}
   >
-    <Text
-      style={{
-        fontFamily: selected ? fonts.bodySemiBold : fonts.bodyMedium,
-        fontSize: 13,
-        color: selected ? colors.sand : colors.text,
-      }}
-    >
-      {label}
-    </Text>
+    <Text style={monoStyle(12, selected ? colors.sand : colors.carbon)}>{label}</Text>
   </Pressable>
 );
 
@@ -50,7 +42,7 @@ export const Field: React.FC<
   TextInputProps & { label: string; helper?: string; error?: string | null }
 > = ({ label, helper, error, style, ...rest }) => (
   <View style={{ marginBottom: 16 }}>
-    <Text style={{ fontFamily: fonts.bodySemiBold, fontSize: 13, color: colors.text, marginBottom: 6 }}>{label}</Text>
+    <Text style={[monoStyle(11, colors.textSecondary), { marginBottom: 8 }]}>{label}</Text>
     <TextInput
       accessibilityLabel={label}
       placeholderTextColor={colors.inactive}
@@ -58,7 +50,7 @@ export const Field: React.FC<
         {
           minHeight: 52,
           borderRadius: radius.control,
-          borderWidth: 1,
+          borderWidth: error ? borderWidth.strong : borderWidth.hairline,
           borderColor: error ? colors.error : colors.border,
           backgroundColor: colors.surface,
           paddingHorizontal: 14,
@@ -101,7 +93,7 @@ export const Skeleton: React.FC<{ width?: number | string; height?: number; styl
     <Animated.View
       accessibilityElementsHidden
       style={[
-        { width: width as any, height, borderRadius: radius.control, backgroundColor: colors.border, opacity },
+        { width: width as any, height, borderRadius: height >= 60 ? radius.card : radius.control, backgroundColor: colors.border, opacity },
         style,
       ]}
     />
@@ -133,7 +125,7 @@ export const SystemState: React.FC<{
     >
       <Icon name={icon} size={28} color={tone === 'error' ? colors.error : colors.carbon} />
     </View>
-    <Text style={{ fontFamily: fonts.heading, fontSize: 19, color: colors.text, textAlign: 'center' }}>{title}</Text>
+    <Text style={[displayStyle(20, colors.text), { textAlign: 'center' }]}>{title}</Text>
     {message ? (
       <Text
         style={{

@@ -7,7 +7,7 @@
     "userInterfaceStyle": "dark",
     "splash": {
       "resizeMode": "contain",
-      "backgroundColor": "#0A0E27"
+      "backgroundColor": "#141916"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -29,7 +29,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0A0E27"
+        "backgroundColor": "#141916"
       },
       "package": "com.noma.gpstracker",
       "permissions": [

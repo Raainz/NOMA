@@ -32,8 +32,8 @@ Complete React Native/Expo MVP for GPS-based running activity tracking with real
 
 ### User Interface
 - [x] Premium Lifestyle design system
-- [x] Lime green signature color (#00FF00)
-- [x] Dark mode interface (navy #0A0E27)
+- [x] "Mix" design direction v1.1: Sand background, Carbon structure, Coral for action (see docs/REDESIGN_MIX.md)
+- [x] Dark live tracking screen for readability outdoors
 - [x] Mobile-first responsive design
 - [x] Live tracking screen with real-time stats
 - [x] Activity summary screen with detailed metrics
@@ -112,8 +112,9 @@ Complete React Native/Expo MVP for GPS-based running activity tracking with real
   - Tap to view activity details
 
 **UI Components**
-- `app/components/UIComponents.tsx` (520 lines)
-  - NOMA design system
+- `app/theme/tokens.ts`: design tokens (colours, fonts, radii, tracking)
+- `app/components/UIComponents.tsx`
+  - NOMA design system (Display, Kicker, Wordmark, Button, Card...)
   - Reusable components (Button, Card, Badge, etc.)
   - Typography and color constants
   - Consistent styling
@@ -303,8 +304,8 @@ npm start
 - No data loss even if app crashes
 
 ### 🎨 Premium UI/UX
-- Signature lime green color (#00FF00)
-- Dark mode interface for night visibility
+- Editorial uppercase titles, Coral reserved for action and records
+- Floating Carbon tab bar; dark live tracking screen for night visibility
 - Large, easy-to-read stats
 - Smooth animations and transitions
 - Mobile-first responsive design

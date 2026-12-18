@@ -1,83 +1,126 @@
 /**
- * NOMA Reusable UI Components
- * Premium Lifestyle design system with lime green accent
+ * NOMA reusable UI components — direction « Mix » (v1.1).
+ *
+ * Titres en capitales très serrés (Plus Jakarta Sans 800), micro-libellés en police mono,
+ * cartes blanches arrondies sur fond Sable, Corail réservé à l'action et à la sélection.
+ * Toutes les valeurs viennent de app/theme/tokens.ts. Voir docs/REDESIGN_MIX.md.
  */
 
 import React, { useEffect, useRef } from 'react';
 import {
   View,
   Text,
-  TouchableOpacity,
-  StyleSheet,
   ViewStyle,
   TextInput as RNTextInput,
   TextStyle,
   ActivityIndicator,
   Animated,
   Pressable,
+  StyleProp,
 } from 'react-native';
 
-import { colors, fonts, motion, radius } from '../theme/tokens';
+import { borderWidth, colors, fonts, monoTracking, motion, radius, tightTracking } from '../theme/tokens';
 import { useReducedMotion } from '../theme/useReducedMotion';
 import { Icon } from './Icons';
 
-// Legacy palette object, now derived from the design tokens (app/theme/tokens.ts).
+/** Palette object used by the screens, derived from the design tokens (app/theme/tokens.ts). */
 export const NOMA_COLORS = {
   // Brand palette
   carbon: colors.carbon,
   sand: colors.sand,
-  coral: colors.coral, // Action: buttons, CTA, route trace
-  mediterranean: colors.sky,
-  lime: colors.lime, // Performance: data, records, sport markers
-  seaGreen: colors.seaGreen,
-
-  // Legacy names kept so existing screens keep working
-  charcoal: colors.carbon,
-  offWhite: colors.sand,
-  greige: colors.border,
-  sage: colors.inactive,
+  coral: colors.coral, // Action: buttons, selection, records, current period, route trace
+  sky: colors.sky, // Information: weather, water, secondary data
+  seaGreen: colors.seaGreen, // Data: charts, elevation, positive secondary states
+  skyTint: colors.skyTint,
+  skyWash: colors.skyWash,
+  sandDeep: colors.sandDeep,
 
   // Semantic aliases used across screens
-  primary: colors.carbon,
-  primaryDark: '#0B0E0C',
   background: colors.sand,
-  backgroundLight: '#ECE7DA',
   surface: colors.surface,
-  surfaceLight: '#EDE8DC',
+  border: colors.border,
+  borderStrong: colors.borderStrong,
   text: colors.text,
   textSecondary: colors.textSecondary,
-  accent: colors.lime,
-  accentLight: '#DCF8A5',
   success: colors.success,
   danger: colors.error,
   warning: colors.warning,
+
+  // Dark surfaces
   runBackground: colors.runBackground,
+  carbonRaised: colors.carbonRaised,
+  carbonLine: colors.carbonLine,
+  textOnDarkMuted: colors.textOnDarkMuted,
 };
 
-/** Brand typography: Plus Jakarta Sans for titles and figures, Inter for interface text. */
+/** Brand typography: Plus Jakarta Sans for titles and figures, Inter for text, JetBrains Mono for labels. */
 export const FONTS = fonts;
 
-/** Short coral bar: NOMA signature accent under titles and the logo. */
-export const AccentBar: React.FC<{ color?: string; width?: number; style?: ViewStyle }> = ({
-  color = NOMA_COLORS.coral,
-  width = 36,
-  style,
-}) => <View style={[{ width, height: 4, borderRadius: 2, backgroundColor: color }, style]} />;
+/** Display text style: capitals, extra-bold, tight letter-spacing. */
+export const displayStyle = (fontSize: number, color: string = colors.carbon): TextStyle => ({
+  fontFamily: fonts.display,
+  fontSize,
+  lineHeight: Math.round(fontSize * 1.02),
+  letterSpacing: tightTracking(fontSize),
+  textTransform: 'uppercase',
+  color,
+});
 
-/** Letter-spaced NOMA wordmark with the lime bar. */
+/** Mono label style: capitals, medium, slightly spaced. */
+export const monoStyle = (fontSize = 11, color: string = colors.textSecondary): TextStyle => ({
+  fontFamily: fonts.mono,
+  fontSize,
+  lineHeight: Math.round(fontSize * 1.4),
+  letterSpacing: monoTracking(fontSize),
+  textTransform: 'uppercase',
+  color,
+});
+
+/** Large editorial title (screens, hero). */
+export const Display: React.FC<{
+  children: React.ReactNode;
+  size?: number;
+  color?: string;
+  style?: StyleProp<TextStyle>;
+  numberOfLines?: number;
+}> = ({ children, size = 34, color = colors.carbon, style, numberOfLines }) => (
+  <Text accessibilityRole="header" numberOfLines={numberOfLines} style={[displayStyle(size, color), style]}>
+    {children}
+  </Text>
+);
+
+/** Small mono label (« CETTE SEMAINE », « KM / SEM. », dates, étapes). */
+export const Kicker: React.FC<{
+  children: React.ReactNode;
+  color?: string;
+  size?: number;
+  style?: StyleProp<TextStyle>;
+  numberOfLines?: number;
+}> = ({ children, color = colors.textSecondary, size = 11, style, numberOfLines }) => (
+  <Text numberOfLines={numberOfLines} style={[monoStyle(size, color), style]}>
+    {children}
+  </Text>
+);
+
+/** Short coral bar: NOMA signature accent next to the logo. */
+export const AccentBar: React.FC<{ color?: string; width?: number; style?: ViewStyle }> = ({
+  color = colors.coral,
+  width = 18,
+  style,
+}) => <View style={[{ width, height: 3, borderRadius: 2, backgroundColor: color }, style]} />;
+
+/** Letter-spaced NOMA wordmark followed by the coral bar, with the optional signature below. */
 export const Wordmark: React.FC<{ color?: string; tagline?: boolean; size?: number }> = ({
-  color = NOMA_COLORS.carbon,
+  color = colors.carbon,
   tagline = false,
-  size = 26,
+  size = 20,
 }) => (
-  <View>
-    <Text style={{ fontFamily: FONTS.headingMedium, fontSize: size, letterSpacing: size * 0.35, color }}>NOMA</Text>
-    <AccentBar style={{ marginTop: 8 }} />
-    {tagline ? (
-      <Text style={{ fontFamily: FONTS.body, fontSize: 10, letterSpacing: 3, color, opacity: 0.8, marginTop: 10 }}>
-        MOVE WITH INTENT.
-      </Text>
-    ) : null}
+  <View accessible accessibilityRole="header" accessibilityLabel={tagline ? 'NOMA, Move with intent.' : 'NOMA'}>
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <Text style={{ fontFamily: fonts.display, fontSize: size, letterSpacing: Math.round(size * 0.32), color }}>NOMA</Text>
+      <AccentBar width={Math.round(size * 0.9)} style={{ marginLeft: 4 }} />
+    </View>
+    {tagline ? <Kicker color={color} style={{ marginTop: 8, opacity: 0.85 }}>MOVE WITH INTENT.</Kicker> : null}
   </View>
 );
 
@@ -121,9 +164,10 @@ export const PressableScale: React.FC<{
   children: React.ReactNode;
   onPress?: () => void;
   disabled?: boolean;
-  style?: ViewStyle | ViewStyle[];
+  style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
-}> = ({ children, onPress, disabled, style, accessibilityLabel }) => {
+  accessibilityState?: { selected?: boolean; disabled?: boolean; busy?: boolean };
+}> = ({ children, onPress, disabled, style, accessibilityLabel, accessibilityState }) => {
   const scale = useRef(new Animated.Value(1)).current;
   const reduced = useReducedMotion();
   const to = (value: number) => {
@@ -136,6 +180,7 @@ export const PressableScale: React.FC<{
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled: !!disabled, ...accessibilityState }}
       onPressIn={() => to(0.97)}
       onPressOut={() => to(1)}
     >
@@ -144,72 +189,35 @@ export const PressableScale: React.FC<{
   );
 };
 
-// Typography Styles
-const styles = StyleSheet.create({
-  // Text Styles
-  titleLarge: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: NOMA_COLORS.text,
-    letterSpacing: -0.5,
-  },
-  titleMedium: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: NOMA_COLORS.text,
-    letterSpacing: -0.3,
-  },
-  titleSmall: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: NOMA_COLORS.text,
-  },
-  bodyLarge: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: NOMA_COLORS.text,
-    lineHeight: 24,
-  },
-  bodyMedium: {
-    fontSize: 14,
-    fontWeight: '400',
-    color: NOMA_COLORS.text,
-    lineHeight: 22,
-  },
-  bodySmall: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: NOMA_COLORS.textSecondary,
-    lineHeight: 18,
-  },
-  labelLarge: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: NOMA_COLORS.textSecondary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  labelSmall: {
-    fontSize: 11,
-    fontWeight: '600',
-    color: NOMA_COLORS.textSecondary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.3,
-  },
-});
+type ButtonVariant = 'primary' | 'action' | 'secondary' | 'dark' | 'outlineLight' | 'danger';
 
-// Button Components
+const BUTTON_COLORS: Record<ButtonVariant, { bg: string; fg: string; border?: string }> = {
+  primary: { bg: colors.coral, fg: colors.carbon }, // carbon on coral keeps 6:1 contrast
+  action: { bg: colors.coral, fg: colors.carbon },
+  secondary: { bg: colors.surface, fg: colors.carbon, border: colors.carbon },
+  dark: { bg: colors.carbon, fg: colors.sand },
+  outlineLight: { bg: 'transparent', fg: colors.sand, border: colors.sand },
+  danger: { bg: colors.error, fg: colors.white },
+};
+
+/**
+ * Button. Label in display capitals; coral for the main action, outlined for the secondary one,
+ * `dark` for a carbon call to action and `outlineLight` on dark screens (run mode).
+ */
 export const Button: React.FC<{
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'danger' | 'action';
+  variant?: ButtonVariant;
   size?: 'large' | 'medium' | 'small';
   disabled?: boolean;
   loading?: boolean;
   /** Shows a confirmation state (check) once the action really succeeded. */
   success?: boolean;
   icon?: React.ReactNode;
-  style?: ViewStyle;
+  /** Adds the arrow used on the main calls to action. */
+  trailingArrow?: boolean;
+  accessibilityLabel?: string;
+  style?: StyleProp<ViewStyle>;
 }> = ({
   label,
   onPress,
@@ -219,127 +227,87 @@ export const Button: React.FC<{
   loading = false,
   success = false,
   icon,
+  trailingArrow = false,
+  accessibilityLabel,
   style,
 }) => {
-  const getBackgroundColor = () => {
-    if (disabled) return NOMA_COLORS.surfaceLight;
-    if (success) return NOMA_COLORS.success;
-    switch (variant) {
-      case 'primary':
-      case 'action':
-        return NOMA_COLORS.coral;
-      case 'secondary':
-        return NOMA_COLORS.surface;
-      case 'danger':
-        return NOMA_COLORS.danger;
-      default:
-        return NOMA_COLORS.coral;
-    }
-  };
-
-  const getTextColor = () => {
-    if (disabled) return NOMA_COLORS.textSecondary;
-    if (success || variant === 'danger') return '#FFFFFF';
-    return NOMA_COLORS.carbon; // carbon on coral keeps 6:1 contrast
-  };
-
-  const getMinHeight = () => (size === 'large' ? 54 : size === 'small' ? 44 : 48);
-
-  const getPaddingVertical = () => {
-    switch (size) {
-      case 'large':
-        return 16;
-      case 'medium':
-        return 12;
-      case 'small':
-        return 8;
-      default:
-        return 12;
-    }
-  };
-
-  const getFontSize = () => {
-    switch (size) {
-      case 'large':
-        return 16;
-      case 'medium':
-        return 14;
-      case 'small':
-        return 12;
-      default:
-        return 14;
-    }
-  };
+  const palette = BUTTON_COLORS[variant];
+  const bg = disabled ? colors.sandDeep : success ? colors.success : palette.bg;
+  const fg = disabled ? colors.textSecondary : success ? colors.white : palette.fg;
+  const border = disabled ? colors.border : success ? undefined : palette.border;
+  const minHeight = size === 'large' ? 56 : size === 'small' ? 44 : 50;
+  const fontSize = size === 'large' ? 16 : size === 'small' ? 12 : 14;
 
   return (
     <PressableScale
       onPress={onPress}
       disabled={disabled || loading}
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ busy: loading }}
       style={[
         {
-          backgroundColor: getBackgroundColor(),
-          paddingVertical: getPaddingVertical(),
-          paddingHorizontal: 20,
-          minHeight: getMinHeight(),
+          backgroundColor: bg,
+          paddingVertical: size === 'small' ? 8 : 12,
+          paddingHorizontal: size === 'small' ? 14 : 20,
+          minHeight,
           borderRadius: radius.button,
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: trailingArrow ? 'space-between' : 'center',
           flexDirection: 'row',
-          borderWidth: variant === 'secondary' ? 1 : 0,
-          borderColor: NOMA_COLORS.greige,
-          opacity: disabled ? 0.6 : 1,
+          borderWidth: border ? borderWidth.strong : 0,
+          borderColor: border,
+          opacity: disabled ? 0.7 : 1,
         },
-        ...(style ? [style] : []),
+        style,
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={getTextColor()} size="small" />
+        <ActivityIndicator color={fg} size="small" />
       ) : (
         <>
-          {success ? (
-            <View style={{ marginRight: 8 }}>
-              <Icon name="check" size={18} color="#FFFFFF" />
-            </View>
-          ) : (
-            icon && <View style={{ marginRight: 8 }}>{icon}</View>
-          )}
-          <Text
-            style={{
-              color: getTextColor(),
-              fontSize: getFontSize(),
-              fontFamily: FONTS.bodySemiBold,
-              fontWeight: '600',
-            }}
-          >
-            {label}
-          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 1 }}>
+            {success ? (
+              <View style={{ marginRight: 8 }}>
+                <Icon name="check" size={18} color={colors.white} />
+              </View>
+            ) : (
+              icon && <View style={{ marginRight: 8 }}>{icon}</View>
+            )}
+            <Text style={[displayStyle(fontSize, fg), { lineHeight: Math.round(fontSize * 1.25), letterSpacing: 0.3 }]} numberOfLines={2}>
+              {label}
+            </Text>
+          </View>
+          {trailingArrow ? <Icon name="arrow-right" size={20} color={fg} strokeWidth={2.2} /> : null}
         </>
       )}
     </PressableScale>
   );
 };
 
-// Card Component
+/**
+ * Card. White on sand, 22 px radius, hairline border and no shadow (flat, editorial).
+ * `selected` draws the thick coral border used for a chosen item; `tone="dark"` gives a carbon card.
+ */
 export const Card: React.FC<{
   children: React.ReactNode;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
   onPress?: () => void;
   accessibilityLabel?: string;
-}> = ({ children, style, onPress, accessibilityLabel }) => {
+  selected?: boolean;
+  tone?: 'light' | 'dark';
+}> = ({ children, style, onPress, accessibilityLabel, selected = false, tone = 'light' }) => {
+  const dark = tone === 'dark';
+  // The selected border is thicker: padding shrinks by the same amount so content does not move.
+  const width = selected ? borderWidth.selected : borderWidth.hairline;
   const content = (
     <View
       style={[
         {
-          backgroundColor: NOMA_COLORS.surface,
+          backgroundColor: dark ? colors.carbon : colors.surface,
           borderRadius: radius.card,
-          padding: 16,
-          borderWidth: 1,
-          borderColor: NOMA_COLORS.greige + '80',
-          shadowColor: NOMA_COLORS.charcoal,
-          shadowOpacity: 0.05,
-          shadowRadius: 12,
-          shadowOffset: { width: 0, height: 4 },
-          elevation: 1,
+          padding: 18 - (width - borderWidth.hairline),
+          borderWidth: width,
+          borderColor: selected ? colors.coral : dark ? colors.carbon : colors.border,
         },
         style,
       ]}
@@ -350,7 +318,7 @@ export const Card: React.FC<{
 
   if (onPress) {
     return (
-      <PressableScale onPress={onPress} accessibilityLabel={accessibilityLabel}>
+      <PressableScale onPress={onPress} accessibilityLabel={accessibilityLabel} accessibilityState={{ selected }}>
         {content}
       </PressableScale>
     );
@@ -359,191 +327,98 @@ export const Card: React.FC<{
   return content;
 };
 
-// Stat Display Component (for showing distance, pace, etc.)
+/** Stat with a mono label and a large display value. */
 export const StatDisplay: React.FC<{
   label: string;
   value: string;
   unit?: string;
   highlight?: boolean;
-}> = ({ label, value, unit, highlight = false }) => {
-  return (
-    <View
-      style={{
-        alignItems: 'center',
-        paddingVertical: 12,
-      }}
-    >
-      <Text style={styles.labelSmall}>{label}</Text>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'baseline',
-          marginTop: 4,
-        }}
-      >
-        <Text
-          style={[
-            styles.titleMedium,
-            {
-              color: NOMA_COLORS.text,
-              fontSize: highlight ? 28 : 24,
-            },
-          ]}
-        >
-          {value}
-        </Text>
-        {unit && (
-          <Text
-            style={[
-              styles.bodySmall,
-              {
-                marginLeft: 4,
-                color: NOMA_COLORS.textSecondary,
-              },
-            ]}
-          >
-            {unit}
-          </Text>
-        )}
-      </View>
+}> = ({ label, value, unit, highlight = false }) => (
+  <View style={{ alignItems: 'center', paddingVertical: 12 }} accessible accessibilityLabel={`${label} ${value} ${unit ?? ''}`}>
+    <Kicker>{label}</Kicker>
+    <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 6 }}>
+      <Text style={displayStyle(highlight ? 44 : 28)}>{value}</Text>
+      {unit ? <Kicker style={{ marginLeft: 4 }}>{unit}</Kicker> : null}
     </View>
-  );
-};
+  </View>
+);
 
-// Progress Bar Component
+/** Progress bar (rounded track, coral fill by default). */
 export const ProgressBar: React.FC<{
   progress: number; // 0 to 1
   height?: number;
   backgroundColor?: string;
   progressColor?: string;
-}> = ({
-  progress,
-  height = 4,
-  backgroundColor = NOMA_COLORS.surfaceLight,
-  progressColor = NOMA_COLORS.lime,
-}) => {
-  return (
+}> = ({ progress, height = 4, backgroundColor = colors.sandDeep, progressColor = colors.coral }) => (
+  <View style={{ width: '100%', height, backgroundColor, borderRadius: height / 2, overflow: 'hidden' }}>
     <View
       style={{
-        width: '100%',
-        height: height,
-        backgroundColor: backgroundColor,
+        width: `${Math.max(0, Math.min(100, progress * 100))}%`,
+        height: '100%',
+        backgroundColor: progressColor,
         borderRadius: height / 2,
-        overflow: 'hidden',
       }}
-    >
-      <View
-        style={{
-          width: `${Math.max(0, Math.min(100, progress * 100))}%`,
-          height: '100%',
-          backgroundColor: progressColor,
-          borderRadius: height / 2,
-        }}
-      />
-    </View>
-  );
+    />
+  </View>
+);
+
+type BadgeVariant = 'primary' | 'success' | 'warning' | 'danger' | 'coral' | 'neutral' | 'info';
+
+const BADGE_COLORS: Record<BadgeVariant, { bg: string; fg: string }> = {
+  primary: { bg: colors.carbon, fg: colors.sand },
+  success: { bg: colors.success, fg: colors.white },
+  warning: { bg: colors.warning, fg: colors.carbon },
+  danger: { bg: colors.error, fg: colors.white },
+  coral: { bg: colors.coral, fg: colors.carbon },
+  neutral: { bg: colors.sandDeep, fg: colors.text },
+  info: { bg: colors.sky, fg: colors.carbon },
 };
 
-// Badge Component
-export const Badge: React.FC<{
-  label: string;
-  variant?: 'primary' | 'success' | 'warning' | 'danger' | 'coral' | 'neutral';
-}> = ({ label, variant = 'primary' }) => {
-  const getBackgroundColor = () => {
-    switch (variant) {
-      case 'primary':
-      case 'success':
-        return NOMA_COLORS.lime;
-      case 'coral':
-        return NOMA_COLORS.coral;
-      case 'neutral':
-        return NOMA_COLORS.surfaceLight;
-      case 'warning':
-        return NOMA_COLORS.warning;
-      case 'danger':
-        return NOMA_COLORS.danger;
-      default:
-        return NOMA_COLORS.lime;
-    }
-  };
-
-  const getTextColor = () => (variant === 'danger' ? NOMA_COLORS.offWhite : NOMA_COLORS.charcoal);
-
+/** Pill badge with a mono label. */
+export const Badge: React.FC<{ label: string; variant?: BadgeVariant }> = ({ label, variant = 'primary' }) => {
+  const c = BADGE_COLORS[variant];
   return (
-    <View
-      style={{
-        backgroundColor: getBackgroundColor(),
-        paddingVertical: 4,
-        paddingHorizontal: 12,
-        borderRadius: 12,
-        alignSelf: 'flex-start',
-      }}
-    >
-      <Text
-        style={{
-          color: getTextColor(),
-          fontSize: 11,
-          fontWeight: '600',
-          textTransform: 'uppercase',
-        }}
-      >
-        {label}
-      </Text>
+    <View style={{ backgroundColor: c.bg, paddingVertical: 4, paddingHorizontal: 10, borderRadius: radius.pill, alignSelf: 'flex-start' }}>
+      <Text style={monoStyle(11, c.fg)}>{label}</Text>
     </View>
   );
 };
 
-// Input Component
+/** Simple text input. */
 export const TextInput: React.FC<{
   placeholder?: string;
   value: string;
   onChangeText: (text: string) => void;
   style?: ViewStyle;
-}> = ({ placeholder, value, onChangeText, style }) => {
-  return (
-    <View
-      style={{
-        backgroundColor: NOMA_COLORS.surfaceLight,
-        borderRadius: 12,
-        paddingHorizontal: 12,
-        borderWidth: 1,
-        borderColor: NOMA_COLORS.greige,
-        ...style,
-      } as ViewStyle}
-    >
-      <RNTextInput
-        placeholder={placeholder}
-        placeholderTextColor={NOMA_COLORS.textSecondary}
-        value={value}
-        onChangeText={onChangeText}
-        style={{
-          color: NOMA_COLORS.text,
-          paddingVertical: 12,
-          fontSize: 14,
-        }}
-      />
-    </View>
-  );
-};
-
-// Divider Component
-export const Divider: React.FC<{
-  color?: string;
-  style?: ViewStyle;
-}> = ({ color = NOMA_COLORS.surfaceLight, style }) => (
+}> = ({ placeholder, value, onChangeText, style }) => (
   <View
     style={[
       {
-        height: 1,
-        backgroundColor: color,
-        marginVertical: 16,
+        backgroundColor: colors.surface,
+        borderRadius: radius.control,
+        paddingHorizontal: 14,
+        borderWidth: borderWidth.hairline,
+        borderColor: colors.border,
       },
       style,
     ]}
-  />
+  >
+    <RNTextInput
+      placeholder={placeholder}
+      placeholderTextColor={colors.inactive}
+      value={value}
+      onChangeText={onChangeText}
+      style={{ color: colors.text, paddingVertical: 14, fontSize: 15, fontFamily: fonts.body }}
+    />
+  </View>
 );
 
-// Empty State Component
+/** Hairline divider. */
+export const Divider: React.FC<{ color?: string; style?: ViewStyle }> = ({ color = colors.border, style }) => (
+  <View style={[{ height: 1, backgroundColor: color, marginVertical: 16 }, style]} />
+);
+
+/** Empty state with an optional action. */
 export const EmptyState: React.FC<{
   icon?: React.ReactNode;
   title: string;
@@ -553,23 +428,12 @@ export const EmptyState: React.FC<{
     onPress: () => void;
   };
 }> = ({ icon, title, description, action }) => (
-  <View
-    style={{
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: 24,
-    }}
-  >
+  <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 }}>
     {icon && <View style={{ marginBottom: 16 }}>{icon}</View>}
-    <Text style={[styles.titleMedium, { marginBottom: 8, textAlign: 'center' }]}>
-      {title}
-    </Text>
-    <Text style={[styles.bodySmall, { textAlign: 'center', marginBottom: 24 }]}>
+    <Text style={[displayStyle(22), { marginBottom: 10, textAlign: 'center' }]}>{title}</Text>
+    <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 21, color: colors.textSecondary, textAlign: 'center', marginBottom: 24 }}>
       {description}
     </Text>
-    {action && (
-      <Button label={action.label} onPress={action.onPress} size="large" />
-    )}
+    {action && <Button label={action.label} onPress={action.onPress} size="large" trailingArrow />}
   </View>
 );

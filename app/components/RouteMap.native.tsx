@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import MapView, { Polyline, Marker } from 'react-native-maps';
 import { GPSPoint } from '../types';
 import { NOMA_COLORS } from './UIComponents';
+import { radius } from '../theme/tokens';
 
 export const RouteMap: React.FC<{
   points: GPSPoint[];
@@ -38,7 +39,7 @@ export const RouteMap: React.FC<{
   }, [coords, follow]);
 
   return (
-    <View style={{ height, borderRadius: 16, overflow: 'hidden' }}>
+    <View style={{ height, borderRadius: radius.card, overflow: 'hidden' }}>
       <MapView
         ref={mapRef}
         style={{ flex: 1 }}
@@ -53,8 +54,8 @@ export const RouteMap: React.FC<{
         {coords.length > 1 && (
           <Polyline coordinates={coords} strokeColor={NOMA_COLORS.coral} strokeWidth={5} />
         )}
-        {!follow && first && <Marker coordinate={first} pinColor="green" />}
-        {!follow && last && coords.length > 1 && <Marker coordinate={last} pinColor="red" />}
+        {!follow && first && <Marker coordinate={first} pinColor={NOMA_COLORS.seaGreen} title="Départ" />}
+        {!follow && last && coords.length > 1 && <Marker coordinate={last} pinColor={NOMA_COLORS.coral} title="Arrivée" />}
       </MapView>
     </View>
   );

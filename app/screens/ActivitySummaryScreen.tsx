@@ -1,6 +1,7 @@
 /**
  * Activity Summary Screen
- * Displays detailed summary after finishing an activity
+ * Displays detailed summary after finishing an activity (direction « Mix »:
+ * display title, mono labels, new records on a Carbone card outlined in Corail).
  */
 
 import React, { useState, useEffect } from 'react';
@@ -17,7 +18,7 @@ import { Activity } from '../types';
 import { activityStorageService } from '../services/ActivityStorageService';
 import { StatisticsService } from '../services/StatisticsService';
 import { RouteMap } from '../components/RouteMap';
-import { NOMA_COLORS, FONTS, Button, StatDisplay, Card, Badge, Divider } from '../components/UIComponents';
+import { NOMA_COLORS, FONTS, Button, StatDisplay, Card, Badge, Divider, Kicker, displayStyle, monoStyle } from '../components/UIComponents';
 import { Icon } from '../components/Icons';
 import { ProcessResult } from '../analytics/AnalyticsRepository';
 import { formatRecordTime } from '../analytics/personalRecords';
@@ -54,7 +55,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
           setError('Activité introuvable');
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Erreur de chargement de l\'activité');
+        setError(err instanceof Error ? err.message : 'Erreur de chargement de l’activité');
       } finally {
         setLoading(false);
       }
@@ -67,7 +68,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
     return (
       <SafeAreaView style={styles.container}>
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={{ color: NOMA_COLORS.text }}>Chargement de l’activité…</Text>
+          <Text style={{ fontFamily: FONTS.body, color: NOMA_COLORS.text }}>Chargement de l’activité…</Text>
         </View>
       </SafeAreaView>
     );
@@ -77,7 +78,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
     return (
       <SafeAreaView style={styles.container}>
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={{ color: NOMA_COLORS.danger }}>{error || 'Activité introuvable'}</Text>
+          <Text style={{ fontFamily: FONTS.bodyMedium, color: NOMA_COLORS.danger }}>{error || 'Activité introuvable'}</Text>
           <Button
             label="Retour"
             onPress={() => navigation.goBack()}
@@ -94,7 +95,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
     return (
       <SafeAreaView style={styles.container}>
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={{ color: NOMA_COLORS.text }}>Activité non terminée</Text>
+          <Text style={{ fontFamily: FONTS.body, color: NOMA_COLORS.text }}>Activité non terminée</Text>
         </View>
       </SafeAreaView>
     );
@@ -117,18 +118,19 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
         title: `${activity.name} - NOMA`,
       });
     } catch (err) {
-      Alert.alert('Erreur', "Impossible de partager l'activité");
+      Alert.alert('Erreur', "Impossible de partager l’activité");
     }
   };
 
   const handleDelete = () => {
     Alert.alert(
       'Supprimer la sortie ?',
-      'This action cannot be undone.',
+      'Cette action est définitive.',
       [
-        { text: 'Annuler', onPress: () => {} },
+        { text: 'Annuler', style: 'cancel' },
         {
           text: 'Supprimer',
+          style: 'destructive',
           onPress: async () => {
             try {
               await activityStorageService.deleteActivity(activityId);
@@ -177,25 +179,23 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
 
         {/* New achievements from the analytics engine */}
         {analysis && (analysis.records.achievements.length > 0 || analysis.segments.personalBests.length > 0) && (
-          <Card style={{ marginBottom: 16, backgroundColor: NOMA_COLORS.carbon, borderColor: NOMA_COLORS.lime, borderWidth: 2 }}>
+          <Card tone="dark" selected style={{ marginBottom: 16 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Icon name="star" size={20} color={NOMA_COLORS.lime} />
-              <Text style={{ fontSize: 13, fontFamily: FONTS.bodySemiBold, letterSpacing: 0.8, color: NOMA_COLORS.lime }}>
-                NOUVEAUX RECORDS
-              </Text>
+              <Icon name="star" size={20} color={NOMA_COLORS.coral} strokeWidth={2} />
+              <Kicker size={12} color={NOMA_COLORS.coral}>Nouveaux records</Kicker>
             </View>
             {analysis.records.achievements.map((a) => (
               <View key={a.id} style={{ marginTop: 12 }}>
-                <Text style={{ fontSize: 18, fontFamily: FONTS.headingBold, color: NOMA_COLORS.sand }}>{a.title}</Text>
-                <Text style={{ fontSize: 13, color: NOMA_COLORS.sage }}>{a.description}</Text>
+                <Text style={displayStyle(20, NOMA_COLORS.sand)}>{a.title}</Text>
+                <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: NOMA_COLORS.textOnDarkMuted, marginTop: 4 }}>{a.description}</Text>
               </View>
             ))}
             {analysis.segments.personalBests.map((pb) => (
               <View key={pb.attempt.id} style={{ marginTop: 12 }}>
-                <Text style={{ fontSize: 18, fontFamily: FONTS.headingBold, color: NOMA_COLORS.sand }}>
+                <Text style={displayStyle(20, NOMA_COLORS.sand)}>
                   Meilleur temps : {pb.segment.name}
                 </Text>
-                <Text style={{ fontSize: 13, color: NOMA_COLORS.sage }}>
+                <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: NOMA_COLORS.textOnDarkMuted, marginTop: 4 }}>
                   {formatRecordTime(pb.attempt.elapsedMs)} (avant : {formatRecordTime(pb.previousBestMs)})
                 </Text>
               </View>
@@ -214,7 +214,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
           <View style={{ alignItems: 'center', marginBottom: 16 }}>
             <StatDisplay label="Distance" value={distance} highlight />
           </View>
-          <Divider color={NOMA_COLORS.surfaceLight} />
+          <Divider />
           <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginTop: 16 }}>
             <View style={{ alignItems: 'center' }}>
               <Text style={styles.statLabel}>Temps écoulé</Text>
@@ -234,7 +234,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
         {/* Detailed Statistics */}
         <Card>
           <Text style={styles.sectionTitle}>Détail des statistiques</Text>
-          <Divider color={NOMA_COLORS.surfaceLight} />
+          <Divider />
 
           {[
             { label: 'Temps en mouvement', value: movingTime },
@@ -249,7 +249,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
                 <Text style={styles.detailLabel}>{stat.label}</Text>
                 <Text style={styles.detailValue}>{stat.value}</Text>
               </View>
-              {index < 5 && <Divider color={NOMA_COLORS.surfaceLight} />}
+              {index < 5 && <Divider />}
             </View>
           ))}
         </Card>
@@ -257,7 +257,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
         {/* GPS Tracking Info */}
         <Card style={styles.infoCard}>
           <Text style={styles.sectionTitle}>Suivi GPS</Text>
-          <Divider color={NOMA_COLORS.surfaceLight} />
+          <Divider />
           <View style={styles.detailRow}>
             <Text style={styles.detailLabel}>Précision GPS</Text>
             <Text style={styles.detailValue}>
@@ -266,7 +266,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
                 : 'N/D'}
             </Text>
           </View>
-          <Divider color={NOMA_COLORS.surfaceLight} />
+          <Divider />
           <View style={styles.detailRow}>
             <Text style={styles.detailLabel}>Statut de la session</Text>
             <Badge label="Terminée" variant="primary" />
@@ -277,7 +277,7 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
         {activity.notes && (
           <Card style={styles.notesCard}>
             <Text style={styles.sectionTitle}>Notes</Text>
-            <Divider color={NOMA_COLORS.surfaceLight} />
+            <Divider />
             <Text style={styles.notesText}>{activity.notes}</Text>
           </Card>
         )}
@@ -290,21 +290,19 @@ export const ActivitySummaryScreen: React.FC<SummaryScreenProps> = ({ route, nav
           onPress={() => navigation.navigate('ActivityDetails', { activityId })}
           variant="primary"
           size="large"
-          style={{ marginBottom: 12 }}
+          trailingArrow
         />
         <Button
           label="Partager"
           onPress={handleShare}
           variant="secondary"
           size="large"
-          style={{ marginBottom: 12 }}
         />
         <Button
           label="Voir l’historique"
           onPress={() => navigation.navigate('Main', { screen: 'Activities' })}
           variant="secondary"
           size="large"
-          style={{ marginBottom: 12 }}
         />
         <Button
           label="Supprimer"
@@ -331,39 +329,21 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   activityName: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: NOMA_COLORS.primary,
-    marginTop: 12,
-    marginBottom: 8,
+    ...displayStyle(34),
+    marginTop: 14,
+    marginBottom: 10,
   },
-  dateTime: {
-    fontSize: 12,
-    color: NOMA_COLORS.textSecondary,
-    textTransform: 'uppercase',
-    fontWeight: '500',
-  },
+  dateTime: monoStyle(11),
   mainStatsCard: {
     marginBottom: 16,
     paddingVertical: 20,
   },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: NOMA_COLORS.text,
-  },
+  sectionTitle: displayStyle(17),
   statLabel: {
-    fontSize: 11,
-    color: NOMA_COLORS.textSecondary,
-    textTransform: 'uppercase',
-    fontWeight: '600',
-    marginBottom: 4,
+    ...monoStyle(10),
+    marginBottom: 6,
   },
-  statValue: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: NOMA_COLORS.primary,
-  },
+  statValue: displayStyle(20),
   detailRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -371,12 +351,13 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   detailLabel: {
+    fontFamily: FONTS.body,
     fontSize: 14,
     color: NOMA_COLORS.textSecondary,
   },
   detailValue: {
+    fontFamily: FONTS.bodySemiBold,
     fontSize: 14,
-    fontWeight: '600',
     color: NOMA_COLORS.text,
   },
   infoCard: {
@@ -386,6 +367,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   notesText: {
+    fontFamily: FONTS.body,
     fontSize: 14,
     color: NOMA_COLORS.text,
     lineHeight: 22,

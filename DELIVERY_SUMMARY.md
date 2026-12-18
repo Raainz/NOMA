@@ -55,8 +55,8 @@
 
 ### ✅ User Interface
 - [x] Premium Lifestyle design system
-- [x] Lime green signature color (#00FF00)
-- [x] Dark mode interface (navy #0A0E27)
+- [x] "Mix" design direction v1.1: Sand background, Carbon structure, Coral for action (see docs/REDESIGN_MIX.md)
+- [x] Dark live tracking screen for readability outdoors
 - [x] Mobile-first responsive layout
 - [x] Tab-based navigation (Live / Activities)
 - [x] Smooth animations and transitions
@@ -124,7 +124,7 @@ npm start
 
 ### Customization Ready
 
-- 🎨 **Colors**: Edit `app/components/UIComponents.tsx` line 20
+- 🎨 **Colors and fonts**: Edit `app/theme/tokens.ts` (see docs/REDESIGN_MIX.md)
 - ⚙️ **GPS Settings**: Edit `app/services/GPSTrackingService.ts` line 20
 - 🔧 **Elevation Filter**: Edit `app/services/StatisticsService.ts` line 50
 - 📊 **New Metrics**: Add to `app/types/index.ts` and implement

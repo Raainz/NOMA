@@ -7,17 +7,19 @@ import React, { useEffect, useState } from 'react';
 import { StatusBar, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFonts } from 'expo-font';
-import { Icon, IconName } from './components/Icons';
+import { IconName } from './components/Icons';
 import {
-  PlusJakartaSans_500Medium,
-  PlusJakartaSans_600SemiBold,
   PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
 } from '@expo-google-fonts/plus-jakarta-sans';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { JetBrainsMono_500Medium } from '@expo-google-fonts/jetbrains-mono';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NOMA_COLORS, Wordmark } from './components/UIComponents';
+import { NomaTabBar } from './components/TabBar';
+import { fonts } from './theme/tokens';
 
 // Screens
 import { HomeScreen } from './screens/HomeScreen';
@@ -57,8 +59,8 @@ const navTheme = {
     background: NOMA_COLORS.background,
     card: NOMA_COLORS.background,
     text: NOMA_COLORS.text,
-    border: NOMA_COLORS.greige,
-    primary: NOMA_COLORS.charcoal,
+    border: NOMA_COLORS.border,
+    primary: NOMA_COLORS.carbon,
   },
 };
 
@@ -72,8 +74,9 @@ const headerOptions = (title: string) => ({
   headerShown: true,
   headerShadowVisible: false,
   headerStyle: { backgroundColor: NOMA_COLORS.background },
-  headerTintColor: NOMA_COLORS.charcoal,
-  headerTitleStyle: { color: NOMA_COLORS.text, fontWeight: '700' as const },
+  headerTintColor: NOMA_COLORS.carbon,
+  headerTitleStyle: { color: NOMA_COLORS.carbon, fontFamily: fonts.display, fontSize: 17 },
+  headerBackTitleStyle: { fontFamily: fonts.body },
 });
 
 const detailsScreen = (
@@ -122,24 +125,11 @@ const TAB_ICONS: Record<string, IconName> = {
   Profile: 'user',
 };
 
+/** Floating Carbone navigation bar (direction « Mix »), see components/TabBar.tsx. */
 const TabNavigator = () => (
   <Tab.Navigator
-    screenOptions={({ route }) => ({
-      headerShown: false,
-      tabBarActiveTintColor: NOMA_COLORS.charcoal,
-      tabBarInactiveTintColor: NOMA_COLORS.textSecondary,
-      tabBarIcon: ({ focused, color }) => (
-        <Icon name={TAB_ICONS[route.name] ?? 'home'} size={22} color={focused ? NOMA_COLORS.coral : color} />
-      ),
-      tabBarStyle: {
-        backgroundColor: NOMA_COLORS.surface,
-        borderTopColor: NOMA_COLORS.greige,
-        borderTopWidth: 1,
-        paddingBottom: 8,
-        paddingTop: 8,
-      },
-      tabBarLabelStyle: { fontSize: 11, fontFamily: 'Inter_600SemiBold', marginTop: 2 },
-    })}
+    screenOptions={{ headerShown: false }}
+    tabBar={(props) => <NomaTabBar {...props} icons={TAB_ICONS} />}
   >
     <Tab.Screen name="Home" component={HomeStackNavigator} options={{ tabBarLabel: 'Accueil' }} />
     <Tab.Screen name="Explorer" component={ExplorerScreen} />
@@ -176,12 +166,12 @@ const AuthGate: React.FC = () => {
 export default function App() {
   // If a font fails to load we still render (system font fallback).
   const [fontsLoaded, fontError] = useFonts({
-    PlusJakartaSans_500Medium,
-    PlusJakartaSans_600SemiBold,
     PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,
+    JetBrainsMono_500Medium,
   });
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
   useEffect(() => {

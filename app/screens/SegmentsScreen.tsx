@@ -7,7 +7,7 @@ import React, { useMemo } from 'react';
 import { View, Text, ScrollView, SafeAreaView } from 'react-native';
 import { useAnalytics } from '../context/AnalyticsContext';
 import { useSummaries } from '../hooks/useSummaries';
-import { Badge, Card, FadeInView, NOMA_COLORS } from '../components/UIComponents';
+import { Badge, Card, FadeInView, FONTS, Kicker, NOMA_COLORS, displayStyle } from '../components/UIComponents';
 import { LineChart } from '../components/Charts';
 import { InsightEmpty, Metric, ScreenTitle, SectionTitle, formatShortDate } from '../components/Blocks';
 import { formatRecordTime } from '../analytics/personalRecords';
@@ -42,15 +42,15 @@ export const SegmentsScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 16, fontWeight: '700', color: NOMA_COLORS.charcoal }}>{sm.segment.name}</Text>
-                    <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 2 }}>
+                    <Text style={displayStyle(16)}>{sm.segment.name}</Text>
+                    <Kicker style={{ marginTop: 6 }}>
                       {(sm.segment.lengthMeters / 1000).toFixed(2)} km · {sm.attempts.length} passage{sm.attempts.length > 1 ? 's' : ''}
-                    </Text>
+                    </Kicker>
                   </View>
                   {sm.best && (
                     <View style={{ alignItems: 'flex-end' }}>
-                      <Text style={{ fontSize: 11, color: NOMA_COLORS.textSecondary }}>MEILLEUR</Text>
-                      <Text style={{ fontSize: 18, fontWeight: '700', color: NOMA_COLORS.charcoal }}>
+                      <Kicker size={10}>Meilleur</Kicker>
+                      <Text style={[displayStyle(22), { marginTop: 4 }]}>
                         {formatRecordTime(sm.best.elapsedMs)}
                       </Text>
                     </View>
@@ -79,7 +79,7 @@ export const SegmentDetailScreen: React.FC<{ route: { params: { segmentId: strin
   if (!segment || !summary) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: NOMA_COLORS.background, justifyContent: 'center', alignItems: 'center' }}>
-        <Text style={{ color: NOMA_COLORS.textSecondary }}>Segment introuvable</Text>
+        <Text style={{ fontFamily: FONTS.body, color: NOMA_COLORS.textSecondary }}>Segment introuvable</Text>
       </SafeAreaView>
     );
   }
@@ -96,7 +96,7 @@ export const SegmentDetailScreen: React.FC<{ route: { params: { segmentId: strin
             <Metric label="Passages" value={`${summary.attempts.length}`} />
           </View>
           {summary.attempts.length > 1 && (
-            <Text style={{ fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 12 }}>
+            <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 12 }}>
               Progrès depuis le premier passage : {formatRecordTime(summary.improvementMs)}
             </Text>
           )}
@@ -125,15 +125,16 @@ export const SegmentDetailScreen: React.FC<{ route: { params: { segmentId: strin
             >
               <Text
                 onPress={() => navigation.navigate('ActivityDetails', { activityId: a.activityId })}
-                style={{ flex: 1, color: NOMA_COLORS.charcoal, textDecorationLine: 'underline' }}
+                accessibilityRole="link"
+                style={{ flex: 1, fontFamily: FONTS.body, color: NOMA_COLORS.carbon, textDecorationLine: 'underline' }}
               >
                 {formatShortDate(a.startedAt)}
               </Text>
-              <Text style={{ color: NOMA_COLORS.textSecondary, marginRight: 12 }}>
+              <Text style={{ fontFamily: FONTS.body, color: NOMA_COLORS.textSecondary, marginRight: 12 }}>
                 {StatisticsService.formatPace(a.paceMinKm)}/km
               </Text>
-              {summary.best?.id === a.id && <Badge label="Meilleur" variant="primary" />}
-              <Text style={{ marginLeft: 10, fontWeight: '700', color: NOMA_COLORS.charcoal }}>
+              {summary.best?.id === a.id && <Badge label="Meilleur" variant="coral" />}
+              <Text style={{ marginLeft: 10, fontFamily: FONTS.headingBold, color: NOMA_COLORS.carbon }}>
                 {formatRecordTime(a.elapsedMs)}
               </Text>
             </View>

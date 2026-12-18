@@ -3,10 +3,11 @@
  */
 
 import React, { useMemo, useState } from 'react';
-import { View, Text, FlatList, SafeAreaView, RefreshControl, Pressable } from 'react-native';
+import { View, Text, FlatList, SafeAreaView, RefreshControl } from 'react-native';
 import { useSummaries } from '../hooks/useSummaries';
 import { useAnalytics } from '../context/AnalyticsContext';
-import { Card, EmptyState, NOMA_COLORS } from '../components/UIComponents';
+import { Card, EmptyState, FONTS, NOMA_COLORS } from '../components/UIComponents';
+import { Chip } from '../components/System';
 import { ActivityRow } from '../components/ActivityRow';
 import { Metric, ScreenTitle } from '../components/Blocks';
 import { StatisticsService } from '../services/StatisticsService';
@@ -27,23 +28,6 @@ const DISTANCES: Array<{ key: DistanceKey; label: string; minKm?: number; maxKm?
   { key: 'mid', label: '5 - 10 km', minKm: 5, maxKm: 10 },
   { key: 'long', label: '> 10 km', minKm: 10.001 },
 ];
-
-const Chip: React.FC<{ label: string; active: boolean; onPress: () => void }> = ({ label, active, onPress }) => (
-  <Pressable
-    onPress={onPress}
-    style={{
-      paddingVertical: 8,
-      paddingHorizontal: 14,
-      borderRadius: 999,
-      marginRight: 8,
-      backgroundColor: active ? NOMA_COLORS.charcoal : NOMA_COLORS.surface,
-      borderWidth: 1,
-      borderColor: active ? NOMA_COLORS.charcoal : NOMA_COLORS.greige,
-    }}
-  >
-    <Text style={{ fontSize: 12, fontWeight: '600', color: active ? NOMA_COLORS.offWhite : NOMA_COLORS.charcoal }}>{label}</Text>
-  </Pressable>
-);
 
 export const ActivityHistoryScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const { summaries: activities, loading, refresh } = useSummaries();
@@ -82,7 +66,9 @@ export const ActivityHistoryScreen: React.FC<{ navigation: any }> = ({ navigatio
         showsHorizontalScrollIndicator={false}
         data={PERIODS}
         keyExtractor={(p) => p.key}
-        renderItem={({ item }) => <Chip label={item.label} active={period === item.key} onPress={() => setPeriod(item.key)} />}
+        renderItem={({ item }) => (
+          <Chip label={item.label} selected={period === item.key} onPress={() => setPeriod(item.key)} style={{ marginRight: 8 }} />
+        )}
         style={{ marginBottom: 10, flexGrow: 0 }}
       />
       <FlatList
@@ -90,7 +76,9 @@ export const ActivityHistoryScreen: React.FC<{ navigation: any }> = ({ navigatio
         showsHorizontalScrollIndicator={false}
         data={DISTANCES}
         keyExtractor={(p) => p.key}
-        renderItem={({ item }) => <Chip label={item.label} active={distance === item.key} onPress={() => setDistance(item.key)} />}
+        renderItem={({ item }) => (
+          <Chip label={item.label} selected={distance === item.key} onPress={() => setDistance(item.key)} style={{ marginRight: 8 }} />
+        )}
         style={{ marginBottom: 16, flexGrow: 0 }}
       />
       {visible.length > 0 && (
@@ -129,11 +117,13 @@ export const ActivityHistoryScreen: React.FC<{ navigation: any }> = ({ navigatio
                 action={{ label: 'Enregistrer une sortie', onPress: () => navigation.navigate('Record') }}
               />
             ) : (
-              <Text style={{ textAlign: 'center', color: NOMA_COLORS.textSecondary }}>Aucune sortie ne correspond à ces filtres.</Text>
+              <Text style={{ fontFamily: FONTS.body, fontSize: 14, textAlign: 'center', color: NOMA_COLORS.textSecondary }}>
+                Aucune sortie ne correspond à ces filtres.
+              </Text>
             )}
           </View>
         }
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={NOMA_COLORS.charcoal} />}
+        refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={NOMA_COLORS.carbon} />}
         contentContainerStyle={{ paddingBottom: 40 }}
       />
     </SafeAreaView>

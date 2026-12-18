@@ -3,7 +3,7 @@ MOVE WITH INTENT.
 UI/UX DESIGN SYSTEM
 ET CAHIER DE CONCEPTION PRODUIT
 Spécification fonctionnelle, visuelle et prompt maître d'implémentation
-Version 1.0  |  04 novembre 2026
+Version 1.1  |  18 décembre 2026 (v1.0 du 04 novembre 2026 ; mise à jour : direction « Mix », voir l’annexe v1.1)
  
 1. Objectif du document
 Ce document transforme le guide de marque NOMA fourni en une référence concrète pour concevoir et développer l'application. Il décrit le langage visuel, les règles d'interface, les écrans, les états, les animations et les comportements attendus. Il se termine par un prompt maître à transmettre à un agent de développement IA.
@@ -37,7 +37,7 @@ Bleu ciel	#9CC8D8	Données météo/contextuelles, eau, horizons, éléments info
 Couleurs fonctionnelles complémentaires recommandées :
 Token	Valeur	Usage
 Texte principal	#202522	Texte sur fond clair.
-Texte secondaire	#737A75	Descriptions, métadonnées, légendes.
+Texte secondaire	#666D68	Descriptions, métadonnées, légendes. (v1.1 : assombri depuis #737A75 pour atteindre 4,5:1 sur le sable.)
 Surface claire	#FFFFFF	Cartes et champs sur fond sable.
 Bordure	#E5E0D6	Séparateurs discrets et contours.
 Succès	#267F7B	Confirmation, activité synchronisée, objectif atteint.
@@ -48,24 +48,24 @@ Fond course	#101715	Mode course sombre, lisibilité en extérieur.
 Contraste : ne jamais placer du petit texte blanc sur le corail clair sans vérifier le contraste. Préférer texte carbone sur corail pour les petits libellés si le contraste est insuffisant. Les couleurs ne doivent jamais être le seul moyen de communiquer un état : ajouter icône et libellé.
 4. Typographie et iconographie
 Usage	Police	Règles
-Titres / chiffres / branding	Plus Jakarta Sans	Titres courts, semi-bold/bold ; chiffres de performance très lisibles.
+Titres / chiffres / branding	Plus Jakarta Sans	v1.1 : ExtraBold (800) en capitales, approche serrée sur les grands titres ; Bold (700) pour les titres secondaires ; chiffres de performance très lisibles.
 Texte courant / UI	Inter	Corps 14–16 px sur mobile ; interlignage confortable.
-Micro-labels	Inter	12–13 px, poids medium, capitales avec espacement modéré.
+Micro-labels	JetBrains Mono	v1.1 : 10–12 px, medium, capitales avec espacement d’environ 0,06 em (dates, unités, libellés de données, onglets).
 
 Échelle typographique indicative : Display 34–40 px ; H1 28–32 px ; H2 22–24 px ; H3 18–20 px ; body 15–16 px ; secondary 13–14 px ; caption 11–12 px. Adapter à la taille d'écran et à l'accessibilité.
 Icônes : style linéaire, monoline, angles doux, cohérent avec les pictogrammes du guide. Utiliser des icônes simples pour localisation, itinéraire, relief, surface, calendrier, montre, sac, étoile/PR et profil. Éviter les mélanges de styles ou les emojis dans l'interface principale.
 5. Grille, formes et composants
 Composant	Spécification
 Grille mobile	Base 4/8 px ; marges latérales 20 px ; espacement vertical 16–24 px.
-Cartes	Fond blanc ou sable clair ; rayon 18–24 px ; ombre très légère ou bordure #E5E0D6.
-Bouton primaire	Corail ; texte carbone ou blanc selon contraste vérifié ; hauteur 52–56 px ; rayon 16–18 px.
+Cartes	v1.1 : fond blanc sur sable ; rayon 22 px ; bordure fine #E5E0D6, sans ombre. Carte sélectionnée : contour corail de 3 px. Variante sombre carbone pour la prochaine sortie et les nouveaux records.
+Bouton primaire	Corail ; texte carbone (contraste 6:1) en capitales Plus Jakarta Sans ; flèche à droite pour les actions qui avancent ; hauteur 56 px ; rayon 18 px.
 Bouton secondaire	Fond transparent/sable ; contour discret ; texte carbone.
-Chips / filtres	Pillules arrondies ; sélection avec contour ou fond corail pâle ; libellé toujours visible.
+Chips / filtres	Pillules arrondies, libellé JetBrains Mono en capitales ; non sélectionné : contour #CFC8B8 ; sélectionné (v1.1) : fond carbone, texte blanc ; libellé toujours visible.
 Champs	Hauteur 48–52 px ; libellé persistant ; focus corail ; erreurs sous le champ.
-Bottom navigation	4 ou 5 destinations maximum ; icône + label ; fond sable ou carbone selon contexte.
-Graphiques	Peu de quadrillage ; données clés annotées ; corail pour la série principale, sauge/bleu pour comparaison.
+Bottom navigation	4 ou 5 destinations maximum ; icône + label ; v1.1 : barre carbone flottante (rayon 24 px) posée sur le sable, onglet actif corail, libellés JetBrains Mono.
+Graphiques	Peu de quadrillage ; données clés annotées ; v1.1 : sauge marine et bleu ciel pour les données, corail pour la période en cours et la valeur sélectionnée.
 
-Les rayons doivent rester cohérents : 10–12 px pour petits contrôles, 16 px pour boutons, 20–24 px pour cartes et panneaux, 28 px pour grands panneaux/feuilles modales.
+Les rayons doivent rester cohérents (valeurs v1.1) : 12 px pour petits contrôles, 18 px pour boutons, 22 px pour cartes et panneaux, 24 px pour la barre de navigation, 28 px pour grands panneaux/feuilles modales.
 6. Architecture de navigation
 Navigation principale recommandée pour le produit initial :
 Destination	Rôle	Contenu
@@ -209,3 +209,12 @@ Recommandation : ne pas construire tous les modules simultanément. Livrer une e
 Annexe — décision de design à retenir
 NOMA ne doit pas ressembler à un tableau de bord sportif traditionnel. Son interface doit combiner l'élégance d'une marque lifestyle, la précision d'un outil de running et la chaleur d'un univers méditerranéen. Le parcours est le cœur du produit ; les statistiques, les records et la planification prolongent l'expérience avant et après la course.
 Règle finale : chaque écran doit répondre à une question simple du coureur — où aller, comment s'y préparer, comment suivre ma sortie, ou qu'est-ce que j'apprends de ma progression ?
+Annexe v1.1 — direction « Mix » (18 décembre 2026)
+La version 1.1 applique à toute l’application la direction « Mix » : l’audace éditoriale d’une marque d’ultra-running premium, adaptée aux couleurs et à l’univers NOMA. Détail complet, fichier par fichier, et procédure de retour arrière : docs/REDESIGN_MIX.md.
+•	Grands titres en capitales Plus Jakarta Sans ExtraBold, approche serrée ; signature « MOVE WITH INTENT. » en titre d’accueil.
+•	Micro-labels en JetBrains Mono capitales : dates, unités, libellés de chiffres, onglets.
+•	Cartes blanches sans ombre, rayon 22 px, bordure fine ; contour corail de 3 px pour l’élément sélectionné ou mis en avant.
+•	Corail réservé à l’action, à la sélection, aux records et à la période en cours ; jamais en petit texte sur fond clair (contraste insuffisant).
+•	Sauge marine et bleu ciel pour les données ; le vert lime ajouté par l’ancienne version de l’application est retiré, conformément à la règle « pas de néons omniprésents ».
+•	Barre de navigation carbone flottante ; en-tête d’accueil et de connexion sur dégradé bleu ciel → sable avec courbes de niveau (univers topographie).
+•	L’écran de course reste sombre (#101715) pour la lisibilité en extérieur.

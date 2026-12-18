@@ -2,7 +2,8 @@ import React from 'react';
 import { View, Text } from 'react-native';
 import { ActivitySummary } from '../analytics/metrics';
 import { StatisticsService } from '../services/StatisticsService';
-import { Card, NOMA_COLORS } from './UIComponents';
+import { Card, NOMA_COLORS, displayStyle, monoStyle } from './UIComponents';
+import { Icon } from './Icons';
 import { SyncBadge } from './SyncBadge';
 import { useSync } from '../context/SyncContext';
 import { fr } from '../i18n/fr';
@@ -30,7 +31,7 @@ export const ActivityRow: React.FC<{ summary: ActivitySummary; onPress: () => vo
     >
       <View
         style={{
-          backgroundColor: NOMA_COLORS.backgroundLight,
+          backgroundColor: NOMA_COLORS.sandDeep,
           borderRadius: 14,
           paddingVertical: 10,
           minWidth: 56,
@@ -38,21 +39,21 @@ export const ActivityRow: React.FC<{ summary: ActivitySummary; onPress: () => vo
           marginRight: 14,
         }}
       >
-        <Text style={{ fontSize: 10, color: NOMA_COLORS.textSecondary, fontWeight: '600' }}>
-          {date.toLocaleDateString('fr-FR', { month: 'short' }).toUpperCase()}
-        </Text>
-        <Text style={{ fontSize: 20, fontWeight: '700', color: NOMA_COLORS.charcoal }}>{date.getDate()}</Text>
+        <Text style={monoStyle(10)}>{date.toLocaleDateString('fr-FR', { month: 'short' })}</Text>
+        <Text style={[displayStyle(22), { marginTop: 2 }]}>{date.getDate()}</Text>
       </View>
       <View style={{ flex: 1 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Text style={{ fontSize: 16, fontWeight: '700', color: NOMA_COLORS.charcoal, flexShrink: 1 }} numberOfLines={1}>
+          <Text style={[displayStyle(16), { flexShrink: 1 }]} numberOfLines={1}>
             {summary.name}
           </Text>
           {hasRecord ? (
-            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: NOMA_COLORS.lime, marginLeft: 8 }} />
+            <View style={{ marginLeft: 8 }}>
+              <Icon name="star" size={16} color={NOMA_COLORS.coral} strokeWidth={2.2} />
+            </View>
           ) : null}
         </View>
-        <Text style={{ fontSize: 13, color: NOMA_COLORS.textSecondary, marginTop: 4 }}>
+        <Text style={[monoStyle(11, NOMA_COLORS.text), { marginTop: 6 }]}>
           {distance}  ·  {time}  ·  {pace}
         </Text>
         <View style={{ marginTop: 6 }}>

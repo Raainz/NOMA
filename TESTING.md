@@ -169,12 +169,13 @@ Test Case: 30 min activity with 5 min pause
   - No layout overflow or clipping
 
 - [ ] **Color & Branding**
-  - Lime green (#00FF00) is visible on stats
-  - Dark background (navy #0A0E27) is evident
-  - Contrast is sufficient for legibility
+  - Sand background (#F5F1E8) with white cards; live tracking screen is dark (#101715)
+  - Coral (#FF704F) only on actions, selection, records and the current week
+  - Titles in uppercase Plus Jakarta Sans, labels in JetBrains Mono, words clearly separated
+  - Contrast is sufficient for legibility (no Coral text on a light background)
 
 - [ ] **Navigation**
-  - Tab bar appears at bottom
+  - Floating Carbon tab bar appears at bottom, active tab in Coral
   - Switching between tabs is smooth
   - Summary screen accessible from history
   - Back button works correctly

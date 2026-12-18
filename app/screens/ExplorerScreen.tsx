@@ -7,7 +7,7 @@
 import React, { useState } from 'react';
 import { Linking, SafeAreaView, ScrollView, Text, View } from 'react-native';
 import * as Location from 'expo-location';
-import { Button, Card, FONTS, NOMA_COLORS } from '../components/UIComponents';
+import { Button, Card, FONTS, NOMA_COLORS, Kicker, displayStyle, monoStyle } from '../components/UIComponents';
 import { ScreenTitle } from '../components/Blocks';
 import { Chip, Field, SystemState } from '../components/System';
 import { StartPointMap } from '../components/StartPointMap';
@@ -21,7 +21,7 @@ import {
 } from '../explorer/RouteGenerationService';
 
 const Label: React.FC<{ children: string }> = ({ children }) => (
-  <Text style={{ fontFamily: FONTS.bodySemiBold, fontSize: 13, color: NOMA_COLORS.text, marginBottom: 8, marginTop: 4 }}>
+  <Text style={[monoStyle(11), { marginBottom: 8, marginTop: 4 }]}>
     {children}
   </Text>
 );
@@ -95,7 +95,7 @@ export const ExplorerScreen: React.FC = () => {
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <ScreenTitle title="Explorer" subtitle="Trouvez votre prochain parcours" />
 
-        <View style={{ marginTop: 20 }}>
+        <View>
           <Field
             label="Point de départ"
             value={query}
@@ -149,11 +149,12 @@ export const ExplorerScreen: React.FC = () => {
           disabled={!start}
           loading={generating}
           onPress={generate}
+          trailingArrow
           style={{ marginTop: 20 }}
         />
         {!start && (
           <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: NOMA_COLORS.textSecondary, marginTop: 8, textAlign: 'center' }}>
-            Choisissez d'abord un point de départ.
+            Choisissez d’abord un point de départ.
           </Text>
         )}
 
@@ -161,7 +162,7 @@ export const ExplorerScreen: React.FC = () => {
           <SystemState
             icon="wifi-off"
             title="Service indisponible"
-            message="La génération de parcours n'est pas encore connectée. Vos choix ne sont pas perdus : réessayez plus tard."
+            message="La génération de parcours n’est pas encore connectée. Vos choix ne sont pas perdus : réessayez plus tard."
             actionLabel="Réessayer"
             onAction={generate}
           />
@@ -186,12 +187,8 @@ export const ExplorerScreen: React.FC = () => {
         {result?.status === 'ok' &&
           result.routes.map((r) => (
             <Card key={r.id} style={{ marginTop: 16 }}>
-              <Text style={{ fontFamily: FONTS.headingBold, fontSize: 20, color: NOMA_COLORS.text }}>
-                {r.distanceKm.toFixed(1)} km
-              </Text>
-              <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: NOMA_COLORS.textSecondary }}>
-                Dénivelé estimé : {Math.round(r.elevationGainM)} m
-              </Text>
+              <Text style={displayStyle(28)}>{r.distanceKm.toFixed(1)} km</Text>
+              <Kicker style={{ marginTop: 6 }}>{`Dénivelé estimé : ${Math.round(r.elevationGainM)} m`}</Kicker>
             </Card>
           ))}
       </ScrollView>
