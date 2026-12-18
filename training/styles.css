@@ -740,3 +740,8 @@ body.modal-open { overflow: hidden; }
 .alt__c { display: grid; gap: 8px; justify-items: start; padding: 14px 16px; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
 .alt__c strong { font: 800 15px/20px var(--f-display); letter-spacing: 0.01em; text-transform: uppercase; word-spacing: 0.08em; }
 .alt__c--main { border-color: var(--coral); border-width: 3px; padding: 12px 14px; }
+
+/* Vidéo de présentation (accueil) */
+.pv { margin-top: 28px; }
+.pv__t { font-size: clamp(24px, 5vw, 34px); margin: 6px 0 14px; }
+.pv__v { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--carbon); border-radius: var(--r-card); }
